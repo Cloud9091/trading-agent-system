@@ -1,0 +1,61 @@
+# Sector Radar
+
+미국 시장 탐색을 위한 로컬 실행기. 저장소 루트에서 Node 22.22 이상의 Node 22와 빌드된 TradingAgents 1.0.3을 사용한다. 새 설치에서는 먼저 `npm ci --ignore-scripts && npm run build`를 실행한다. 업스트림 코드와 사용자 에이전트 디렉터리는 그대로 유지한다.
+
+## 실행
+
+```sh
+node radar/run.mjs update rotation
+node radar/run.mjs view combined
+node radar/run.mjs view manager
+node radar/run.mjs ai rotation
+node --test radar/test.mjs
+```
+
+- update는 Yahoo 수정 일봉을 받아 SQLite에 저장하고 일별·주별 최초 신호를 기록한다. 주간 기준은 뉴욕 월요일부터다. view는 저장된 시세로 화면과 도래한 평가만 갱신한다.
+- ai는 저장된 최신 시세와 TradingAgents에 설정된 모델·Tauric 인증을 사용한다. 별도 세션 동기화나 장기 기억을 사용하지 않는다. 프로필별 주 1회 시도하며 실패해도 자동 재호출하지 않는다. 주중 다시 실험하려면 별도 프로필 이름으로 실행한다. 사용량이 추가로 발생할 수 있다. 38만 토큰과 10분은 엔진의 중단 기준이며 동시 요청과 마무리 답변으로 초과할 수 있다.
+- state/프로필명.html을 브라우저로 연다. 새 결과는 새로고침으로 확인한다. state/radar.db와 보고서는 로컬에 남으며 Git에서 제외한다. API 키를 프로필에 넣지 않는다.
+
+## 프로필과 모듈
+
+profiles 폴더의 JSON 파일명이 실행 이름이다. rotation은 시장 순위와 기업 선별을 연결한다. manager는 고정 자산을 이용한 모의 목표 비중 예제다. combined는 rotation을 상속하고 후보 상위 5개에 최대 15%씩 배정한다. 이 세 프로필은 가격 저장소를 공유하고 예측 이력은 분리한다. 주문·잔고·매매 체결은 처리하지 않는다.
+
+설정의 extends는 부모를 읽는다. layers를 지정하면 순서를 통째로 교체하고 append는 뒤에 추가한다. research와 calendar 같은 상위 키는 통째로 덮어쓴다. 새 모듈은 layers 안에 .mjs로 넣으면 별도 등록 없이 로드한다. 예를 들어 layers/watch.mjs를 다음과 같이 작성한다.
+
+```js
+export default {
+  provides: "watch",
+  requires: ["ideas"],
+  async run({ inputs, options }) {
+    return inputs.ideas.stocks.filter((x) => x.rs > options.min).map((x) => x.id);
+  },
+};
+```
+
+profiles/focus.json을 다음처럼 만들고 `node radar/run.mjs view focus`를 실행하면 watch 탭에 결과가 나타난다.
+
+```json
+{ "extends": "rotation", "append": [{ "plugin": "watch", "options": { "min": 3 } }] }
+```
+
+각 단계는 market의 날짜 목록 dates와 prices[티커][날짜], universe의 ETF와 기업 표본, 이전 단계의 inputs, 자체 options를 받는다. 입력은 읽기 전용으로 취급한다. 결과는 JSON으로 저장 가능한 값으로 반환한다. provides 또는 프로필의 as가 출력 이름이다. requires가 앞에 없거나 출력 이름이 중복되면 중단한다. 전략 이름과 출력 이름을 분리해 기존 출력 계약을 충족하는 다른 구현으로 교체할 수 있다. 새 출력에는 기본 JSON 탭이 붙는다. 이력과 채점은 ideas, allocation 및 AI의 sector 형식에 맞춘다. 모듈은 Mac에서 실행되는 코드이므로 신뢰하는 파일만 추가한다.
+
+## 에이전트 교체
+
+agents 폴더에 trend.md 형식으로 새 역할을 만들고 research.agents에 name을 추가한다. 목록에서 빼면 그 역할은 모델에 제공되지 않는다. 내장 equity, macro, quant, risk도 이름으로 선택할 수 있다. 연구를 끄려면 update만 실행한다. 종목 수는 research.count로 조절한다. research.plugin은 주간 분석 레이어를 지정한다. outlook이 정량 신호를 압축해 질문을 만들며 ask(question)가 실제 TradingAgents 호출을 담당한다. 자체 프롬프트와 응답 검증을 쓰려면 outlook을 복사해 별도 이름으로 교체한다. 모델이 모든 역할을 호출하지 않거나 첫 줄의 종목 코드 3개가 서로 다른 유효한 섹터가 아니면 AI 예측을 채점하지 않는다.
+
+## 평가 기준과 한계
+
+- universe.txt는 그룹, ETF, 표시 이름, 관련 종목 표본을 담는다. 11개 섹터와 32개 테마의 표본이며 공식 편입 목록이나 전체 시장이 아니다. 뉴스에서 찾은 새 주제는 리포트에 기록하며 시세 추적 목록은 검토 후 이 파일에서 편집한다.
+- SPY와 기준일을 일치시킨다. 최신 일봉은 잠정치일 수 있다. 필요한 시점이 없는 종목은 제외한다. ETF 상대강도는 같은 기간 수익률에서 SPY 수익률을 뺀 값이다. 최근 20거래일과 그 직전 20거래일의 차이가 가속이다. 시장 상회 비율은 관련 표본 중 최근 20일 SPY를 앞선 비율이며 표본이 비면 중립 50으로 계산한다.
+- 섹터와 테마는 그룹별 백분위에 5·20·63일 상대강도, 가속, 시장 상회 비율의 설정 가중치를 적용한다. 기업은 최고 연관 ETF 점수와 기업 자체의 상대강도·가속을 조합한다. 신규 후보의 재무·뉴스·공급망 평가는 주간 AI 리포트에서 별도로 수행한다. 점수는 검증된 수익 확률이 아니다.
+- 뉴욕 발행일 다음 SPY 거래일 종가를 시작점으로 5·20·60거래일 뒤 누적 수익률에서 SPY 성과를 뺀다. 기준 전략은 단순 20일 상위 3개다. 섹터 적중 수는 실제 상위 3개와 교집합의 크기다. 표본 누락 시 해당 성과는 미확인으로 둔다. 거래비용, 세금, 슬리피지는 제외한다. 최초 기록과 도래한 평가를 덮어쓰지 않는다. 주가 수정과 기업행동에 따라 재계산값은 달라질 수 있다.
+- 일정은 Mac 현지 시각 화~토 08시 15분이다. 미국 휴장 시 같은 시세 날짜로 일별 기록을 중복 생성하지 않는다. 로그인 상태와 인터넷 연결이 필요하다. 잠자기 후 지연 실행될 수 있다. 주간 AI는 켰을 때 그 주 첫 실행에 동작한다. 상태는 state/schedule.log와 state/schedule-error.log에서 확인한다.
+
+```sh
+python3 radar/schedule.py daily
+python3 radar/schedule.py weekly-ai
+python3 radar/schedule.py off
+```
+
+위 명령은 각각 정량 전용 등록, 주간 AI 포함 등록, 등록 해제다. 같은 LaunchAgent를 교체하므로 한 가지 모드만 적용된다.

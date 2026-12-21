@@ -1,0 +1,63 @@
+import { writeFileSync } from "node:fs";
+import { render } from "./dashboard.mjs";
+import { execute, profile, valid } from "./pipeline.mjs";
+import { ny, refresh, universe } from "./prices.mjs";
+import { research } from "./research.mjs";
+import { history, market, open, record, state } from "./store.mjs";
+
+const [action = "view", id = "rotation"] = process.argv.slice(2);
+if (!["update", "view", "ai", "scheduled"].includes(action))
+  throw Error("update | view | ai | scheduled [profile]");
+const cfg = profile(valid(id)),
+  db = open();
+const stamp = new Date(`${ny()}T00:00Z`);
+stamp.setUTCDate(stamp.getUTCDate() - ((stamp.getUTCDay() + 6) % 7));
+const week = stamp.toISOString().slice(0, 10);
+if (action === "update" || action === "scheduled") await refresh(db);
+const m = market(db);
+const results = await execute(cfg, { market: m, universe });
+if (action !== "view" && Date.parse(ny()) - Date.parse(m.date) > 5 * 86400000)
+  throw Error("SPY 데이터 지연. 신규 예측 중지");
+if (action !== "view") {
+  const snapshot = { date: m.date, settings: cfg };
+  if (results.ideas) {
+    record(db, id, "daily", m.date, { ...snapshot, ...results.ideas });
+    record(db, id, "weekly", week, { ...snapshot, ...results.ideas });
+  }
+  if (results.allocation) record(db, id, "allocation", m.date, { ...snapshot, ...results.allocation });
+}
+function publish() {
+  render(db, id, cfg, m, results);
+  const ai = history(db, id, "ai")[0];
+  if (ai)
+    writeFileSync(
+      `${state + id}-${ai.period}.md`,
+      "> 검증 기준 안내 — 아래 AI 원문의 기간 설명과 관계없이 뉴욕 발행일(" +
+        ny(new Date(ai.issued)) +
+        ") 다음 거래일 종가부터 5·20·60거래일 뒤 종가로 평가합니다. 시세 기준일은 " +
+        ai.date +
+        "입니다.\n\n" +
+        ai.text,
+    );
+}
+console.log(id, m.date, week, Object.keys(results));
+publish();
+if (action === "ai" || (action === "scheduled" && process.argv.includes("--ai"))) {
+  const options = cfg.research;
+  if (!options) throw Error("Research not configured");
+  if (record(db, id, "attempt", week, { date: m.date })) {
+    try {
+      const layer = { plugin: options.plugin, as: "report", options };
+      const { report } = await execute(
+        { layers: [layer] },
+        { initial: results, market: m, universe, ask: (q) => research(q, options) },
+      );
+      record(db, id, "ai", week, { ...report, settings: options });
+      console.log(report.status, report.complete, report.usage, report.runs);
+      if (!report.complete) process.exitCode = 2;
+    } finally {
+      publish();
+    }
+  } else console.log("AI already attempted", week);
+}
+db.close();

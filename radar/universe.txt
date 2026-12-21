@@ -1,0 +1,44 @@
+# group | ETF | label | sample companies
+sector|XLK|정보기술|MSFT AAPL NVDA AVGO ORCL
+sector|XLF|금융|JPM BAC GS V MA
+sector|XLE|에너지|XOM CVX COP SLB
+sector|XLI|산업재|GE CAT HON RTX ETN
+sector|XLV|헬스케어|LLY JNJ MRK ABBV UNH
+sector|XLY|경기소비재|AMZN TSLA HD MCD NKE
+sector|XLP|필수소비재|WMT COST PG KO PEP
+sector|XLU|유틸리티|NEE SO DUK CEG VST
+sector|XLB|소재|LIN SHW FCX NEM
+sector|XLRE|부동산|PLD AMT EQIX DLR
+sector|XLC|커뮤니케이션|GOOGL META NFLX DIS
+theme|SMH|반도체|NVDA AMD AVGO TSM MU
+theme|AIQ|인공지능|MSFT PLTR META NVDA
+theme|BOTZ|로봇·자동화|ISRG TER SYM ROK
+theme|CIBR|사이버보안|CRWD PANW FTNT ZS
+theme|SKYY|클라우드|AMZN MSFT ORCL NET
+theme|IGV|소프트웨어|CRM NOW ADBE INTU
+theme|SOCL|소셜 미디어|META SNAP PINS RDDT
+theme|SIXG|무선 인프라|QCOM AMT ERIC CCI
+theme|QTUM|양자·차세대 컴퓨팅|IONQ IBM RGTI QBTS
+theme|ITA|항공우주·방산|RTX LMT NOC GE
+theme|UFO|우주산업|RKLB IRDM ASTS LUNR
+theme|PAVE|인프라 건설|URI CAT VMC PWR
+theme|GRID|스마트 전력망|ETN PWR GEV HUBB
+theme|URA|우라늄·원전|CCJ UEC LEU OKLO
+theme|TAN|태양광|FSLR ENPH SEDG
+theme|ICLN|청정에너지|NEE BE FSLR
+theme|LIT|리튬·배터리|ALB SQM TSLA
+theme|COPX|구리 광산|FCX SCCO TECK
+theme|GDX|금 광산|NEM AEM WPM
+theme|XOP|석유·가스 생산|COP EOG OXY
+theme|OIH|유전 서비스|SLB HAL BKR
+theme|XBI|바이오테크|VRTX REGN MRNA
+theme|IHI|의료기기|ISRG ABT MDT SYK
+theme|XPH|제약|LLY MRK PFE ABBV
+theme|KRE|지역은행|RF FITB KEY HBAN
+theme|KIE|보험|PGR TRV ALL
+theme|FINX|핀테크|PYPL SOFI HOOD AFRM
+theme|XHB|주택 건설|DHI LEN PHM TOL
+theme|XRT|소매|WMT TGT COST AMZN
+theme|JETS|항공 여객|DAL UAL LUV AAL
+theme|IYT|운송·물류|UPS FDX UNP CSX
+theme|SRVR|데이터센터·통신 리츠|EQIX DLR AMT CCI

@@ -1,0 +1,1 @@
+{ "extends": "rotation", "append": [{ "plugin": "mandate", "options": { "maxNames": 5, "cap": 0.15 } }] }

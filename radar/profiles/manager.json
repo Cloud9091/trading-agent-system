@@ -1,0 +1,5 @@
+{
+  "layers": [
+    { "plugin": "mandate", "options": { "fixed": ["SPY", "XLV", "XLK"], "maxNames": 3, "cap": 0.25 } }
+  ]
+}

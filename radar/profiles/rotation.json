@@ -1,0 +1,20 @@
+{
+  "layers": [
+    {
+      "plugin": "rotation",
+      "options": { "weights": { "short": 15, "rs": 25, "long": 15, "acc": 25, "breadth": 20 } }
+    },
+    {
+      "plugin": "discovery",
+      "options": { "count": 10, "weights": { "short": 10, "rs": 25, "long": 20, "acc": 15, "strength": 30 } }
+    }
+  ],
+  "research": {
+    "plugin": "outlook",
+    "agents": ["rotation", "trend", "supply", "strategist", "equity", "risk"],
+    "count": 3,
+    "tokens": 380000,
+    "minutes": 10
+  },
+  "calendar": { "horizons": [5, 20, 60] }
+}

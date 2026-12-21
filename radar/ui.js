@@ -1,0 +1,161 @@
+function showRadar(D) {
+  const el = (id) => document.getElementById(id),
+    esc = (s) =>
+      String(s ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+  const pct = (n, u = "%") =>
+    n == null ? "—" : `<span class="${n >= 0 ? "pos" : "neg"}">${n > 0 ? "+" : ""}${n.toFixed(1)}${u}</span>`;
+  const card = (a, b, c) =>
+    `<article><small>${a}</small><strong>${esc(b)}</strong><small>${esc(c)}</small></article>`;
+  const section = (s) => `<section>${s}</section>`;
+  const sectors = D.rotation?.rows.filter((x) => x.group === "sector") ?? [],
+    ai = D.ai[0];
+  const current = [...sectors]
+    .sort((a, b) => b.rs - a.rs)
+    .slice(0, 3)
+    .map((x) => x.id);
+  el("stamp").textContent = `US  /  ${D.id}  ·  시세 ${D.date}`;
+  el("cards").innerHTML = D.ideas
+    ? card("현재 주도 · 20일 상대강도", current.join("  "), "SPY 대비 수익률 순위") +
+      card(
+        "이번 주 정량 후보",
+        (D.weekly?.sector ?? D.ideas.sector).join("  "),
+        D.weekly?.period ?? "미발행 미리보기",
+      ) +
+      card(
+        "AI 예상 상위 3개",
+        ai?.complete ? ai.sector.join("  ") : "검증 대기",
+        ai?.period ?? "아직 유효한 결과 없음",
+      ) +
+      card("종목 후보군", `${D.ideas.coverage}개 중 ${D.ideas.stocks.length}개`, "사용자 정의 표본 기준 선별")
+    : "";
+  function spark(path) {
+    const p = path.filter((x) => x != null),
+      lo = Math.min(...p),
+      hi = Math.max(...p);
+    const d = path
+      .map((x, i) =>
+        x == null
+          ? ""
+          : `${(!i || path[i - 1] == null ? "M" : "L") + ((i * 107) / path.length).toFixed(1)} ${(25 - (23 * (x - lo)) / (hi - lo || 1)).toFixed(1)}`,
+      )
+      .join(" ");
+    return `<svg width="108" height="28"><path stroke="${p.at(-1) > p[0] ? "#108375" : "#b45a43"}" fill="none" stroke-width="1.3" d="${d}"/></svg>`;
+  }
+  function table(head, rows) {
+    return `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+  function list(group) {
+    const stock = group === "stocks",
+      rows = stock ? D.ideas.stocks : D.rotation.rows.filter((x) => x.group === group);
+    el("screen").innerHTML = section(
+      '<div class="row"><b>상대 순위 · 열 제목을 눌러 정렬</b><input id="q" placeholder="이름 또는 티커 검색"></div><p>수익률은 수정종가 기준. RS는 20거래일 SPY 대비 초과 수익률, 가속은 직전 20일 대비 RS 변화(%p).</p><div id="data"></div>',
+    );
+    const cols = [
+      [
+        "id",
+        stock ? "후보 · 연관 ETF" : "티커 · 분야",
+        (r) => `<b>${esc(r.id)}</b> ${esc(r.name ?? r.links.join(" · "))}`,
+      ],
+      ["score", "점수", (r) => `<b>${r.score.toFixed(1)}</b>`],
+      ["phase", "흐름", (r) => `<span class="tag">${r.phase}</span>`],
+      ...[5, 20, 63, 126].map((n) => [`r${n}`, `${n}일`, (r) => pct(r[`r${n}`])]),
+      ["rs", "RS", (r) => pct(r.rs, "")],
+      ["acc", "가속", (r) => pct(r.acc, "")],
+    ];
+    if (!stock)
+      cols.push(
+        ["breadth", "시장 상회", (r) => (r.count ? `${Math.round(r.breadth)}% / ${r.count}개` : "—")],
+        ["delta", "5일 점수 Δ", (r) => pct(r.delta, "")],
+        ["id", "1년 상대 추이", (r) => spark(r.path)],
+      );
+    let key = "score",
+      dir = -1;
+    function paint() {
+      const show = rows
+        .filter((r) => [r.id, r.name, r.links].join(" ").toUpperCase().includes(el("q").value.toUpperCase()))
+        .sort((a, b) => dir * (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : a[key] - b[key]));
+      el("data").innerHTML = table(
+        cols.map((c) => c[1]),
+        show.map((r) => cols.map((c) => c[2](r))),
+      );
+      document.querySelectorAll("th").forEach((t, i) => {
+        t.onclick = () => {
+          dir = key === cols[i][0] ? -dir : -1;
+          key = cols[i][0];
+          paint();
+        };
+      });
+    }
+    el("q").oninput = paint;
+    paint();
+  }
+  function reports() {
+    el("screen").innerHTML = section(
+      (D.attempt && D.attempt.period !== ai?.period
+        ? "<p>최근 실행이 아직 완료되지 않았습니다. 로그를 확인하세요.</p>"
+        : "") +
+        (D.ai
+          .map(
+            (a, i) =>
+              `<details ${!i ? "open" : ""}><summary>${esc(`${a.period} · ${a.model} · ${a.complete ? "완료" : "불완전"} · ${Math.round(a.ms / 1000)}초`)}</summary><p>${esc(
+                Object.values(a.runs)
+                  .map((x) => x.name + (x.done ? " ✓" : " ?"))
+                  .join(" / "),
+              )} · 입력 ${a.usage.inputTokens} · 출력 ${a.usage.outputTokens}</p><p>검증 기준은 아래 AI 원문보다 우선합니다. 뉴욕 발행일 다음 거래일 종가부터 5·20·60거래일 후까지 비교합니다.</p><pre>${esc(a.text)}</pre></details>`,
+          )
+          .join("") || "저장된 보고서가 없습니다."),
+    );
+  }
+  function scores() {
+    el("screen").innerHTML = section(
+      `<b>발표 다음 거래일 종가부터 측정 · SPY 대비 %p</b><p>수익률은 동일 비중 단순 평균입니다. 적중은 실제 상위 3개에 포함된 섹터 수입니다. 단순 전략은 발표 당시 20일 수익률 상위 3개입니다.</p>${table(
+        ["발표일 · 방식", "섹터 후보", "기간", "평가일", "적중", "섹터", "단순 전략", "테마", "종목"],
+        D.grades.map((g) => [
+          `${new Date(g.issued).toLocaleDateString("sv-SE", { timeZone: "America/New_York" })} · ${g.layer}`,
+          g.ids.join(" "),
+          `${g.h}일`,
+          g.to ?? "대기",
+          g.scores?.sector?.hits == null ? "—" : `${g.scores.sector.hits}/3`,
+          ...["sector", "baseline", "theme", "stocks"].map((k) => pct(g.scores?.[k]?.excess, "")),
+        ]),
+      )}`,
+    );
+  }
+  const tabs = {};
+  if (D.rotation) Object.assign(tabs, { 섹터: () => list("sector"), 테마: () => list("theme") });
+  if (D.ideas) Object.assign(tabs, { 종목: () => list("stocks"), "AI 리서치": reports, "예측 검증": scores });
+  if (D.allocation)
+    tabs["모의 배분"] = () =>
+      (el("screen").innerHTML = section(
+        `목표 비중 예시 · 주문 없음${table(
+          ["종목", "비중"],
+          Object.entries({ ...D.allocation.weights, CASH: D.allocation.cash }).map(([s, v]) => [
+            esc(s),
+            `${(v * 100).toFixed(1)}%`,
+          ]),
+        )}`,
+      ));
+  for (const [key, value] of Object.entries(D.extras ?? {}))
+    tabs[key] = () => (el("screen").innerHTML = section(`<pre>${esc(JSON.stringify(value, null, 2))}</pre>`));
+  if (!Object.keys(tabs).length)
+    tabs.결과 = () => (el("screen").innerHTML = section(`<pre>${esc(JSON.stringify(D, null, 2))}</pre>`));
+  for (const [name, fn] of Object.entries(tabs)) {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.onclick = () => {
+      document.querySelectorAll("button").forEach((x) => {
+        x.className = "";
+      });
+      b.className = "active";
+      fn();
+    };
+    el("tabs").append(b);
+  }
+  el("tabs").firstChild.click();
+  el("footer").textContent =
+    `Yahoo Finance · 마지막 일봉은 잠정치일 수 있음 · 후보 표본은 ETF 전체 보유 종목과 다름 · 점수는 상승 확률이 아님 · 기준일 누락 ${D.missing.join(", ") || "없음"} · 생성 ${new Date(D.created).toLocaleString("ko")}`;
+}
+showRadar(window.radarData);
