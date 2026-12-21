@@ -307,3 +307,117 @@ details {
     overflow: visible;
   }
 }
+.maps h2 {
+  margin: 0;
+}
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #edf3f6;
+  padding: 8px 15px;
+  border-radius: 10px;
+  margin: 12px 0 20px;
+}
+.timeline input {
+  flex: 1;
+  min-width: 60px;
+  accent-color: #145f75;
+  padding: 0;
+}
+.timeline output {
+  font-weight: 650;
+}
+.timeline button {
+  padding: 4px 12px;
+}
+.atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 18px;
+}
+.atlas svg {
+  width: 100%;
+  display: block;
+  min-width: 590px;
+  color: #445969;
+  fill: currentColor;
+  font:
+    14px -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+.atlas .canvas {
+  overflow: auto;
+  align-self: center;
+  border-radius: 14px;
+  background: #f9fbfc;
+}
+.atlas [data-fund] {
+  cursor: pointer;
+}
+.atlas aside {
+  padding: 12px;
+  border-radius: 12px;
+  background: #f0f5f7;
+}
+.atlas aside > b {
+  font-size: 16px;
+}
+.atlas aside p {
+  margin: 4px 0 12px;
+}
+.funds {
+  position: relative;
+  overflow: auto;
+  max-height: 385px;
+}
+.funds button,
+.edge {
+  width: 100%;
+  border: 1px solid transparent;
+  margin-bottom: 4px;
+  padding: 6px;
+  font-size: 12px;
+  text-align: left;
+}
+.funds button {
+  display: flex;
+  justify-content: space-between;
+}
+.funds button[aria-pressed="true"],
+.edge:hover,
+.funds button:hover {
+  border-color: #1f658e;
+  background: #e4f1f8;
+}
+.edge {
+  padding: 10px;
+  color: #486072;
+}
+.edge b {
+  color: #123952;
+}
+.mapnote {
+  margin-bottom: 0;
+}
+@media (max-width: 1020px) {
+  .atlas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .funds {
+    max-height: 210px;
+  }
+}
+@media (max-width: 650px) {
+  .atlas svg {
+    min-width: 545px;
+  }
+  .atlas .canvas:before {
+    content: "좌우로 밀어 전체 보기";
+    display: block;
+    padding: 5px 12px;
+    color: #546c7e;
+    font-size: 12px;
+  }
+}

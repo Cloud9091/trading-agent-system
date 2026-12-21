@@ -26,7 +26,9 @@ export function render(db, id, cfg, m, results) {
     tmp,
     template
       .replace("/*CSS*/", () => readFileSync(new URL("ui.css", import.meta.url), "utf8"))
-      .replace("/*UI*/", () => readFileSync(new URL("ui.js", import.meta.url), "utf8"))
+      .replace("/*UI*/", () =>
+        ["maps.js", "ui.js"].map((f) => readFileSync(new URL(f, import.meta.url), "utf8")).join("\n"),
+      )
       .replace("__RADAR_DATA__", () => JSON.stringify(data).replaceAll("<", "\\u003c")),
   );
   renameSync(tmp, path);

@@ -127,6 +127,10 @@ function showRadar(D) {
   const tabs = {};
   if (D.flow) tabs["시장 흐름"] = () => showFlow(D, el("screen"), esc);
 
+  if (D.flow) {
+    tabs["로테이션 지도"] = () => window.marketMaps(D, el("screen"), esc, "rotation");
+    tabs["산업 연결망"] = () => window.marketMaps(D, el("screen"), esc, "network");
+  }
   if (D.rotation) Object.assign(tabs, { 섹터: () => list("sector"), 테마: () => list("theme") });
   if (D.ideas) Object.assign(tabs, { 종목: () => list("stocks"), "AI 리서치": reports, "예측 검증": scores });
   if (D.allocation)
@@ -144,19 +148,33 @@ function showRadar(D) {
     tabs[key] = () => (el("screen").innerHTML = section(`<pre>${esc(JSON.stringify(value, null, 2))}</pre>`));
   if (!Object.keys(tabs).length)
     tabs.결과 = () => (el("screen").innerHTML = section(`<pre>${esc(JSON.stringify(D, null, 2))}</pre>`));
+  const routes = { "로테이션 지도": "rotation", "산업 연결망": "network" };
   for (const [name, fn] of Object.entries(tabs)) {
     const b = document.createElement("button");
     b.textContent = name;
+    b.dataset.route = routes[name] ?? "";
     b.onclick = () => {
       document.querySelectorAll("nav button").forEach((x) => {
         x.className = "";
       });
       b.className = "active";
+      if (location.protocol.startsWith("http"))
+        history.replaceState(
+          null,
+          "",
+          location.pathname + location.search + (routes[name] ? `#${routes[name]}` : ""),
+        );
       fn();
     };
     el("tabs").append(b);
   }
-  el("tabs").firstChild.click();
+  const openTab = () =>
+    (
+      Array.from(el("tabs").children).find((b) => b.dataset.route === location.hash.slice(1)) ??
+      el("tabs").firstChild
+    ).click();
+  window.addEventListener("hashchange", openTab);
+  openTab();
   el("footer").textContent =
     `Yahoo Finance · 마지막 일봉은 잠정치일 수 있음 · 후보 표본은 ETF 전체 보유 종목과 다름 · 점수는 상승 확률이 아님 · 기준일 누락 ${D.missing.join(", ") || "없음"} · 생성 ${new Date(D.created).toLocaleString("ko")}`;
 }
