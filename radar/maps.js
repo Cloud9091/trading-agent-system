@@ -79,7 +79,7 @@ window.marketMaps = (D, host, esc, mode) => {
  <div class="row"><h2>${net ? "산업별 수요 연결 가설" : "상대강도와 모멘텀"}</h2><div class="controls">
  <select id="scope" aria-label="분석 범위">${(net ? pathways.map((p) => p[0]) : ["섹터", "세부 테마"]).map((x, i) => `<option value="${i}">${x}</option>`).join("")}</select>
  <select id="period" aria-label="수익률 기간"><option value="5">5거래일</option><option selected value="20">20거래일</option><option value="63">63거래일</option></select></div></div>
- <p>${net ? "화살표는 수요나 비용이 전달될 수 있는 경로를 나타냅니다. 실제 자금 이동이나 검증된 인과관계를 뜻하지 않습니다." : "가로축은 SPY 대비 초과 수익률, 세로축은 20거래일 전 대비 초과 수익률 변화입니다. 작은 점에서 큰 점으로 5거래일씩 이동합니다."}</p>
+ <p>${net ? "화살표는 수요나 비용이 전달될 수 있는 경로를 나타냅니다. 실제 자금 이동이나 검증된 인과관계를 뜻하지 않습니다." : "가로축은 SPY 대비 초과 수익률, 세로축은 20거래일 전 대비 초과 수익률 변화입니다. 가장 크고 진한 원이 선택한 날짜입니다. 5거래일씩 과거로 갈수록 원이 작고 옅어집니다."}</p>
  <div class="timeline"><output></output><input aria-label="관찰 시점" type="range" min="${net ? 0 : 4}" max="9" value="9"><button id="now">최신</button></div>
  <div class="atlas"><div class="canvas"></div><aside></aside></div>
  <p class="mapnote">${net ? "각 노드의 수치는 SPY 대비 초과 수익률(%p)입니다. 청록은 시장 상회, 주황은 시장 하회이며 ±10%p에서 가장 진합니다. 산업을 선택하면 직접 연결된 경로를 강조합니다." : "RRG 개념을 응용한 자체 지표입니다. 두 축의 단위는 %p입니다. 목록에서 분야를 선택하면 경로를 강조합니다. 현재 시점까지 최대 6개 관측값을 표시합니다."}</p></section>`;
@@ -166,21 +166,19 @@ window.marketMaps = (D, host, esc, mode) => {
           break;
         }
       }
-      for (const id of ordered.reverse()) {
-        const active = id === selected,
-          { x, y } = point(id),
-          color = palette[phase(x, y)];
-        const trail = series(id).slice(4, t + 1);
-        svg += `<g data-fund="${esc(id)}"><title>${name(id)} · ${fmt(x)} / ${fmt(y)}</title>`;
-        trail.forEach((p, i) => {
-          if (!p) return;
-          const prev = trail[i - 1];
-          if (prev)
-            svg += `<path d="M${scaleX(prev.x)} ${scaleY(prev.y)} L${scaleX(p.x)} ${scaleY(p.y)}" stroke="${color}" stroke-width="${active ? 3 : 1.5}" opacity="${active ? 0.88 : group.length > 15 ? 0.1 : 0.23}"/>`;
-          if (active || i === trail.length - 1)
-            svg += `<circle cx="${scaleX(p.x)}" cy="${scaleY(p.y)}" r="${i === trail.length - 1 ? (active ? 9 : 6) : 2 + i * 0.65}" stroke="white" stroke-width="1.6" fill="${color}"/>`;
-        });
-        svg += "</g>";
+      // Paint by age so old observations never cover a more recent point.
+      const backToFront = ordered.reverse();
+      for (let age = t - 4; age >= 0; age--) {
+        for (const id of backToFront) {
+          const p = point(id, t - age);
+          if (!p) continue;
+          const active = id === selected;
+          const { x, y } = point(id);
+          const color = palette[phase(x, y)];
+          const radius = (active ? 10 : 6.5) * (1 - age * 0.14);
+          const opacity = age === 0 ? 1 : (active ? 1 : group.length > 15 ? 0.38 : 0.56) * (1 - age * 0.16);
+          svg += `<circle data-fund="${esc(id)}" data-age="${age}" cx="${scaleX(p.x)}" cy="${scaleY(p.y)}" r="${radius}" opacity="${opacity}" stroke="white" stroke-width="${age === 0 ? 1.8 : 0.8}" fill="${color}"><title>${name(id)} · ${dates[t - age]} · 상대강도 ${fmt(p.x)} · 모멘텀 ${fmt(p.y)}</title></circle>`;
+        }
       }
       for (const { id, u, v, cx, cy } of labels)
         svg += `<g data-fund="${esc(id)}"><path d="M${cx} ${cy} L${u} ${v}" stroke="#789" opacity=".36"/><rect x="${u - 25}" y="${v - 10}" width="50" height="20" rx="5" fill="${id === selected ? "#14364a" : "white"}"/><text x="${u}" y="${v + 5}" fill="${id === selected ? "white" : "#243d51"}" text-anchor="middle">${esc(id)}</text></g>`;
