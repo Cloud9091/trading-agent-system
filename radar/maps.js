@@ -66,6 +66,57 @@ const pathways = [
     ],
   ],
 ];
+// Keep each ETF's identity across dates, rank changes and missing series.
+const tickerColors = {
+  XLK: "#2563eb",
+  XLF: "#ca367a",
+  XLE: "#916315",
+  XLI: "#7845d6",
+  XLV: "#088b87",
+  XLY: "#855139",
+  XLP: "#5c7500",
+  XLU: "#334765",
+  XLB: "#eb7210",
+  XLRE: "#159ac9",
+  XLC: "#dd3441",
+  SMH: "#c03832",
+  AIQ: "#0f939f",
+  BOTZ: "#8350ad",
+  CIBR: "#007a66",
+  SKYY: "#ea671e",
+  IGV: "#9d3677",
+  SOCL: "#6c8121",
+  SIXG: "#193e8a",
+  QTUM: "#514de2",
+  ITA: "#ae7611",
+  UFO: "#4083ca",
+  PAVE: "#a0492e",
+  GRID: "#32974a",
+  URA: "#d44391",
+  TAN: "#e49d07",
+  ICLN: "#195d48",
+  LIT: "#b25dde",
+  COPX: "#c55106",
+  GDX: "#817203",
+  XOP: "#645554",
+  OIH: "#597a99",
+  XBI: "#a22255",
+  IHI: "#004d73",
+  XPH: "#469aa7",
+  KRE: "#772632",
+  KIE: "#447c49",
+  FINX: "#8632a0",
+  XHB: "#1a629b",
+  XRT: "#e45665",
+  JETS: "#367bfa",
+  IYT: "#544590",
+  SRVR: "#506574",
+};
+function tickerColor(id) {
+  if (Object.hasOwn(tickerColors, id)) return tickerColors[id];
+  const hash = Array.from(id).reduce((n, c) => (Math.imul(n, 31) + c.charCodeAt(0)) >>> 0, 0);
+  return `hsl(${(hash * 137.508) % 360} 65% 42%)`;
+}
 window.marketMaps = (D, host, esc, mode) => {
   const net = mode === "network",
     rows = D.rotation.rows,
@@ -82,7 +133,7 @@ window.marketMaps = (D, host, esc, mode) => {
  <p>${net ? "화살표는 수요나 비용이 전달될 수 있는 경로를 나타냅니다. 실제 자금 이동이나 검증된 인과관계를 뜻하지 않습니다." : "가로축은 SPY 대비 초과 수익률, 세로축은 20거래일 전 대비 초과 수익률 변화입니다. 가장 크고 진한 원이 선택한 날짜입니다. 흰 테두리는 5거래일 간격의 관측값이고, 작은 원들은 그 사이를 잇습니다."}</p>
  <div class="timeline"><output></output><input aria-label="관찰 시점" type="range" min="${net ? 0 : 4}" max="9" value="9"><button id="now">최신</button></div>
  <div class="atlas"><div class="canvas"></div><aside></aside></div>
- <p class="mapnote">${net ? "각 노드의 수치는 SPY 대비 초과 수익률(%p)입니다. 청록은 시장 상회, 주황은 시장 하회이며 ±10%p에서 가장 진합니다. 산업을 선택하면 직접 연결된 경로를 강조합니다." : "RRG 개념을 응용한 자체 지표입니다. 두 축의 단위는 %p입니다. 목록에서 분야를 선택하면 경로를 강조합니다. 현재 시점까지 최대 6개 관측값을 표시합니다."}</p></section>`;
+ <p class="mapnote">${net ? "각 노드의 수치는 SPY 대비 초과 수익률(%p)입니다. 청록은 시장 상회, 주황은 시장 하회이며 ±10%p에서 가장 진합니다. 산업을 선택하면 직접 연결된 경로를 강조합니다." : "RRG 개념을 응용한 자체 지표입니다. 두 축의 단위는 %p입니다. 원과 꼬리의 색은 분야별로 고정됩니다. 목록에서 분야를 선택하면 경로를 강조합니다. 현재 시점까지 최대 6개 관측값을 표시합니다."}</p></section>`;
   const get = (s) => host.querySelector(s),
     time = get("input"),
     scope = get("#scope"),
@@ -128,7 +179,7 @@ window.marketMaps = (D, host, esc, mode) => {
         [2, 350, 250],
         [3, 0, 250],
       ]) {
-        svg += `<rect x="${x}" y="${y}" width="350" height="250" fill="${palette[i]}" opacity=".065"/><text x="${x ? 672 : 28}" y="${y ? 476 : 34}" text-anchor="${x ? "end" : "start"}" font-weight="700" fill="${palette[i]}">${phases[i]}</text>`;
+        svg += `<rect x="${x}" y="${y}" width="350" height="250" fill="${palette[i]}" opacity=".035"/><text x="${x ? 672 : 28}" y="${y ? 476 : 34}" text-anchor="${x ? "end" : "start"}" font-weight="700" fill="${palette[i]}">${phases[i]}</text>`;
       }
       for (const k of [-1, -0.5, 0, 0.5, 1]) {
         svg += `<path d="M${scaleX(k * a)} 50V450 M48 ${scaleY(k * b)}H652" stroke="${k ? "#dbe4e6" : "#8ca3b2"}" stroke-dasharray="${k ? "4 4" : "0"}"/><text x="${scaleX(k * a)}" y="448" text-anchor="middle">${k * a}</text><text x="43" y="${scaleY(k * b) + 5}" text-anchor="end">${k * b}</text>`;
@@ -184,8 +235,7 @@ window.marketMaps = (D, host, esc, mode) => {
       let heads = "";
       for (const id of backToFront) {
         const active = id === selected;
-        const { x, y } = point(id);
-        const color = palette[phase(x, y)];
+        const color = tickerColor(id);
         const strength = active ? 1 : group.length > 15 ? 0.22 : 0.34;
         const size = active ? 5 : 2.8;
         const radius = (age) => size * (1 - 0.13 * age);
@@ -219,13 +269,13 @@ window.marketMaps = (D, host, esc, mode) => {
       }
       svg += heads;
       for (const { id, u, v, cx, cy } of labels)
-        svg += `<g data-fund="${esc(id)}"><path d="M${cx} ${cy} L${u} ${v}" stroke="#789" opacity=".36"/><rect x="${u - 25}" y="${v - 10}" width="50" height="20" rx="5" fill="${id === selected ? "#14364a" : "white"}"/><text x="${u}" y="${v + 5}" fill="${id === selected ? "white" : "#243d51"}" text-anchor="middle">${esc(id)}</text></g>`;
+        svg += `<g data-fund="${esc(id)}"><path d="M${cx} ${cy} L${u} ${v}" stroke="#789" opacity=".36"/><rect x="${u - 25}" y="${v - 10}" width="50" height="20" rx="5" stroke="${tickerColor(id)}" stroke-width="${id === selected ? 2 : 1}" fill="${id === selected ? "#14364a" : "white"}"/><text x="${u}" y="${v + 5}" fill="${id === selected ? "white" : "#243d51"}" text-anchor="middle">${esc(id)}</text></g>`;
       canvas.innerHTML = `${svg}</svg>`;
       side.innerHTML = `<b>${name(selected)} (${esc(selected)}) · ${phases[phase(q.x, q.y)]}</b><p>상대강도 ${fmt(q.x)} · 모멘텀 ${fmt(q.y)}</p><div class="funds">${group
         .map((id) => {
           const p = point(id),
             k = phase(p.x, p.y);
-          return `<button data-fund="${esc(id)}" aria-pressed="${selected === id}"><span>${name(id)}</span><strong style="color:${palette[k]}">${phases[k]} ${fmt(p.x)}</strong></button>`;
+          return `<button data-fund="${esc(id)}" aria-pressed="${selected === id}"><span><i aria-hidden="true" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:${tickerColor(id)}"></i>${name(id)}</span><strong>${phases[k]} ${fmt(p.x)}</strong></button>`;
         })
         .join("")}</div>`;
     } else {
