@@ -125,6 +125,8 @@ function showRadar(D) {
     );
   }
   const tabs = {};
+  if (D.flow) tabs["시장 흐름"] = () => showFlow(D, el("screen"), esc);
+
   if (D.rotation) Object.assign(tabs, { 섹터: () => list("sector"), 테마: () => list("theme") });
   if (D.ideas) Object.assign(tabs, { 종목: () => list("stocks"), "AI 리서치": reports, "예측 검증": scores });
   if (D.allocation)
@@ -146,7 +148,7 @@ function showRadar(D) {
     const b = document.createElement("button");
     b.textContent = name;
     b.onclick = () => {
-      document.querySelectorAll("button").forEach((x) => {
+      document.querySelectorAll("nav button").forEach((x) => {
         x.className = "";
       });
       b.className = "active";
@@ -159,3 +161,78 @@ function showRadar(D) {
     `Yahoo Finance · 마지막 일봉은 잠정치일 수 있음 · 후보 표본은 ETF 전체 보유 종목과 다름 · 점수는 상승 확률이 아님 · 기준일 누락 ${D.missing.join(", ") || "없음"} · 생성 ${new Date(D.created).toLocaleString("ko")}`;
 }
 showRadar(window.radarData);
+
+function showFlow(D, host, esc) {
+  const { dates, values } = D.flow;
+  const signed = (v) => (v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(1));
+  const date = (i) => dates[i].slice(5).replace("-", "/");
+  const rows = D.rotation.rows;
+  host.innerHTML = `<section id="flow">
+ <div class="row"><div><h2>분야별 주도 흐름</h2><small>SPY 대비 수익률 차이 (%p) · 왼쪽부터 5거래일 간격 · ${date(0)} → ${date(9)}</small></div>
+ <div class="controls">
+ <select aria-label="수익률 측정 기간" id="horizon"><option value="5">단기 · 5일</option><option selected value="20">중기 · 20일</option><option value="63">장기 · 63일</option></select>
+ <select aria-label="정렬 기준" id="ordering"><option value="level">상대강도 순</option><option value="gain">강세 전환 순</option><option value="loss">약세 전환 순</option></select>
+ </div></div>
+ <div class="row legend"><span>시장 하회 <i></i> 시장 상회</span><small>색이 진할수록 격차가 큽니다. ±10%p에서 최대 농도 · Δ는 20거래일 전 대비 변화</small></div>
+ <div id="readout" aria-live="polite"></div><div id="panels"></div>
+ <small>각 칸을 누르면 해당 시점의 수치와 순위가 표시됩니다. 섹터와 테마는 각각 비교하며, 같은 종목이 여러 ETF에 포함될 수 있습니다. ${D.rotation.missing.length ? `데이터 부족으로 제외한 ETF ${esc(D.rotation.missing.join(", "))}` : ""}</small>
+ </section>`;
+  const find = (id) => host.querySelector(`#${id}`);
+  function paint() {
+    const n = find("horizon").value,
+      order = find("ordering").value;
+    const all = rows
+      .map((r) => {
+        const series = values[r.id][n],
+          v = series[9],
+          delta = v == null || series[5] == null ? null : v - series[5];
+        return {
+          ...r,
+          series,
+          v,
+          delta,
+          sort: order === "level" ? v : delta == null ? null : order === "gain" ? delta : -delta,
+        };
+      })
+      .sort((a, b) => (b.sort ?? -Infinity) - (a.sort ?? -Infinity) || a.id.localeCompare(b.id));
+    const sectors = all.filter((x) => x.group === "sector"),
+      themes = all.filter((x) => x.group === "theme");
+    const color = (x) => {
+      if (x == null) return "#edf0f3";
+      const base = [243, 245, 246],
+        to = x >= 0 ? [0, 112, 102] : [181, 65, 33];
+      const alpha = Math.sqrt(Math.min(1, Math.abs(x) / 10));
+      return `rgb(${base.map((v, i) => Math.round(v + alpha * (to[i] - v))).join(",")})`;
+    };
+    function panel(title, list) {
+      return `<div><div class="strip axis"><b>${title}</b>${dates.map((_, i) => `<span>${[0, 3, 6, 9].includes(i) ? date(i) : ""}</span>`).join("")}<span>최근</span><span>Δ</span></div>${list
+        .map(
+          (r) =>
+            `<div class="strip line" data-id="${esc(r.id)}"><span title="${esc(r.name)}"><b>${esc(r.id)}</b>${esc(r.name)}</span>${r.series.map((x, i) => `<button data-time="${i}" aria-label="${esc(r.name)} ${dates[i]} ${signed(x)}%p" style="background:${color(x)}">${x == null ? "×" : ""}</button>`).join("")}<strong>${signed(r.v)}</strong><span class="${r.delta > 0 ? "pos" : "neg"}">${signed(r.delta)}</span></div>`,
+        )
+        .join("")}</div>`;
+    }
+    const cut = Math.max(0, Math.ceil((themes.length - sectors.length) / 2));
+    find("panels").innerHTML =
+      `<div>${panel(`섹터 · ${sectors.length}`, sectors)}${panel(`테마 · 1–${cut}`, themes.slice(0, cut))}</div>${panel(`테마 · ${cut + 1}–${themes.length}`, themes.slice(cut))}`;
+    function inspect(button) {
+      const id = button.closest(".line").dataset.id,
+        i = Number(button.dataset.time);
+      const r = all.find((x) => x.id === id),
+        v = r.series[i],
+        group = r.group === "sector" ? sectors : themes;
+      const known = group.map((x) => x.series[i]).filter((x) => x != null);
+      const rank = known.filter((x) => x > v).length + 1;
+      find("readout").textContent =
+        `${dates[i]}   ·   ${r.name} (${id})   ·   ${n}일 SPY 대비 ${v == null ? "자료 없음" : `${signed(v)}%p   ·   ${r.group === "sector" ? "섹터" : "테마"} ${known.length}개 중 ${rank}위`}`;
+      host.querySelector(".point")?.classList.remove("point");
+      button.classList.add("point");
+    }
+    for (const b of host.querySelectorAll(".line button")) {
+      b.onfocus = b.onclick = b.onpointerenter = () => inspect(b);
+    }
+    inspect(host.querySelector('.line button[data-time="9"]'));
+  }
+  find("horizon").onchange = find("ordering").onchange = paint;
+  paint();
+}

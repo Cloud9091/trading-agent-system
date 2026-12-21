@@ -93,3 +93,20 @@ test("outlook can use a mock engine and refuses invalid tickers", async () => {
     assert.deepEqual((await run(`PICKS: ${t}`)).outlook.sector, []);
   }
 });
+
+import { leadership } from "./flow.mjs";
+
+test("flow compares the same SPY dates and keeps missing quotes empty", () => {
+  const rows = [{ id: "XLK" }];
+  const flow = leadership(market, rows);
+  assert.equal(flow.dates.length, 10);
+  assert.equal(flow.dates[0], dates.at(-46));
+  assert.equal(flow.dates[9], market.date);
+  for (const n of [5, 20, 63]) {
+    const v = metrics(market, "XLK");
+    assert.equal(flow.values.XLK[n][9], Number((v[`r${n}`] - metrics(market, "SPY")[`r${n}`]).toFixed(4)));
+  }
+  const partial = { ...prices.XLK };
+  delete partial[dates.at(-21)];
+  assert.equal(leadership({ ...market, prices: { ...prices, XLK: partial } }, rows).values.XLK[20][9], null);
+});

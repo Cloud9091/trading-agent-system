@@ -1,4 +1,5 @@
 import { readFileSync, renameSync, writeFileSync } from "node:fs";
+import { leadership } from "./flow.mjs";
 import { evaluate } from "./grade.mjs";
 import { symbols } from "./prices.mjs";
 import { history, state } from "./store.mjs";
@@ -8,6 +9,7 @@ export function render(db, id, cfg, m, results) {
     date: m.date,
     created: new Date().toISOString(),
     ...results,
+    flow: results.rotation ? leadership(m, results.rotation.rows) : null,
     extras: Object.fromEntries(
       Object.entries(results).filter(([k]) => !["rotation", "ideas", "allocation"].includes(k)),
     ),
