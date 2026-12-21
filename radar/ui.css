@@ -421,3 +421,71 @@ details {
     font-size: 12px;
   }
 }
+.brief {
+  margin-top: 18px;
+  padding: 20px 24px;
+  border-top: 4px solid #08756c;
+}
+.brief h2 {
+  margin: 8px 0 2px;
+  font-size: clamp(20px, 3vw, 27px);
+  line-height: 1.35;
+  letter-spacing: -0.8px;
+}
+.brief p {
+  font-size: 15px;
+  color: #304b5d;
+  line-height: 1.6;
+  margin: 6px 0 12px;
+  word-break: keep-all;
+}
+.brief > .row > b,
+.watch b {
+  color: #006a63;
+}
+.brief .watch {
+  font-size: 14px;
+  margin: 12px 0 6px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+.facts > div {
+  padding: 10px 14px;
+  background: #f3f7f8;
+  border-radius: 9px;
+}
+.facts > div > span {
+  float: right;
+  color: #486273;
+  font-size: 13px;
+}
+.facts > div > div {
+  font-size: 17px;
+  font-weight: 600;
+}
+.brief details {
+  border: 0;
+  padding: 6px 0 0;
+  color: #345162;
+  font-size: 13px;
+  overflow: auto;
+}
+@media (max-width: 960px) {
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .facts > div {
+    padding: 6px 10px;
+  }
+  .facts > div > div {
+    font-size: 15px;
+  }
+  .brief {
+    padding: 14px;
+  }
+}

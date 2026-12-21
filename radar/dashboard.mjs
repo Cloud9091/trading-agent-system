@@ -11,7 +11,9 @@ export function render(db, id, cfg, m, results) {
     ...results,
     flow: results.rotation ? leadership(m, results.rotation.rows) : null,
     extras: Object.fromEntries(
-      Object.entries(results).filter(([k]) => !["rotation", "ideas", "allocation"].includes(k)),
+      Object.entries(results).filter(
+        ([k]) => !["rotation", "ideas", "allocation", "changes", "brief"].includes(k),
+      ),
     ),
     missing: symbols.filter((s) => !m.prices[s]?.[m.date]),
     weekly: history(db, id, "weekly")[0],

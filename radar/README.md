@@ -58,4 +58,14 @@ python3 radar/schedule.py weekly-ai
 python3 radar/schedule.py off
 ```
 
-위 명령은 각각 정량 전용 등록, 주간 AI 포함 등록, 등록 해제다. 같은 LaunchAgent를 교체하므로 한 가지 모드만 적용된다.
+위 명령은 각각 일일 감지 등록, 주간 심층 AI 포함 등록, 등록 해제다. 같은 LaunchAgent를 교체하므로 한 가지 모드만 적용된다.
+
+## 시장 변화 브리핑
+
+기본 rotation 프로필의 changes 레이어가 5거래일 전과 현재의 20거래일 SPY 대비 초과수익률을 비교한다. 두 시점 모두 계산 가능한 분야만 집계한다. 시장 상회 여부가 바뀌거나 주도 상태에 들어가거나 이탈하면서 변화 폭이 섹터 4%p, 테마 8%p 이상일 때 신호로 기록한다. 임계값은 profiles/rotation.json의 changes.options에 있다. 이 값은 초기 설정이며 수익률을 예측하는 검증된 기준이 아니다.
+
+- scheduled는 기존 Mac 시간표에 따라 시세를 갱신하고 새 신호가 있을 때만 AI 브리핑을 호출한다. daily 모드에도 적용된다. 최근 5거래일 내 직전 성공 브리핑과 같은 신호뿐이면 생략한다. 별도 주간 심층 분석과 독립적이다.
+- brief.enabled를 false로 설정하면 새 요약 호출이 중단된다. brief.minutes와 brief.tokens는 엔진 중단 기준이다. 프로필과 시세 날짜별로 최대 한 번 시도한다. 실패하거나 당일 근거가 바뀌면 정량 정보만 표시한다.
+- 수동 실행은 `node radar/run.mjs update rotation` 다음에 `node radar/run.mjs brief rotation`을 사용한다. view와 update 자체에서는 모델을 호출하지 않는다.
+- AI에는 시장 상회 섹터 수와 대표 분야의 변화만 전달한다. 원인이나 실제 자금 흐름을 확인하는 기능은 없다. 펼침 메뉴에서는 감지 기준과 전체 신호를 확인할 수 있다.
+- 예약 실행은 로컬 state/rotation.html을 갱신한다. 공개 Pages 스냅샷은 별도 배포 시점에만 바뀐다.

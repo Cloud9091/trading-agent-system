@@ -1,4 +1,5 @@
 import { writeFileSync } from "node:fs";
+import { brief } from "./brief.mjs";
 import { render } from "./dashboard.mjs";
 import { execute, profile, valid } from "./pipeline.mjs";
 import { ny, refresh, universe } from "./prices.mjs";
@@ -6,8 +7,8 @@ import { research } from "./research.mjs";
 import { history, market, open, record, state } from "./store.mjs";
 
 const [action = "view", id = "rotation"] = process.argv.slice(2);
-if (!["update", "view", "ai", "scheduled"].includes(action))
-  throw Error("update | view | ai | scheduled [profile]");
+if (!["update", "view", "ai", "scheduled", "brief"].includes(action))
+  throw Error("update | view | ai | scheduled | brief [profile]");
 const cfg = profile(valid(id)),
   db = open();
 const stamp = new Date(`${ny()}T00:00Z`);
@@ -25,6 +26,15 @@ if (action !== "view") {
     record(db, id, "weekly", week, { ...snapshot, ...results.ideas });
   }
   if (results.allocation) record(db, id, "allocation", m.date, { ...snapshot, ...results.allocation });
+}
+if (results.changes) {
+  const ask = ["brief", "scheduled"].includes(action)
+    ? (q) => research(q, { ...cfg.brief, agents: [], summary: true })
+    : null;
+  const note = await brief(db, id, results.changes, cfg.brief, ask);
+  const { status, model, headline, why, watch } = note;
+  results.brief = { status, model, headline, why, watch };
+  console.log("change detection", results.changes.date, results.changes.events.length, status);
 }
 function publish() {
   render(db, id, cfg, m, results);

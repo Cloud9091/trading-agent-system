@@ -7,8 +7,10 @@
     {
       "plugin": "discovery",
       "options": { "count": 10, "weights": { "short": 10, "rs": 25, "long": 20, "acc": 15, "strength": 30 } }
-    }
+    },
+    { "plugin": "changes", "options": { "sector": 4, "theme": 8 } }
   ],
+  "brief": { "enabled": true, "tokens": 30000, "minutes": 2 },
   "research": {
     "plugin": "outlook",
     "agents": ["rotation", "trend", "supply", "strategist", "equity", "risk"],

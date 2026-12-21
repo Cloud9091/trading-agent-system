@@ -17,6 +17,57 @@ function showRadar(D) {
     .slice(0, 3)
     .map((x) => x.id);
   el("stamp").textContent = `US  /  ${D.id}  ·  시세 ${D.date}`;
+  if (D.changes) {
+    const c = D.changes,
+      note = D.brief,
+      ai = note?.status === "ok";
+    const move = c.above < c.wasAbove ? "축소" : c.above > c.wasAbove ? "확대" : "유지";
+    const fallback = {
+      quiet: "감지 기준을 넘는 변화 없음",
+      repeat: "최근과 같은 전환 신호",
+      unavailable: "AI 응답 미확인",
+      pending: "AI 분석 대기",
+      off: "AI 요약 꺼짐",
+      revised: "시세 수정으로 이전 해석 제외",
+    };
+    const rising = c.events.find((x) => x.phase === "주도" && x.prevPhase !== "주도");
+    const lead = c.total
+      ? `SPY를 앞선 섹터 ${c.wasAbove}개 → ${c.above}개${rising ? ` · ${esc(rising.name)} 주도 진입` : ` · 강세 범위 ${move}`}`
+      : "비교할 섹터 시세가 부족합니다";
+    const sentence = (s) =>
+      esc(s)
+        .replace(/(했다|았다|었다|이다|된다|한다) (?=[가-힣])/g, "$1. ")
+        .replace(/([^.!?])$/, "$1.");
+    const evidence = c.evidence
+      .map(
+        (
+          x,
+        ) => `<div><b>${esc(x.name)} <small>${esc(x.id)}</small></b><span>${x.prevPhase === x.phase ? `${x.phase} 유지` : `${x.prevPhase} → ${x.phase}`}</span>
+ <div>${pct(x.prev, "%p")} → ${pct(x.rs, "%p")}</div></div>`,
+      )
+      .join("");
+    el("brief").innerHTML = `<section class="brief">
+ <div class="row"><b>${ai ? "AI 시장 브리핑" : "정량 시장 브리핑"} &nbsp; <small>${ai ? esc(note.model) : (fallback[note?.status] ?? "")}</small></b><small>${c.from} → ${c.date} · 5거래일 변화</small></div>
+ <h2>${lead}</h2>
+ ${ai ? `<p>${sentence(note.why)}</p>` : ""}
+ <div class="facts">${evidence}</div>
+ ${ai ? `<p class="watch"><b>확인할 신호</b> ${sentence(note.watch)}</p>` : ""}
+ <div class="row"><small>최근 20거래일 수익률 − SPY 수익률 · 비교 섹터 ${c.total}개</small></div>
+ <details><summary>주요 변화 ${c.events.length}건과 판정 기준</summary>
+ ${ai ? `<p>AI 판단 · ${sentence(note.headline)}</p>` : ""}
+ <p>시장 대비 우위가 뒤집히거나 주도 구간에 진입·이탈한 분야 중 초과 수익률 변화가 섹터 ${c.thresholds.sector}%p, 테마 ${c.thresholds.theme}%p 이상인 경우입니다. 가격 변화만으로 원인을 확인할 수는 없습니다.</p>
+ ${table(
+   ["분야", "구분", "상태 변화", c.from, c.date, "차이"],
+   c.events.map((x) => [
+     esc(x.name),
+     x.group === "sector" ? "섹터" : "테마",
+     `${x.prevPhase} → ${x.phase}`,
+     pct(x.prev, "%p"),
+     pct(x.rs, "%p"),
+     pct(x.delta, "%p"),
+   ]),
+ )}</details></section>`;
+  }
   el("cards").innerHTML = D.ideas
     ? card("현재 주도 · 20일 상대강도", current.join("  "), "SPY 대비 수익률 순위") +
       card(

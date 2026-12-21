@@ -110,3 +110,61 @@ test("flow compares the same SPY dates and keeps missing quotes empty", () => {
   delete partial[dates.at(-21)];
   assert.equal(leadership({ ...market, prices: { ...prices, XLK: partial } }, rows).values.XLK[20][9], null);
 });
+
+import { brief, parseBrief } from "./brief.mjs";
+import { detect } from "./layers/changes.mjs";
+
+test("changes require a transition and material change on matched series", () => {
+  const rows = ["a", "b", "c", "d", "missing"].map((id, i) => ({
+    id,
+    group: i === 2 ? "theme" : "sector",
+    phase: "주도",
+    rs: 3,
+  }));
+  const before = new Map([
+    ["a", { phase: "회복", rs: -1 }],
+    ["b", { phase: "회복", rs: -0.5 }],
+    ["c", { phase: "회복", rs: -1 }],
+    ["d", { phase: "주도", rs: 12 }],
+  ]);
+  const s = detect(rows, before, { sector: 4, theme: 8 });
+  assert.deepEqual(
+    s.events.map((x) => x.id),
+    ["a"],
+  );
+  assert.deepEqual([s.total, s.wasAbove, s.above], [3, 1, 3]);
+});
+test("daily brief deduplicates and never reuses stale explanations", async () => {
+  const db = open(":memory:");
+  let calls = 0;
+  const ask = async () => {
+    calls++;
+    return {
+      complete: true,
+      text: JSON.stringify({ headline: "시장 강세 축소", why: "일부만 상승", watch: "확산 여부" }),
+    };
+  };
+  const data = {
+    date: "2026-12-21",
+    from: "2026-12-14",
+    events: [{ id: "SMH", phase: "주도" }],
+    evidence: [],
+  };
+  const run = (diff = {}) => brief(db, "r", { ...data, ...diff }, { enabled: true }, ask);
+  assert.equal((await run({ events: [] })).status, "quiet");
+  assert.equal((await run()).status, "ok");
+  assert.equal((await run()).status, "ok");
+  assert.equal((await run({ total: 7 })).status, "revised");
+  assert.equal((await run({ date: "2026-12-22" })).status, "repeat");
+  assert.equal(calls, 1);
+  assert.throws(() => parseBrief('{"headline":"<script>"}'));
+  const failed = () =>
+    brief(db, "fail", data, { enabled: true }, async () => {
+      calls++;
+      throw Error("no model");
+    });
+  assert.equal((await failed()).status, "unavailable");
+  await failed();
+  assert.equal(calls, 2);
+  db.close();
+});

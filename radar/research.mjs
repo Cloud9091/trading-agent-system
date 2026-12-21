@@ -12,15 +12,21 @@ export async function agents(names) {
 }
 export async function research(question, cfg) {
   const { agents: names, tokens, minutes } = cfg;
-  if (!names.length || !Number.isInteger(tokens) || tokens <= 0 || !Number.isInteger(minutes) || minutes < 1)
+  if (
+    (!names.length && !cfg.summary) ||
+    !Number.isInteger(tokens) ||
+    tokens <= 0 ||
+    !Number.isInteger(minutes) ||
+    minutes < 1
+  )
     throw Error("Invalid research budget");
   const catalog = await agents(names);
   const paths = resolvePaths();
   const settings = await loadSettings(process.env, {
     paths,
-    limits: { question: { time: `${minutes}m`, tokens }, subagentsPerQuestion: names.length },
+    limits: { question: { time: `${minutes}m`, tokens }, subagentsPerQuestion: names.length || 1 },
   });
-  if (settings.problems.length || !settings.model || !settings.tauricKey)
+  if (settings.problems.length || !settings.model || (!cfg.summary && !settings.tauricKey))
     throw Error(`Check model and Tauric configuration ${settings.problems.join(" ")}`);
   const { model } = settings;
   const { window } = await resolveContextWindow(model, { chatgptAuthPath: paths.chatgptAuth });
@@ -33,7 +39,7 @@ export async function research(question, cfg) {
     contextWindow: window,
     chatgptAuthPath: paths.chatgptAuth,
     secrets: settings.keys,
-    tauricKey: settings.tauricKey,
+    ...(cfg.summary ? { providers: {} } : { tauricKey: settings.tauricKey }),
   });
   const turn = engine.ask(question);
   const runs = {},
