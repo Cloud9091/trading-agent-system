@@ -18,6 +18,7 @@ export function checkSnapshot(html) {
     data.rotation?.rows.filter((r) => r.group === "sector").length !== 11 ||
     !data.v2?.calls?.length ||
     data.v2.ledger ||
+    data.shadow?.call ||
     data.weekly ||
     !html.includes("showRadar(window.radarData)")
   )

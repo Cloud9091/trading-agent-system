@@ -8,6 +8,7 @@ import { execute, profile, valid } from "./pipeline.mjs";
 import { issue } from "./predict.mjs";
 import { ny, refresh, universe } from "./prices.mjs";
 import { research } from "./research.mjs";
+import { archivePrices, gradeShadow, observe } from "./shadow/live.mjs";
 import { history, market, open, record, state } from "./store.mjs";
 
 const [action = "view", id = "rotation"] = process.argv.slice(2);
@@ -20,6 +21,15 @@ try {
   const stamp = new Date(`${ny()}T00:00Z`);
   stamp.setUTCDate(stamp.getUTCDate() - ((stamp.getUTCDay() + 6) % 7));
   const week = stamp.toISOString().slice(0, 10);
+  const shadow = id === "rotation" && !process.argv.includes("--no-shadow");
+  if (shadow && ["update", "scheduled"].includes(action)) {
+    try {
+      archivePrices(db);
+    } catch (e) {
+      run.warning = "수정 전 시세 보관 실패";
+      console.error(run.warning, e.message);
+    }
+  }
   if (action === "update" || action === "scheduled")
     await refresh(db, (info) => {
       run.collection = info;
@@ -62,6 +72,15 @@ try {
     if (status === "unavailable") run.warning = "브리핑 미완료";
     results.brief = { status, model, headline, why, watch };
     console.log("change detection", results.changes.date, results.changes.events.length, status);
+  }
+  if (shadow && ["scheduled", "update", "forecast"].includes(action)) {
+    try {
+      gradeShadow(db, m);
+      if (routed) await observe(db, m, results);
+    } catch (e) {
+      run.warning = "비교 모델 자료 미확인";
+      console.error(run.warning, e.message);
+    }
   }
   function publish() {
     run.stage = "대시보드 생성";

@@ -183,6 +183,7 @@ function showRadar(D) {
   }
   const tabs = {};
   if (D.flow) tabs["시장 흐름"] = () => showFlow(D, el("screen"), esc);
+  if (D.shadow) tabs["모델 검증"] = () => window.shadowPanel(D.shadow, { el, table, esc, section });
   if (D.v2) {
     el("cards").hidden = true;
     el("cards").style.display = "none";
@@ -212,6 +213,7 @@ function showRadar(D) {
   if (!Object.keys(tabs).length)
     tabs.결과 = () => (el("screen").innerHTML = section(`<pre>${esc(JSON.stringify(D, null, 2))}</pre>`));
   const routes = {
+    "모델 검증": "validation",
     "전망 기록": "forecasts",
     "세 가지 점수": "scores",
     "전략 비교": "compare",

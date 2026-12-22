@@ -3,6 +3,7 @@ import { leadership } from "./flow.mjs";
 import { evaluate } from "./grade.mjs";
 import { symbols } from "./prices.mjs";
 import { registry } from "./registry.mjs";
+import { dashboardShadow } from "./shadow/live.mjs";
 import { history, state } from "./store.mjs";
 export function render(db, id, cfg, m, results, isPublic = process.argv.includes("--public")) {
   const data = {
@@ -23,6 +24,13 @@ export function render(db, id, cfg, m, results, isPublic = process.argv.includes
     attempt: history(db, id, "attempt")[0],
     grades: evaluate(db, id, m, cfg.calendar?.horizons ?? []),
   };
+  if (id === "rotation") {
+    try {
+      data.shadow = dashboardShadow(db, m, isPublic);
+    } catch (e) {
+      console.error("shadow dashboard unavailable", e.message);
+    }
+  }
   if (isPublic) {
     delete data.weekly;
     delete data.attempt;
@@ -46,7 +54,7 @@ export function render(db, id, cfg, m, results, isPublic = process.argv.includes
       )
       .replace("/*CSS*/", () => readFileSync(new URL("ui.css", import.meta.url), "utf8"))
       .replace("/*UI*/", () =>
-        ["maps.js", "future.js", "ui.js"]
+        ["maps.js", "future.js", "shadow/ui.js", "ui.js"]
           .map((f) => readFileSync(new URL(f, import.meta.url), "utf8"))
           .join("\n"),
       )

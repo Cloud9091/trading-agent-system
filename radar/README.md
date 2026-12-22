@@ -95,3 +95,23 @@ rotation 대시보드의 시스템 운영 링크 또는 `radar/state/operations.
 - 최근 90회 중 예약 작업 또는 전체 작업을 선택한다. 시간과 최대 상주 메모리는 Node 프로세스 시작부터 운영 화면 작성 직전까지 측정한다. CPU는 누적 사용자·시스템 시간이다. 디스크는 작업 볼륨의 가용량, 운영 파일은 state의 일반 파일 크기 합계다.
 - 시세 조회에 실패한 종목과 분석 실패 단계를 확인할 수 있다. 강제 종료로 종료 기록이 없는 실행은 다음 화면 생성 시 종료 미확인으로 나온다. 자세한 오류는 state/schedule-error.log에서 확인한다. 디스크 여유 10 GiB 미만이나 마지막 예약 작업 이후 96시간 경과 시 화면에 경고한다.
 - 역할별 토큰 집계는 계측 도입 후 모델 단계 사용량이 보고된 작업부터 표시한다. 기존 작업은 총량만 유지한다. 예산은 프로필 공통이며 실행 이력은 rotation만 수집한다.
+
+## v3 병렬 검증
+
+기본 모델과 AI 질문은 v2로 유지한다. rotation 예약 실행은 현재 날짜의 비교 전략을 한 번 더 계산하고 별도로 기록한다. 분석기가 독립적으로 실패해도 기존 전망은 유지한다. `--no-shadow`로 병렬 관측을 끌 수 있다. 승격은 자동으로 처리하지 않는다.
+
+- [검증 규칙](shadow/protocol.md)과 [고정 v2 설정](shadow/baseline.json)을 참고한다. 평가 화면은 [모델 검증](https://cloud9091.github.io/trading-agent-system/sector-radar.html#validation)에 있다.
+- A는 20일 모멘텀, B는 기존 모델이다. C·D·E는 B에 거시·심리·두 신호를 각각 추가한다. P는 단기 반전, 중기 추세, 장기 추세를 분리한 가격 모델이다. F는 P와 두 신호를 결합한다. 거시와 심리의 순위 점수 가중치는 각각 0.25, 기본 가격 점수는 1이다. 위험 국면 분류는 분석용이다. 공통 점수를 모든 섹터에 똑같이 더하지 않는다.
+- 미국 [재무부](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed)의 2년물, 10년물과의 차이, 실질 10년물, UUP·USO·CPER·HYG/IEF를 거시 변수로 사용한다. [VIX](https://www.cboe.com/tradable_products/vix/faqs)와 RSP/SPY는 예상 변동성과 시장 참여의 대용치다. 실제 신용 스프레드나 투자자 설문을 뜻하지 않는다. 각 요인의 20일 표준화 변화와 126일 섹터 초과수익 상관을 결합한다. 재무부·VIX는 1세션을 지연하며 최대 3세션 전 관측까지 허용한다. 필수 입력이 부족하면 전망을 생략한다.
+- FRED의 CPIAUCSL, PCEPI, UNRATE, IPMAN은 수집 시점부터 로컬에만 보관한다. 과거 발표 시점은 알 수 없으므로 점수에서 제외한다. 시세 수정 전 최근 132거래일과 새 입력을 압축 보관한다. 원천별 수집 시각과 해시를 기록한다. 별도 가설은 모멘텀 상위 3개 밖의 후보가 해당 기간에 실제 상위 3개에 진입하는지 확인한다. 문장형 AI 촉매를 자동 검증하지 않는다.
+- 정밀도는 신규 선정 중 실제 신규 진입 비율이고 포착률은 실제 신규 진입 중 사전 포착 비율이다. 보유 기간 길이의 이동 블록을 1,500회 재표집한다. 겹친 평가, 현재 표본 고정, 수정 가격, 시장별 휴장 차이와 짧은 표본의 한계가 있다. 평균은 독립 투자 사례의 누적 수익률이 아니다. 스냅샷 자료는 state/research-v3에만 있다. 신규 설치에서 다시 수집하면 값이 달라질 수 있다.
+- 재현 명령은 아래 순서로 실행한다. 검증 스크립트는 기존 164일 진단의 적중 건수까지 대조한다. 마지막 명령은 성과 요건 미달 시 종료 코드 2를 반환한다.
+
+```sh
+node radar/shadow/collect.mjs
+node radar/shadow/sources.mjs
+node radar/shadow/replay.mjs
+node radar/shadow/verify.mjs
+node --test radar/test.mjs radar/shadow/test.mjs
+node radar/shadow/replay.mjs --gate
+```

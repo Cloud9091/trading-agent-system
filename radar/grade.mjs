@@ -2,7 +2,8 @@ import { ny } from "./prices.mjs";
 import { history, record } from "./store.mjs";
 // Use the first close strictly after publication (New York date), then hold for h sessions.
 export function grade(m, call, h) {
-  const start = m.dates.findIndex((d) => d > ny(new Date(call.issued)));
+  const issuedDay = ny(new Date(call.issued));
+  const start = m.dates.findIndex((d) => d > issuedDay);
   const from = m.dates[start],
     to = m.dates[start + h];
   if (start < 0 || !to) return;
@@ -98,8 +99,9 @@ export function evaluate(db, profile, m, horizons) {
 // An issued cohort supplies one common timestamp and universe for every strategy.
 export function reviewV2(db, id, m, calls) {
   const past = savedGrades(db, id, "v2");
-  return calls.flatMap((call) =>
-    call.quant.map((q) => {
+  return calls.flatMap((call) => {
+    const issuedDay = ny(new Date(call.issued));
+    return call.quant.map((q) => {
       const h = q.h,
         a = call.ai?.find((x) => x.h === h);
       const compare = {
@@ -116,11 +118,11 @@ export function reviewV2(db, id, m, calls) {
         date: call.date,
         issued: call.issued,
         h,
-        from: score?.from ?? m.dates.find((d) => d > ny(new Date(call.issued))),
+        from: score?.from ?? m.dates.find((d) => d > issuedDay),
         to: score?.to,
         status: !score ? "대기" : settled(score) ? "확정" : "시세 대기",
         scores: score?.scores,
       };
-    }),
-  );
+    });
+  });
 }
