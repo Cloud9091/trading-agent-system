@@ -1,8 +1,9 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { brief } from "./brief.mjs";
 import { budgeted } from "./control.mjs";
 import { render } from "./dashboard.mjs";
 import { finishMonitor, startMonitor } from "./monitor.mjs";
+import { deploy } from "./pages.mjs";
 import { execute, profile, valid } from "./pipeline.mjs";
 import { issue } from "./predict.mjs";
 import { ny, refresh, universe } from "./prices.mjs";
@@ -102,6 +103,12 @@ try {
         publish();
       }
     } else console.log("AI already attempted", week);
+  }
+  if (action === "scheduled" && id === "rotation" && process.argv.includes("--pages") && !process.exitCode) {
+    run.stage = "Pages 배포";
+    const path = render(db, id, cfg, m, results, true);
+    run.pages = deploy(readFileSync(path, "utf8"));
+    console.log("Pages", run.pages);
   }
   run.status = process.exitCode ? "실패" : run.warning ? "주의" : "완료";
 } finally {

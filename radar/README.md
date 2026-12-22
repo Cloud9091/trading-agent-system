@@ -77,7 +77,15 @@ python3 radar/schedule.py off
 - brief.enabled를 false로 설정하면 새 요약 호출이 중단된다. brief.minutes와 brief.tokens는 엔진 중단 기준이다. 프로필과 시세 날짜별로 최대 한 번 시도한다. 실패하거나 당일 근거가 바뀌면 정량 정보만 표시한다.
 - 수동 실행은 `node radar/run.mjs update rotation` 다음에 `node radar/run.mjs brief rotation`을 사용한다. view와 update 자체에서는 모델을 호출하지 않는다.
 - 브리핑 AI에는 시장 상회 섹터 수와 대표 분야의 변화만 전달한다. 원인이나 실제 자금 흐름을 확인하는 기능은 없다. 펼침 메뉴에서는 감지 기준과 전체 신호를 확인할 수 있다.
-- 예약 실행은 로컬 state/rotation.html을 갱신한다. 공개 Pages 스냅샷은 별도 배포 시점에만 바뀐다.
+- 예약 실행은 로컬 state/rotation.html을 갱신한다. 공개 배포는 별도 모드로 설정한다.
+
+## GitHub Pages 자동 배포
+
+`python3 radar/schedule.py daily-pages`는 화~토 08시 15분 기존 작업에 `--pages`를 추가한다. Mac에서 로그인과 네트워크, GitHub 쓰기 인증이 필요하다. `python3 radar/schedule.py daily`로 바꾸면 로컬 운영만 유지한다.
+
+분석 후 운영 장부와 로컬 설정을 제외한 시장 분석 및 완료된 리서치를 공개한다. 시세 수집 실패로 작업이 중단되거나 비밀정보 의심 문자열을 발견하면 게시하지 않는다. 생성 시각만 다르면 건너뛴다. 원격 main에서 임시 인덱스를 만들고 sector-radar.html 한 파일만 커밋한다. 강제 푸시는 하지 않는다. 로컬 main이 원격과 같고 작업 폴더가 깨끗할 때만 자동으로 동기화한다. 배포 결과는 state/schedule.log와 schedule-error.log에서 확인한다.
+
+[공개 시장 대시보드](https://cloud9091.github.io/trading-agent-system/sector-radar.html)
 
 ## 로컬 시스템 운영 모니터링
 

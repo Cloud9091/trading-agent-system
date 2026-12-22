@@ -154,13 +154,14 @@ function showRadar(D) {
         ? "<p>최근 실행이 아직 완료되지 않았습니다. 로그를 확인하세요.</p>"
         : "") +
         (D.ai
-          .map(
-            (a, i) =>
-              `<details ${!i ? "open" : ""}><summary>${esc(`${a.period} · ${a.model} · ${a.complete ? "완료" : "불완전"} · ${Math.round(a.ms / 1000)}초`)}</summary><p>${esc(
-                Object.values(a.runs)
-                  .map((x) => x.name + (x.done ? " ✓" : " ?"))
-                  .join(" / "),
-              )} · 입력 ${a.usage.inputTokens} · 출력 ${a.usage.outputTokens}</p><p>검증 기준은 아래 AI 원문보다 우선합니다. 뉴욕 발행일 다음 거래일 종가부터 5·20·60거래일 후까지 비교합니다.</p><pre>${esc(a.text)}</pre></details>`,
+          .map((a, i) =>
+            !a.usage
+              ? `<details ${!i ? "open" : ""}><summary>${esc(a.period)} · ${esc(a.model)}</summary><pre>${esc(a.text)}</pre></details>`
+              : `<details ${!i ? "open" : ""}><summary>${esc(`${a.period} · ${a.model} · ${a.complete ? "완료" : "불완전"} · ${Math.round(a.ms / 1000)}초`)}</summary><p>${esc(
+                  Object.values(a.runs)
+                    .map((x) => x.name + (x.done ? " ✓" : " ?"))
+                    .join(" / "),
+                )} · 입력 ${a.usage.inputTokens} · 출력 ${a.usage.outputTokens}</p><p>검증 기준은 아래 AI 원문보다 우선합니다. 뉴욕 발행일 다음 거래일 종가부터 5·20·60거래일 후까지 비교합니다.</p><pre>${esc(a.text)}</pre></details>`,
           )
           .join("") || "저장된 보고서가 없습니다."),
     );

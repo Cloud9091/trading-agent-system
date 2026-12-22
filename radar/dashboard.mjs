@@ -4,7 +4,7 @@ import { evaluate } from "./grade.mjs";
 import { symbols } from "./prices.mjs";
 import { registry } from "./registry.mjs";
 import { history, state } from "./store.mjs";
-export function render(db, id, cfg, m, results) {
+export function render(db, id, cfg, m, results, isPublic = process.argv.includes("--public")) {
   const data = {
     id,
     date: m.date,
@@ -23,18 +23,14 @@ export function render(db, id, cfg, m, results) {
     attempt: history(db, id, "attempt")[0],
     grades: evaluate(db, id, m, cfg.calendar?.horizons ?? []),
   };
-  const isPublic = process.argv.includes("--public");
-  if (isPublic)
-    for (const report of data.ai) {
-      for (const run of Object.values(report.runs ?? {})) {
-        delete run.input;
-        delete run.output;
-        delete run.steps;
-      }
-    }
-  if (isPublic && data.v2) {
-    delete data.v2.ledger;
+  if (isPublic) {
     delete data.weekly;
+    delete data.attempt;
+    data.extras = {};
+    if (data.v2) delete data.v2.ledger;
+    data.ai = data.ai
+      .filter((a) => a.complete)
+      .map(({ period, model, text, complete }) => ({ period, model, text, complete }));
   }
   const template = readFileSync(new URL("page.html", import.meta.url), "utf8");
   const path = `${state + id + (isPublic ? "-public" : "")}.html`;
@@ -58,4 +54,5 @@ export function render(db, id, cfg, m, results) {
   );
   renameSync(tmp, path);
   console.log(path);
+  return path;
 }

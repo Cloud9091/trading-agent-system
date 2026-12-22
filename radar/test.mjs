@@ -346,3 +346,24 @@ test("agent tokens count model steps once and include set-aside usage", async ()
   );
   db.close();
 });
+
+import { checkSnapshot } from "./pages.mjs";
+
+test("public deployment requires a complete rotation snapshot without local data", () => {
+  const data = {
+    id: "rotation",
+    date: dates[0],
+    flow: {},
+    rotation: { rows: Array(11).fill({ group: "sector" }) },
+    v2: { calls: [{}] },
+  };
+  const snapshot = () => "window.radarData=" + JSON.stringify(data) + ";\nshowRadar(window.radarData)";
+  assert.equal(checkSnapshot(snapshot()), dates[0]);
+  for (const value of ["Bearer abcdefghijkl", "/Users/example", "refresh_token", "person@example.com"])
+    assert.throws(() => checkSnapshot(snapshot() + value));
+  data.v2.ledger = {};
+  assert.throws(() => checkSnapshot(snapshot()));
+  delete data.v2.ledger;
+  data.rotation.rows.pop();
+  assert.throws(() => checkSnapshot(snapshot()));
+});
