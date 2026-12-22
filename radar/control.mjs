@@ -32,6 +32,8 @@ export function usage(db, day = ny()) {
       tokens,
       ms: r?.ms,
       agents: job.agents,
+      details: r?.details,
+      measured: r?.measured,
     };
   });
   return { spent, jobs };
@@ -69,6 +71,14 @@ export async function budgeted(db, { id, route, date, options, limits }, invoke)
     record(db, "@budget", "receipt", key, {
       status: result?.status ?? "error",
       ms: result?.ms,
+      measured: Number.isSafeInteger(used) && used > 0,
+      details: Object.values(result?.runs ?? {}).map(({ name, steps, input, output, done }) => ({
+        name,
+        steps,
+        input,
+        output,
+        done,
+      })),
       used: Number.isSafeInteger(used) && used > 0 ? used : options.tokens,
     });
   }

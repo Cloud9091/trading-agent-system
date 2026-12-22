@@ -12,7 +12,7 @@ export const symbols = [...new Set(["SPY", ...universe.flatMap((x) => [x.id, ...
 export function ny(date = new Date()) {
   return date.toLocaleDateString("sv-SE", { timeZone: "America/New_York" });
 }
-export async function refresh(db) {
+export async function refresh(db, report = () => {}) {
   const { daily } = yahooProvider().capabilities.priceHistory;
   const window = { from: ny(new Date(Date.now() - 420 * 86400000)), to: ny() };
   const batch = new Map();
@@ -40,6 +40,7 @@ export async function refresh(db) {
     }
   }
   await Promise.all([worker(), worker(), worker()]);
+  report({ total: symbols.length, received: batch.size, failed });
   console.log("Yahoo", symbols.length, "failed", failed);
   if (
     !batch.has("SPY") ||

@@ -16,6 +16,15 @@ export async function agents(names, bindings = {}) {
   }
   return { ...catalog, agents };
 }
+export function countStep(agent, event) {
+  if (!agent || event.type !== "model.step.completed") return;
+  agent.steps = (agent.steps ?? 0) + 1;
+  for (const u of [event.usage, event.setAside])
+    if (u) {
+      agent.input = (agent.input ?? 0) + u.inputTokens;
+      agent.output = (agent.output ?? 0) + u.outputTokens;
+    }
+}
 export async function research(question, cfg) {
   const { agents: names, tokens, minutes } = cfg;
   if (
@@ -54,6 +63,7 @@ export async function research(question, cfg) {
   for await (const { run, event: e } of turn.events) {
     if (e.type === "agent.started") console.log("starting", e.agent, e.model);
     if (e.type === "agent.started") runs[run] = { name: e.agent, model: e.model, done: false };
+    countStep(runs[run], e);
     if (e.type === "agent.completed") runs[run].done = true;
     if (e.type === "turn.completed") sources = e.sources ?? [];
     if (["agent.failed", "tool.failed"].includes(e.type)) errors.push(`${e.type} ${run}`);

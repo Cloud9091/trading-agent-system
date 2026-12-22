@@ -24,6 +24,14 @@ export function render(db, id, cfg, m, results) {
     grades: evaluate(db, id, m, cfg.calendar?.horizons ?? []),
   };
   const isPublic = process.argv.includes("--public");
+  if (isPublic)
+    for (const report of data.ai) {
+      for (const run of Object.values(report.runs ?? {})) {
+        delete run.input;
+        delete run.output;
+        delete run.steps;
+      }
+    }
   if (isPublic && data.v2) {
     delete data.v2.ledger;
     delete data.weekly;
@@ -34,6 +42,12 @@ export function render(db, id, cfg, m, results) {
   writeFileSync(
     tmp,
     template
+      .replace(
+        "<header>",
+        !isPublic && id === "rotation"
+          ? '<header><a href="operations.html" style="order:3;color:#007066;font-weight:650">시스템 운영 ↗</a>'
+          : "<header>",
+      )
       .replace("/*CSS*/", () => readFileSync(new URL("ui.css", import.meta.url), "utf8"))
       .replace("/*UI*/", () =>
         ["maps.js", "future.js", "ui.js"]

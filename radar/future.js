@@ -147,7 +147,7 @@ window.forecastUI = (D, tabs, { el, esc, table, section, pct }) => {
   );
   if (ledger)
     tabs["실행 현황"] = show(
-      () => `<h2>v2 토큰 예산</h2><p>생성 시점의 로컬 집계입니다. 실패·미완료 작업은 예약량을 반영합니다. ChatGPT 구독 잔량과 다릅니다.</p>${table(
+      () => `${D.id === "rotation" ? '<a href="operations.html">시스템 운영 모니터링 열기 ↗</a>' : ""}<h2>v2 토큰 예산</h2><p>생성 시점의 로컬 집계입니다. 실패·미완료 작업은 예약량을 반영합니다. ChatGPT 구독 잔량과 다릅니다.</p>${table(
         ["기간", "사용 및 예약", "한도", "잔여"],
         ["day", "week", "month"].map((k, i) => [
           ["오늘", "이번 주", "이번 달"][i],

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시스템 운영 · Sector Radar</title>
+<style>
+/*CSS*/
+a{color:#00695d;font-weight:650}
+#summary{background:#103448;color:white;margin-top:22px}
+#summary small,#summary p{color:#c4dfed}
+#summary h2{margin:8px 0}
+#summary b{color:#9debd5}
+#summary em{font-style:normal;color:#ffd094}
+#metrics article:first-child{background:white;color:inherit}
+#metrics article:first-child small{color:#536a79}
+#metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+#metrics article{padding:15px}
+#metrics strong{font-size:clamp(17px,2vw,24px)}
+.first{display:flex;align-items:center;height:46px;margin:8px 0;color:#007568;border-bottom:2px solid #b3ddd6}svg{display:block;width:100%;height:46px;margin:8px 0}
+meter{width:100%;height:14px;accent-color:#007568}
+section{margin-bottom:14px}
+section h2{margin:0}
+.scroll{overflow:auto}
+td,th{white-space:nowrap}
+@media(max-width:800px){#metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#metrics article{padding:11px}}
+</style>
+<main>
+<header><h1>◉　시스템 운영</h1><a href="rotation.html">시장 대시보드 ↗</a></header>
+<section id="summary"></section>
+<div class="row"><h2>실행 추이</h2><select aria-label="실행 필터" id="filter"><option value="scheduled">예약 작업</option><option value="all">모든 작업</option></select></div>
+<div class="grid" id="metrics"></div>
+<section><div class="row"><h2>실행 기록</h2><small id="count"></small></div>
+<p>실행 시간은 시세 수집부터 화면 생성까지, CPU는 프로세스 사용 시간, 메모리는 최대 상주량입니다. 수집률은 요청한 종목 중 일봉을 받아 검증한 비율입니다.</p>
+<div id="history"></div></section>
+<section><h2>토큰 예산</h2><div id="budget" class="grid"></div>
+<p>뉴욕 날짜 기준 · 전체 프로필 합산 · 미보고 작업은 예약량으로 계산합니다. 구독 잔량과 외부 데이터 이용료는 포함하지 않습니다.</p></section>
+<section><h2>에이전트별 사용량</h2><p>최근 모델 작업 30건 중 단계별 측정이 가능한 호출만 집계합니다. 병렬 호출도 역할별로 계산하며 공통 처리량은 제외합니다.</p><div id="roles"></div>
+<h3>모델 작업 내역</h3><div id="jobs"></div></section>
+<p id="stamp"></p>
+</main>
+<script>window.opsData=__OPERATIONS__;
+/*UI*/</script>
+</html>

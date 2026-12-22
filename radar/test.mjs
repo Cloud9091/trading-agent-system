@@ -303,3 +303,46 @@ test("budget refusal leaves quant controls, no automatic weekly retry", async ()
   assert.equal(usage(db).jobs.length, 0);
   db.close();
 });
+
+import { recentRuns, startMonitor } from "./monitor.mjs";
+import { countStep } from "./research.mjs";
+
+test("monitor distinguishes interrupted and failed runs without counting dashboard views", () => {
+  const db = open(":memory:");
+  startMonitor(db, "rotation", "view");
+  startMonitor(db, "combined", "scheduled");
+  assert.equal(recentRuns(db, "rotation").length, 0);
+  const run = startMonitor(db, "rotation", "scheduled");
+  assert.equal(recentRuns(db, "rotation")[0].status, "종료 미확인");
+  record(db, "rotation", "ops-end", run.start, run);
+  assert.equal(recentRuns(db, "rotation")[0].status, "실패");
+  db.close();
+});
+test("agent tokens count model steps once and include set-aside usage", async () => {
+  const db = open(":memory:"),
+    main = { name: "main" },
+    risk = { name: "risk" };
+  const usageStep = { inputTokens: 12, outputTokens: 6 };
+  countStep(main, { type: "usage.updated", usage: usageStep });
+  countStep(main, { type: "model.step.completed", usage: usageStep, setAside: usageStep });
+  countStep(risk, { type: "model.step.completed", usage: usageStep });
+  assert.deepEqual([main.steps, main.input, main.output], [1, 24, 12]);
+  await budgeted(
+    db,
+    {
+      id: "foo",
+      date: dates[0],
+      route: "test",
+      limits: { day: 100, week: 100, month: 100 },
+      options: { tokens: 80 },
+    },
+    () => ({ runs: { main, risk }, usage: { inputTokens: 36, outputTokens: 18 } }),
+  );
+  const ledger = usage(db);
+  assert.equal(ledger.spent.day, 54);
+  assert.deepEqual(
+    ledger.jobs[0].details.map((a) => a.input + a.output),
+    [36, 18],
+  );
+  db.close();
+});
