@@ -31,5 +31,5 @@ export function market(db) {
   }
   const dates = Object.keys(prices.SPY ?? {});
   if (dates.length < 253) throw Error("SPY 일봉 부족. 먼저 update 실행");
-  return { dates, prices, date: dates.at(-1) };
+  return { dates, prices, provisional: dates.at(-1), date: dates.at(-1) };
 }

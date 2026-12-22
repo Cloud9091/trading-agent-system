@@ -11,7 +11,11 @@ export function grade(m, call, h) {
     return p?.[from] && p[to] ? 100 * (p[to] / p[from] - 1) : null;
   }
   const spy = gain("SPY");
+  if (spy === null) return;
   const baskets = {
+    quant: call.quant,
+    quantTheme: call.quantTheme,
+    opportunity: call.opportunity,
     sector: call.sector,
     baseline: call.baseline,
     theme: call.theme,
@@ -21,7 +25,11 @@ export function grade(m, call, h) {
   for (const [key, ids] of Object.entries(baskets)) {
     if (!ids?.length) continue;
     const members = ids.map((id) => ({ id, gain: gain(id) }));
-    const group = key === "baseline" ? "sector" : key;
+    const group = ["baseline", "quant", "opportunity"].includes(key)
+      ? "sector"
+      : key === "quantTheme"
+        ? "theme"
+        : key;
     const peers = call.universe.filter((x) => x[1] === group).map(([id]) => ({ id, gain: gain(id) }));
     const winners =
       peers.length && peers.every((x) => x.gain !== null)
@@ -40,26 +48,79 @@ export function grade(m, call, h) {
   }
   return { from, to, h, spy, scores };
 }
+// Incomplete results remain provisional. Preserve old rows even when repairing a legacy null grade.
+export function settled(score) {
+  return (
+    !!score &&
+    !score.provisional &&
+    Number.isFinite(score.spy) &&
+    Object.entries(score.scores).every(
+      ([k, x]) => Number.isFinite(x.excess) && (k === "stocks" || Number.isInteger(x.hits)),
+    )
+  );
+}
+export function resolveGrade(db, profile, layer, period, past, m, call, h) {
+  if (settled(past)) return past;
+  const score = grade(m, call, h);
+  if (score && score.to === m.provisional) score.provisional = true;
+  if (settled(score)) record(db, profile, past ? "repair-" + layer : "grade-" + layer, period, score);
+  return score;
+}
+export function savedGrades(db, profile, layer) {
+  return new Map(
+    ["grade-", "repair-"].flatMap((prefix) => history(db, profile, prefix + layer).map((x) => [x.period, x])),
+  );
+}
 export function evaluate(db, profile, m, horizons) {
   const result = [];
   for (const layer of ["weekly", "daily", "ai"]) {
-    const past = new Map(history(db, profile, `grade-${layer}`).map((x) => [x.period, x]));
+    const past = savedGrades(db, profile, layer);
     for (const call of history(db, profile, layer)) {
       if (!call.sector.length) continue;
       for (const h of horizons) {
         const period = `${call.period}/${h}`;
-        const score = past.get(period) ?? grade(m, call, h);
-        if (score && !past.has(period)) record(db, profile, `grade-${layer}`, period, score);
+        const score = resolveGrade(db, profile, layer, period, past.get(period), m, call, h);
         result.push({
           layer,
           period: call.period,
           h,
           issued: call.issued,
           ids: call.sector,
+          pending: !!score && !settled(score),
           ...(score ? { from: score.from, to: score.to, spy: score.spy, scores: score.scores } : {}),
         });
       }
     }
   }
   return result;
+}
+
+// An issued cohort supplies one common timestamp and universe for every strategy.
+export function reviewV2(db, id, m, calls) {
+  const past = savedGrades(db, id, "v2");
+  return calls.flatMap((call) =>
+    call.quant.map((q) => {
+      const h = q.h,
+        a = call.ai?.find((x) => x.h === h);
+      const compare = {
+        ...call,
+        sector: a?.sector,
+        theme: a ? [a.theme] : undefined,
+        stocks: a ? [{ id: a.stock }] : undefined,
+        quant: q.sector,
+        quantTheme: q.theme,
+      };
+      const period = call.period + "/" + h;
+      const score = resolveGrade(db, id, "v2", period, past.get(period), m, compare, h);
+      return {
+        date: call.date,
+        issued: call.issued,
+        h,
+        from: score?.from ?? m.dates.find((d) => d > ny(new Date(call.issued))),
+        to: score?.to,
+        status: !score ? "대기" : settled(score) ? "확정" : "시세 대기",
+        scores: score?.scores,
+      };
+    }),
+  );
 }

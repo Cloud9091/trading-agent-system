@@ -68,20 +68,25 @@ function showRadar(D) {
    ]),
  )}</details></section>`;
   }
-  el("cards").innerHTML = D.ideas
-    ? card("현재 주도 · 20일 상대강도", current.join("  "), "SPY 대비 수익률 순위") +
-      card(
-        "이번 주 정량 후보",
-        (D.weekly?.sector ?? D.ideas.sector).join("  "),
-        D.weekly?.period ?? "미발행 미리보기",
-      ) +
-      card(
-        "AI 예상 상위 3개",
-        ai?.complete ? ai.sector.join("  ") : "검증 대기",
-        ai?.period ?? "아직 유효한 결과 없음",
-      ) +
-      card("종목 후보군", `${D.ideas.coverage}개 중 ${D.ideas.stocks.length}개`, "사용자 정의 표본 기준 선별")
-    : "";
+  el("cards").innerHTML =
+    !D.v2 && D.ideas
+      ? card("현재 주도 · 20일 상대강도", current.join("  "), "SPY 대비 수익률 순위") +
+        card(
+          "이번 주 정량 후보",
+          (D.weekly?.sector ?? D.ideas.sector).join("  "),
+          D.weekly?.period ?? "미발행 미리보기",
+        ) +
+        card(
+          "AI 예상 상위 3개",
+          ai?.complete ? ai.sector.join("  ") : "검증 대기",
+          ai?.period ?? "아직 유효한 결과 없음",
+        ) +
+        card(
+          "종목 후보군",
+          `${D.ideas.coverage}개 중 ${D.ideas.stocks.length}개`,
+          "사용자 정의 표본 기준 선별",
+        )
+      : "";
   function spark(path) {
     const p = path.filter((x) => x != null),
       lo = Math.min(...p),
@@ -168,7 +173,7 @@ function showRadar(D) {
           `${new Date(g.issued).toLocaleDateString("sv-SE", { timeZone: "America/New_York" })} · ${g.layer}`,
           g.ids.join(" "),
           `${g.h}일`,
-          g.to ?? "대기",
+          g.pending ? "시세 대기" : (g.to ?? "대기"),
           g.scores?.sector?.hits == null ? "—" : `${g.scores.sector.hits}/3`,
           ...["sector", "baseline", "theme", "stocks"].map((k) => pct(g.scores?.[k]?.excess, "")),
         ]),
@@ -177,13 +182,19 @@ function showRadar(D) {
   }
   const tabs = {};
   if (D.flow) tabs["시장 흐름"] = () => showFlow(D, el("screen"), esc);
+  if (D.v2) {
+    el("cards").hidden = true;
+    el("cards").style.display = "none";
+    window.forecastUI(D, tabs, { el, esc, table, section, pct });
+  }
 
   if (D.flow) {
     tabs["로테이션 지도"] = () => window.marketMaps(D, el("screen"), esc, "rotation");
     tabs["산업 연결망"] = () => window.marketMaps(D, el("screen"), esc, "network");
   }
   if (D.rotation) Object.assign(tabs, { 섹터: () => list("sector"), 테마: () => list("theme") });
-  if (D.ideas) Object.assign(tabs, { 종목: () => list("stocks"), "AI 리서치": reports, "예측 검증": scores });
+  if (D.ideas)
+    Object.assign(tabs, { 종목: () => list("stocks"), "심층 리서치": reports, "기존 예측 검증": scores });
   if (D.allocation)
     tabs["모의 배분"] = () =>
       (el("screen").innerHTML = section(
@@ -199,7 +210,14 @@ function showRadar(D) {
     tabs[key] = () => (el("screen").innerHTML = section(`<pre>${esc(JSON.stringify(value, null, 2))}</pre>`));
   if (!Object.keys(tabs).length)
     tabs.결과 = () => (el("screen").innerHTML = section(`<pre>${esc(JSON.stringify(D, null, 2))}</pre>`));
-  const routes = { "로테이션 지도": "rotation", "산업 연결망": "network" };
+  const routes = {
+    "전망 기록": "forecasts",
+    "세 가지 점수": "scores",
+    "전략 비교": "compare",
+    "실행 현황": "usage",
+    "로테이션 지도": "rotation",
+    "산업 연결망": "network",
+  };
   for (const [name, fn] of Object.entries(tabs)) {
     const b = document.createElement("button");
     b.textContent = name;

@@ -2,12 +2,18 @@ import { fileURLToPath } from "node:url";
 import { loadSettings, resolvePaths } from "../dist/config/index.js";
 import { numberCitations, sourceLine, VERSION } from "../dist/contracts/index.js";
 import { createEngine, dataToolNames, loadCatalog, resolveContextWindow } from "../dist/engine/index.js";
-export async function agents(names) {
+export async function agents(names, bindings = {}) {
   const local = (dir) => fileURLToPath(new URL(dir, import.meta.url));
   const catalog = await loadCatalog({ agents: local("agents"), skills: local("skills") }, dataToolNames());
   const agents = catalog.agents.filter((x) => names.includes(x.name));
   if (agents.length !== names.length)
     throw Error(`Check agent names: ${names} ${catalog.notices.join(", ")}`);
+  for (const agent of agents) {
+    const extra = bindings[agent.name] ?? [];
+    for (const name of extra)
+      if (!catalog.skills.some((s) => s.name === name)) throw Error("missing skill " + name);
+    agent.skills = [...new Set([...agent.skills, ...extra])];
+  }
   return { ...catalog, agents };
 }
 export async function research(question, cfg) {
@@ -20,7 +26,7 @@ export async function research(question, cfg) {
     minutes < 1
   )
     throw Error("Invalid research budget");
-  const catalog = await agents(names);
+  const catalog = await agents(names, cfg.skills);
   const paths = resolvePaths();
   const settings = await loadSettings(process.env, {
     paths,
@@ -65,6 +71,8 @@ export async function research(question, cfg) {
     status: out.status,
     usage: out.usage,
     ms: out.durationMs,
+    answer: out.answer,
+    sources: sources.map(sourceLine),
     text: `${text}\n\n${sources.map(sourceLine).join("\n")}`,
   };
 }

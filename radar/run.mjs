@@ -1,14 +1,16 @@
 import { writeFileSync } from "node:fs";
 import { brief } from "./brief.mjs";
+import { budgeted } from "./control.mjs";
 import { render } from "./dashboard.mjs";
 import { execute, profile, valid } from "./pipeline.mjs";
+import { issue } from "./predict.mjs";
 import { ny, refresh, universe } from "./prices.mjs";
 import { research } from "./research.mjs";
 import { history, market, open, record, state } from "./store.mjs";
 
 const [action = "view", id = "rotation"] = process.argv.slice(2);
-if (!["update", "view", "ai", "scheduled", "brief"].includes(action))
-  throw Error("update | view | ai | scheduled | brief [profile]");
+if (!["update", "view", "ai", "scheduled", "brief", "forecast"].includes(action))
+  throw Error("update | view | ai | scheduled | brief | forecast [profile]");
 const cfg = profile(valid(id)),
   db = open();
 const stamp = new Date(`${ny()}T00:00Z`);
@@ -21,16 +23,25 @@ if (action !== "view" && Date.parse(ny()) - Date.parse(m.date) > 5 * 86400000)
   throw Error("SPY 데이터 지연. 신규 예측 중지");
 if (action !== "view") {
   const snapshot = { date: m.date, settings: cfg };
-  if (results.ideas) {
+  if (cfg.v2?.enabled && results.forecast)
+    record(db, id, "observation", m.date, { ...snapshot, ...results.ideas });
+  else if (results.ideas) {
     record(db, id, "daily", m.date, { ...snapshot, ...results.ideas });
     record(db, id, "weekly", week, { ...snapshot, ...results.ideas });
   }
   if (results.allocation) record(db, id, "allocation", m.date, { ...snapshot, ...results.allocation });
 }
+const routed = action === "forecast" || action === "scheduled";
+const decision = routed ? await issue(db, id, cfg, results, universe, action === "forecast") : null;
+const runAI = (route, options, q) =>
+  cfg.v2
+    ? budgeted(db, { id, date: m.date, route, options, limits: cfg.v2.limits }, () => research(q, options))
+    : research(q, options);
 if (results.changes) {
-  const ask = ["brief", "scheduled"].includes(action)
-    ? (q) => research(q, { ...cfg.brief, agents: [], summary: true })
-    : null;
+  const ask =
+    action === "brief" || (action === "scheduled" && (!decision || decision.route.name === "brief"))
+      ? (q) => runAI("brief", { ...cfg.brief, agents: [], summary: true }, q)
+      : null;
   const note = await brief(db, id, results.changes, cfg.brief, ask);
   const { status, model, headline, why, watch } = note;
   results.brief = { status, model, headline, why, watch };
@@ -52,7 +63,7 @@ function publish() {
 }
 console.log(id, m.date, week, Object.keys(results));
 publish();
-if (action === "ai" || (action === "scheduled" && process.argv.includes("--ai"))) {
+if (action === "ai" || (action === "scheduled" && !cfg.v2?.enabled && process.argv.includes("--ai"))) {
   const options = cfg.research;
   if (!options) throw Error("Research not configured");
   if (record(db, id, "attempt", week, { date: m.date })) {
@@ -60,7 +71,12 @@ if (action === "ai" || (action === "scheduled" && process.argv.includes("--ai"))
       const layer = { plugin: options.plugin, as: "report", options };
       const { report } = await execute(
         { layers: [layer] },
-        { initial: results, market: m, universe, ask: (q) => research(q, options) },
+        {
+          initial: results,
+          market: m,
+          universe,
+          ask: (q) => runAI("deep", { ...options, skills: cfg.v2?.skills }, q),
+        },
       );
       record(db, id, "ai", week, { ...report, settings: options });
       console.log(report.status, report.complete, report.usage, report.runs);

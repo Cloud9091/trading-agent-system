@@ -83,7 +83,7 @@ test("outlook can use a mock engine and refuses invalid tickers", async () => {
       {
         initial,
         ask: async (question) => {
-          assert.match(question, /trend/);
+          assert.ok(question.includes(cfg.research.agents.join(", ")));
           return { complete: true, text };
         },
       },
@@ -166,5 +166,140 @@ test("daily brief deduplicates and never reuses stale explanations", async () =>
   assert.equal((await failed()).status, "unavailable");
   await failed();
   assert.equal(calls, 2);
+  db.close();
+});
+
+import { budgeted, routing, usage } from "./control.mjs";
+import { reviewV2 } from "./grade.mjs";
+import { issue, parse, snapshot } from "./predict.mjs";
+import { registry, transitions } from "./registry.mjs";
+
+test("legacy null is repaired only after complete prices, original stays intact", () => {
+  const db = open(":memory:");
+  const call = { sector: ["XLK"], universe: [["XLK", "sector"]], issued: dates[0] + "T20:00:00Z" };
+  record(db, "p", "weekly", "w", call, call.issued);
+  const missing = structuredClone(market);
+  delete missing.prices.XLK[dates[6]];
+  record(db, "p", "grade-weekly", "w/5", grade(missing, call, 5));
+  const check = (m) => evaluate(db, "p", m, [5])[0];
+  assert.ok(check(missing).pending);
+  assert.ok(check({ ...market, provisional: dates[6] }).pending);
+  assert.equal(history(db, "p", "repair-weekly").length, 0);
+  const final = check(market);
+  assert.equal(final.scores.sector.hits, 1);
+  assert.equal(history(db, "p", "grade-weekly")[0].scores.sector.excess, null);
+  assert.deepEqual(check(missing), final);
+  db.close();
+});
+test("weekly priority, event routes and deduplication", () => {
+  const route = (ids, w = false, previous = []) =>
+    routing(
+      { events: ids.map((id) => ({ id, group: id === "XLK" ? "sector" : "theme", phase: "up" })) },
+      w,
+      previous,
+    ).name;
+  assert.equal(route([], true), "forecast");
+  assert.equal(route(["XLF", "XLU"]), "macro");
+  assert.equal(route(["GRID", "SMH"]), "supply");
+  assert.equal(route(["XLK"]), "rotation");
+  assert.equal(route(["SMH"]), "brief");
+  assert.equal(route(["SMH"], false, ["SMH-up"]), "monitor");
+});
+test("shared token reservations, duplicate prevention and failure accounting", async () => {
+  const db = open(":memory:");
+  const run = (id, fn) =>
+    budgeted(
+      db,
+      {
+        id,
+        route: "test",
+        date: dates[0],
+        options: { tokens: 10 },
+        limits: { day: 20, week: 20, month: 20 },
+      },
+      fn,
+    );
+  await run("a", () => ({ usage: { inputTokens: 2, outputTokens: 3 }, status: "completed" }));
+  await assert.rejects(run("a", assert.fail), /duplicate/);
+  await assert.rejects(
+    run("b", () => {
+      throw Error("offline");
+    }),
+    /offline/,
+  );
+  assert.deepEqual(usage(db).spent, { day: 15, week: 15, month: 15 });
+  await assert.rejects(run("c", assert.fail), /budget day/);
+  db.close();
+});
+test("three horizons share an entry with controls and maintain separate hypotheses", async () => {
+  const db = open(":memory:"),
+    cfg = profile("rotation"),
+    results = await execute(cfg, context),
+    f = results.forecast;
+  const ai = f.quant.map((q) => ({
+    h: q.h,
+    sector: f.baseline,
+    theme: q.theme[0],
+    stock: f.stocks[0],
+    reason: "근거",
+    thesis: "가설",
+    catalyst: "촉매",
+    invalidation: "철회",
+  }));
+  assert.throws(() => parse(JSON.stringify(ai.map((a) => ({ ...a, sector: Array(3).fill("XLK") }))), f));
+  const invoke = async (prompt, opt) => {
+    assert.equal((await agents(opt.agents, opt.skills)).agents.length, 3);
+    return { complete: true, answer: JSON.stringify(ai), status: "completed" };
+  };
+  await issue(db, "p", cfg, results, universe, true, invoke);
+  await issue(db, "p", cfg, results, universe, true, assert.fail);
+  const { calls, ledger } = registry(db, "p", market, cfg);
+  assert.equal(ledger.jobs.length, 1);
+  assert.equal(history(db, "p", "hypothesis").length, 15);
+  assert.equal(calls[0].configHash, snapshot(cfg, f, universe).configHash);
+  const grades = reviewV2(db, "test", market, [{ ...calls[0], issued: dates[0] + "T20:00:00Z" }]);
+  assert.deepEqual(
+    grades.map((g) => g.h),
+    [5, 20, 60],
+  );
+  for (const g of grades) {
+    assert.equal(g.from, dates[1]);
+    assert.equal(g.to, dates[g.h + 1]);
+    assert.equal(g.status, "확정");
+    assert.deepEqual(g.scores.sector, g.scores.baseline);
+  }
+  const [a, b] = f.baseline;
+  const delta = transitions({ ai: [{ ...ai[0], sector: [b, a, "NEW"] }] }, calls[0]);
+  assert.deepEqual(
+    delta.map((x) => x.state),
+    ["강화", "약화", "신규", "철회", "유지", "유지"],
+  );
+  db.close();
+});
+test("budget refusal leaves quant controls, no automatic weekly retry", async () => {
+  const db = open(":memory:"),
+    cfg = profile("rotation"),
+    results = await execute(cfg, context);
+  cfg.v2.limits.day = 0;
+  let attempts = 0;
+  const invoke = () => {
+    attempts++;
+  };
+  const first = await issue(db, "q", cfg, results, universe, false, invoke);
+  assert.equal(first.failure, "budget day");
+  assert.equal(first.quant.length, 3);
+  assert.equal(first.ai, undefined);
+  const next = await issue(
+    db,
+    "q",
+    cfg,
+    { ...results, forecast: { ...results.forecast, date: "2024-10-07" }, changes: { events: [] } },
+    universe,
+    false,
+    invoke,
+  );
+  assert.equal(next.route.name, "monitor");
+  assert.equal(attempts, 0);
+  assert.equal(usage(db).jobs.length, 0);
   db.close();
 });

@@ -2,21 +2,143 @@
   "layers": [
     {
       "plugin": "rotation",
-      "options": { "weights": { "short": 15, "rs": 25, "long": 15, "acc": 25, "breadth": 20 } }
+      "options": {
+        "weights": {
+          "short": 15,
+          "rs": 25,
+          "long": 15,
+          "acc": 25,
+          "breadth": 20
+        }
+      }
     },
     {
       "plugin": "discovery",
-      "options": { "count": 10, "weights": { "short": 10, "rs": 25, "long": 20, "acc": 15, "strength": 30 } }
+      "options": {
+        "count": 10,
+        "weights": {
+          "short": 10,
+          "rs": 25,
+          "long": 20,
+          "acc": 15,
+          "strength": 30
+        }
+      }
     },
-    { "plugin": "changes", "options": { "sector": 4, "theme": 8 } }
+    {
+      "plugin": "changes",
+      "options": {
+        "sector": 4,
+        "theme": 8
+      }
+    },
+    {
+      "plugin": "forecast",
+      "options": {
+        "weights": {
+          "5": [
+            35,
+            45,
+            20
+          ],
+          "20": [
+            25,
+            45,
+            30
+          ],
+          "60": [
+            30,
+            25,
+            45
+          ]
+        }
+      }
+    }
   ],
-  "brief": { "enabled": true, "tokens": 30000, "minutes": 2 },
+  "brief": {
+    "enabled": true,
+    "tokens": 20000,
+    "minutes": 2
+  },
   "research": {
     "plugin": "outlook",
-    "agents": ["rotation", "trend", "supply", "strategist", "equity", "risk"],
+    "agents": [
+      "equity",
+      "supply",
+      "risk"
+    ],
     "count": 3,
-    "tokens": 380000,
+    "tokens": 200000,
     "minutes": 10
   },
-  "calendar": { "horizons": [5, 20, 60] }
+  "calendar": {
+    "horizons": [
+      5,
+      20,
+      60
+    ]
+  },
+  "v2": {
+    "enabled": true,
+    "limits": {
+      "day": 260000,
+      "week": 550000,
+      "month": 1800000
+    },
+    "skills": {
+      "rotation": [
+        "sector-forecast"
+      ],
+      "trend": [
+        "catalyst-discovery"
+      ],
+      "supply": [
+        "bottleneck-prediction"
+      ],
+      "equity": [
+        "expectations-gap"
+      ],
+      "risk": [
+        "expectations-gap"
+      ],
+      "macro": [
+        "sector-forecast"
+      ]
+    },
+    "routes": {
+      "forecast": {
+        "agents": [
+          "rotation",
+          "trend",
+          "risk"
+        ],
+        "tokens": 150000,
+        "minutes": 7
+      },
+      "rotation": {
+        "agents": [
+          "rotation",
+          "trend"
+        ],
+        "tokens": 80000,
+        "minutes": 4
+      },
+      "supply": {
+        "agents": [
+          "supply",
+          "equity"
+        ],
+        "tokens": 80000,
+        "minutes": 4
+      },
+      "macro": {
+        "agents": [
+          "macro",
+          "rotation"
+        ],
+        "tokens": 80000,
+        "minutes": 4
+      }
+    }
+  }
 }
