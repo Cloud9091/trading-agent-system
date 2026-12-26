@@ -1,3 +1,4 @@
+import { importLegacy } from "./cases.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -9,7 +10,8 @@ boot([profile], ["research@v2"]);
 export const context = new AsyncLocalStorage();
 export const day = () => new Date().toISOString().slice(0, 10);
 
-export function journal(file = new URL("../../../evaluation/g13/watch.sqlite", import.meta.url)) {
+import { rootURL } from "../runtime/paths.mjs";
+export function journal(file = new URL("watch.sqlite", rootURL)) {
   if (file instanceof URL) mkdirSync(new URL(".", file), { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(file);
   db.exec("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;");
@@ -21,6 +23,8 @@ export function journal(file = new URL("../../../evaluation/g13/watch.sqlite", i
     db.exec(readFileSync(new URL("./003.sql", import.meta.url), "utf8"));
   if (db.prepare("PRAGMA user_version").get().user_version === 3)
     db.exec(readFileSync(new URL("./004.sql", import.meta.url), "utf8"));
+  if (db.prepare("PRAGMA user_version").get().user_version === 4)
+    db.exec(readFileSync(new URL("./005.sql", import.meta.url), "utf8"));
   const get = (s, ...args) => db.prepare(s).get(...args);
   const all = (s, ...args) => db.prepare(s).all(...args);
   const run = (s, ...args) => db.prepare(s).run(...args);
@@ -112,5 +116,10 @@ export function journal(file = new URL("../../../evaluation/g13/watch.sqlite", i
       id,
     );
   }
-  return { get, all, run, tx, queue, claim, finish, charge, settle, close: () => db.close() };
+  const api = { get, all, run, tx, queue, claim, finish, charge, settle, close: () => db.close() };
+  if (!get("SELECT 1 FROM case_imports WHERE source='v4'")) {
+    importLegacy(api);
+    run("INSERT OR IGNORE INTO case_imports VALUES('v4')");
+  }
+  return api;
 }

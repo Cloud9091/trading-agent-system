@@ -1,3 +1,4 @@
+import { radarURL } from "../runtime/paths.mjs";
 import { DatabaseSync } from "node:sqlite";
 import { yahooProvider } from "../../../dist/data/yahoo/provider.js";
 import { universe } from "../../../radar/prices.mjs";
@@ -8,7 +9,11 @@ import { et, ticker } from "../market/prices.mjs";
 import { hash } from "../store.mjs";
 import { latestRound, recall, remember } from "./db.mjs";
 
+import { expertVersion } from "../memory/cases.mjs";
 export function register(db, round, groups = universe) {
+  return db.tx(() => registerRound(db, round, groups));
+}
+function registerRound(db, round, groups) {
   const seen = new Set();
   const arms = {
     independent: round.input.independent?.ideas,
@@ -23,14 +28,18 @@ export function register(db, round, groups = universe) {
       round.cut,
     );
     for (const x of paths ?? []) {
-      if (x.change === "기각") continue;
-      const symbols = (x.symbols ?? []).filter(ticker);
+      const symbols = [...new Set((x.symbols ?? []).filter(ticker))].sort();
       const candidates = groups.filter(
         (g) => g.group === "theme" && symbols.some((s) => g.members.includes(s)),
       );
       const proxy = candidates.length === 1 ? candidates[0].id : null;
       const key = hash([kind, x.path ?? [x.sector, x.event, x.chain], symbols]);
-      if (seen.has(key)) continue;
+      const issued = saved?.issued ?? round.issued;
+      const marker =
+        "arm/" + hash([kind, round.id, key, x.catalyst, x.invalid, x.change, x.rotation, x.growth, x.chain]);
+      if (db.run("INSERT OR IGNORE INTO case_imports VALUES(?)", marker).changes)
+        expertVersion(db, kind, x, symbols, issued, key);
+      if (x.change === "기각" || seen.has(key)) continue;
       seen.add(key);
       const body = {
         kind,
@@ -50,6 +59,7 @@ export function register(db, round, groups = universe) {
         saved?.issued ?? round.issued,
         JSON.stringify(body),
       );
+      db.run("INSERT OR IGNORE INTO case_imports VALUES(?)", "expert/" + key);
     }
   }
 }
@@ -110,7 +120,7 @@ export function radar() {
   let conn;
   const prices = {};
   try {
-    conn = new DatabaseSync(new URL("../../../radar/state/radar.db", import.meta.url), { readOnly: true });
+    conn = new DatabaseSync(radarURL, { readOnly: true });
     for (const r of conn
       .prepare(
         "SELECT * FROM prices WHERE day >= date((SELECT max(day) FROM prices),'-500 days') ORDER BY day",

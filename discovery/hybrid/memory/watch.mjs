@@ -23,6 +23,7 @@ export const history = (db, id) =>
 export const sources = (db, id) =>
   db.all("SELECT doc FROM sources WHERE path=? ORDER BY rowid", id).map((x) => JSON.parse(x.doc));
 
+import { watchVersion } from "./cases.mjs";
 export function seed(db, run, key) {
   let count = 0;
   db.tx(() => {
@@ -43,6 +44,7 @@ export function seed(db, run, key) {
           key,
           event: c.event,
           role: f.role,
+          company: c.companies?.find((x) => x.symbol === f.symbol),
           thesis: a.thesis,
           question: a.question,
           counter: r.counter,
@@ -76,6 +78,11 @@ export function seed(db, run, key) {
           hash([key, id]),
           run.created,
           JSON.stringify(initial),
+        );
+        watchVersion(db, p, initial, run.created);
+        db.run(
+          "INSERT OR IGNORE INTO case_imports VALUES(?)",
+          "watch/" + db.get("SELECT seq FROM revisions WHERE path=?", id).seq,
         );
         count++;
       }
@@ -149,6 +156,8 @@ function update(db, p, job, prior, doc, at) {
   if (doc) {
     if (doc.replaces && !active(docs, at).some((x) => x.id === doc.replaces)) return "superseded";
     if (docs.some((x) => x.digest === doc.digest && !doc.replaces)) return "duplicate";
+    if (doc.replaces && docs.some((x) => x.id === doc.replaces && x.digest === doc.digest) && !doc.withdraw)
+      return "duplicate";
     db.run(
       "INSERT INTO sources VALUES(?,?,?,?,?,?)",
       p.id,
@@ -202,6 +211,11 @@ function update(db, p, job, prior, doc, at) {
     job,
     at,
     JSON.stringify(snapshot),
+  );
+  watchVersion(db, p, snapshot, at);
+  db.run(
+    "INSERT OR IGNORE INTO case_imports VALUES(?)",
+    "watch/" + db.get("SELECT seq FROM revisions WHERE job=?", job).seq,
   );
   if (
     !doc ||
