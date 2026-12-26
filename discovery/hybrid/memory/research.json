@@ -1,0 +1,11 @@
+{
+  "name": "hybrid-research",
+  "owner": "research",
+  "version": "2.0.0",
+  "requires": [],
+  "provides": ["research@v2"],
+  "tools": ["snapshot", "model", "source", "publicSearch"],
+  "timeoutMs": 600000,
+  "tokenCap": 160000,
+  "missing": "observe"
+}

@@ -46,6 +46,7 @@
     "marked": "18.3.0",
     "openapi-fetch": "0.17.0",
     "pdfkit": "0.21.0",
+    "playwright-core": "1.60.0",
     "react": "19.3.1",
     "semver": "7.8.6",
     "string-width": "9.0.0",

@@ -1,0 +1,133 @@
+import { z } from "zod";
+import { incident } from "../contracts.ts";
+import { domains, verify } from "../documents.mjs";
+import { hash } from "../store.mjs";
+import { calendarAt } from "./calendar.mjs";
+
+export { calendarAt };
+
+import { feed, releases } from "./feed.mjs";
+import { et, move, prices, ticker, unique } from "./prices.mjs";
+
+const trusted = [
+  ...domains,
+  "gov",
+  "apnews.com",
+  "businessday.co.za",
+  "reuters.com",
+  "cnbc.com",
+  "ft.com",
+  "ecb.europa.eu",
+  "imf.org",
+  "oecd.org",
+];
+const isDate = (x) => z.iso.date().safeParse(x).success;
+const instant = (x) => z.iso.datetime({ offset: true }).safeParse(x).success;
+function clean(row) {
+  const time = instant(row.time) ? row.time : "";
+  return { ...row, symbols: unique(row.symbols).slice(0, 2), time };
+}
+export function filterNews(rows, cut) {
+  const seen = new Set();
+  return rows
+    .map(clean)
+    .filter((x) => {
+      if (
+        !isDate(x.date) ||
+        x.date > et(cut).slice(0, 10) ||
+        (x.time && Date.parse(x.time) > Date.parse(cut))
+      )
+        return false;
+      const k = `${x.url.split("#")[0]}|${x.eventKey}`;
+      if (!/^https:\/\//i.test(x.url)) return false;
+      if (!k || seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    })
+    .slice(0, 6);
+}
+export function actions(view) {
+  const out = [];
+  for (const x of view.news) {
+    if (x.revision && x.revision !== "new") continue;
+    const kind = { risk: "risk-review", monitor: "path-review", discovery: "research" }[x.route];
+    const input = incident.safeParse({
+      id: `market-${hash(x.url).slice(0, 16)}`,
+      event: [x.headline, x.fact].join(" ").slice(0, 700),
+      url: x.url,
+      day: x.date,
+    });
+    const payload = {
+      eventKey: x.eventKey,
+      reason: x.impact,
+      source: x.url,
+      symbols: x.symbols,
+      proof: x.proof.status,
+      incident: kind === "research" && input.success ? input.data : null,
+    };
+    out.push({ id: hash([kind, x.url, x.date]), kind, payload });
+  }
+  return out;
+}
+export async function collect(result, previous, online) {
+  const { cut, answer: a, receipt } = result;
+  const news = filterNews(a.news, cut);
+  const benchmark = ticker(a.benchmark) ? a.benchmark : "";
+  const rows = [...news, ...a.calendar.slice(0, 10).map((x) => ({ ...x }))];
+  const follow = (previous?.reviews ?? []).filter(
+    (x) => Date.parse(cut) - Date.parse(x.date) < 10 * 86400000,
+  );
+  const due =
+    previous?.calendar.filter((x) => news.some((n) => n.eventKey === x.key)).flatMap((x) => x.symbols) ?? [];
+  const [market, headlines, macro] = await Promise.all([
+    prices(
+      [benchmark, ...due, ...news.flatMap((x) => x.symbols), ...follow.flatMap((x) => x.symbols ?? [])],
+      cut,
+      online,
+    ),
+    feed(cut, online),
+    releases(cut, online),
+  ]);
+  const checked = new Map();
+  for (const x of rows) {
+    const proof = checked.get(x.url);
+    x.proof = proof?.status === "unavailable" ? proof : await verify(x, online, trusted, cut.slice(0, 10));
+    checked.set(x.url, x.proof);
+  }
+  for (const item of news)
+    item.moves = item.symbols.map((s) => move(market, s, benchmark, item)).filter(Boolean);
+  const recorded = new Date().toISOString();
+  const { calendar, reviews, retired } = calendarAt(previous, rows.slice(news.length), news, cut, recorded);
+  for (const r of follow) if (!reviews.some((x) => x.key === r.key)) reviews.push({ ...r });
+  for (const r of reviews) {
+    if (r.canceled || r.nextMoves?.length) continue;
+    r.benchmark ??= benchmark;
+    const measure = (offset) => r.symbols.map((s) => move(market, s, r.benchmark, r, offset)).filter(Boolean);
+    const first = measure(0);
+    if (first.length) r.moves = first;
+    r.nextMoves = measure(1);
+  }
+  return {
+    cut,
+    recorded,
+    prior: result.prior,
+    previous: previous?.thesis ?? "",
+    receipt,
+    promptHash: hash(result.prompt),
+    thesis: a.thesis,
+    expectation: a.expectation,
+    concern: a.concern,
+    alternative: a.alternative,
+    gaps: a.gaps,
+    opportunity: news.some((x) => x.url === a.opportunity.sourceUrl) ? a.opportunity : null,
+    benchmark,
+    news,
+    calendar,
+    retired,
+    reviews,
+    market,
+    headlines,
+    macro,
+    omitted: a.news.length - news.length,
+  };
+}

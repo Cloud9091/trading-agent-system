@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const url = "https://github.com/Cloud9091/trading-agent-system.git";
-const file = "sector-radar.html";
+
 export function checkSnapshot(html) {
   const marker = "window.radarData=";
   const start = html.indexOf(marker);
@@ -32,7 +32,32 @@ export function checkSnapshot(html) {
   return data.date;
 }
 export function deploy(html) {
-  const day = checkSnapshot(html);
+  return pushPage("sector-radar.html", html, checkSnapshot(html));
+}
+export function deployBriefing(html, secrets) {
+  return pushPage("dashboard.html", html, checkBriefing(html, secrets));
+}
+export function checkBriefing(html, secrets = []) {
+  const stamp = html.match(/<meta name="briefing-published" content="([^"]+)">/)?.[1];
+  if (
+    !stamp ||
+    new Date(stamp).toISOString() !== stamp ||
+    !html.includes("공개 시장 자료") ||
+    !html.includes('id="risk"') ||
+    !html.includes('id="idea"')
+  )
+    throw Error("Missing public briefing");
+  if (sensitive(html, secrets)) throw Error("Potential private data in briefing");
+  for (const [, url] of html.matchAll(/href="([^"]*)"/g)) {
+    if (/^#[a-z]+$/.test(url)) continue;
+    const u = new URL(url);
+    if (u.protocol !== "https:" || u.username || u.password || u.search || u.hash)
+      throw Error("Unexpected link");
+  }
+  return stamp;
+}
+function pushPage(file, html, day) {
+  const briefing = file === "dashboard.html";
   const env = {
     ...process.env,
     PATH: "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin",
@@ -52,7 +77,12 @@ export function deploy(html) {
     throw Error("Unexpected Pages remote");
   git(["fetch", "--no-tags", "origin", "refs/heads/main:refs/remotes/origin/main"]);
   const base = git(["rev-parse", "refs/remotes/origin/main"]);
-  const previous = git(["show", base + ":" + file]);
+  const previous =
+    briefing && !git(["ls-tree", "--name-only", base, "--", file]) ? "" : git(["show", `${base}:${file}`]);
+  if (briefing && previous) {
+    const old = previous.match(/<meta name="briefing-published" content="([^"]+)">/)?.[1];
+    if (!old || old > day) throw Error("Existing or newer dashboard");
+  }
   const normalize = (s) => s.trimEnd().replace(/"created":"[^"]+"/, '"created":""');
   if (normalize(previous) === normalize(html)) return "unchanged";
   if (previous.match(/window\.radarData=\{"id":"rotation","date":"([\d-]+)"/)?.[1] > day)
@@ -66,9 +96,17 @@ export function deploy(html) {
     git(["update-index", "--add", "--cacheinfo", "100644", blob, file], undefined, index);
     const tree = git(["write-tree"], undefined, index);
     if (git(["diff", "--name-only", base, tree]) !== file) throw Error("Unexpected Pages diff");
-    const commit = git(["commit-tree", tree, "-p", base, "-m", "Refresh public Sector Radar for " + day]);
-    git(["push", "origin", commit + ":refs/heads/main"]);
+    const commit = git([
+      "commit-tree",
+      tree,
+      "-p",
+      base,
+      "-m",
+      (briefing ? "Refresh public investment briefing " : "Refresh public Sector Radar for ") + day,
+    ]);
+    git(["push", "origin", `${commit}:refs/heads/main`]);
     if (
+      !briefing &&
       git(["rev-parse", "HEAD"]) === base &&
       git(["branch", "--show-current"]) === "main" &&
       !git(["status", "--porcelain"])
@@ -79,4 +117,20 @@ export function deploy(html) {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+}
+
+export function sensitive(html, secrets = []) {
+  const forbidden =
+    /(?:비공개|토큰|사용량|로그인|일일 예산|장부|file:\/\/|\/(?:Users|home|private|tmp|var|opt)\/|localhost|127\.0\.0\.1|[\w.+-]+@[\w.]+\.[a-z]+|(?:sk-|gh[pousr]_|github_pat_|Bearer |eyJ|AKIA|tauric[_-])[\w.-]{8,}|api[ _-]?key|access[ _-]?token|refresh[ _-]?token|password|private key|credentials|secret|authorization|BEGIN [A-Z ]*KEY|\.sqlite|\.env\b|\.codex|\.tauric\/)/i;
+  let decoded = html.replace(/&amp;/gi, "&");
+  try {
+    decoded = decodeURIComponent(decoded.replace(/%(?![0-9a-f]{2})/gi, "%25"));
+  } catch {
+    throw Error("Invalid public encoding");
+  }
+  return (
+    forbidden.test(html) ||
+    forbidden.test(decoded) ||
+    secrets.some((s) => s && s.length >= 8 && (html.includes(s) || decoded.includes(s)))
+  );
 }
