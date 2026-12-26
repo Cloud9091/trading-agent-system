@@ -1,3 +1,4 @@
+import { denyLive } from "../runtime/paths.mjs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { et } from "../market/prices.mjs";
@@ -7,6 +8,7 @@ import { workerSettings } from "../runtime/config.mjs";
 import { claim, decide, plan, start } from "./plan.mjs";
 
 function execute(file, args) {
+  denyLive("workers");
   const run = spawnSync(
     process.execPath,
     [

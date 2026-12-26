@@ -21,6 +21,9 @@ export const cli = "/opt/homebrew/bin/codex";
 export function environment() {
   return {
     HOME: process.env.HOME,
+    ...(process.env.DISCOVERY_LAB === "online" && process.env.DISCOVERY_CLI_HOME
+      ? { CODEX_HOME: process.env.DISCOVERY_CLI_HOME }
+      : {}),
     PATH: "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin",
     LANG: "en_US.UTF-8",
     ...(process.env.TMPDIR ? { TMPDIR: process.env.TMPDIR } : {}),
@@ -96,12 +99,16 @@ export async function invoke(prompt, schema, { web = true, timeout = 150000, com
     const shape = z.toJSONSchema(schema);
     delete shape.$schema;
     writeFileSync(join(dir, "answer.schema.json"), JSON.stringify(shape), { mode: 0o600 });
-    const child = spawn(command, args(web, model), {
-      cwd: dir,
-      env,
-      detached: true,
-      stdio: ["pipe", "pipe", "pipe"],
-    });
+    const child = spawn(
+      (process.env.DISCOVERY_LAB === "online" && process.env.DISCOVERY_NATIVE) || command,
+      args(web, model),
+      {
+        cwd: dir,
+        env,
+        detached: true,
+        stdio: ["pipe", "pipe", "pipe"],
+      },
+    );
     let buffer = "",
       failure;
     const state = stream();

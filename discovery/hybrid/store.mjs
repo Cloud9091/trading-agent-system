@@ -5,7 +5,8 @@ import { selection } from "./runtime/config.mjs";
 import { prepare } from "./runtime/provider.mjs";
 export const hash = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
-export const root = new URL("../../evaluation/g13/", import.meta.url);
+import { rootURL } from "./runtime/paths.mjs";
+export const root = rootURL;
 export function read(path) {
   const url = new URL(path, root);
   if (!existsSync(url)) return;
