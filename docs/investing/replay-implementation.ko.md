@@ -1,5 +1,7 @@
 # 역사 조사 환경의 구현 순서
 
+[730일 정기운영 재현 설계](replay-operations.ko.md) · [코드별 구현 순서와 인수 시험](replay-workplan.ko.md)　운영 기준은 G1.3이다. 개발판 추가 기능은 별도 비교군에서 측정한다.
+
 [730일 뉴스 재생 실측과 제약](replay-lab.ko.md) · [목표 설계](replay-architecture.ko.md) · [실측과 누락](replay-coverage.ko.md) · [기존 평가 기준](implementation.ko.md)
 
 **순서는 자료 확보 → 순서 복원 → 검색과 운영 연결 → 무지정 발굴 → 비교 평가다.** 앞 단계의 공백을 가격·공시 태그·사후 작성된 사건 요약으로 대신해 뒤 단계를 실행하지 않는다. 운영 G1.3과 개발 D2.2의 기존 동작을 보존한다. 아래 경로에서 `hybrid`는 `discovery/hybrid`, 새 연구 도구의 루트는 `evaluation/historical-research`다. [현재 사전 조사 도구](../../evaluation/event-replay-audit/README.md)는 별도다.
@@ -42,16 +44,18 @@
 
 ## R3 · 운영 코드의 조사 흐름을 그대로 쓰게 한다
 
+실행 단위는 [공통 기동과 시계](replay-workplan.ko.md)의 O0~O5다. 아래 표는 관련 모듈의 위치를 안내한다. 개발판 연결은 O6, 기록과 검증은 O7~O8을 따른다.
+
 | 기존 경로 | 바꿀 부분 |
 | --- | --- |
-| `hybrid/ops/plan.mjs`, `worker.mjs`, `trial.mjs` | 고정 10거래일·겨울 시각을 분리하고 주입된 거래 일정·가상 시계를 쓴다. 장전 08:15 ET, 장중 15분, 장마감 45분 후 심층 조사, 장외·휴장 4시간 점검, 당시 알려진 발표의 −5/+5/+10분 재점검을 같은 규칙으로 생성한다. 이미 지난 슬롯을 새 일정으로 소급 생성하지 않는다 |
-| `hybrid/market.mjs`, `pulse.mjs`, `market/track.mjs` | CLI의 전역 DB·현재 시각·파일 발행과 회차 실행을 분리해 `runCycle(context)`로 추출한다. 한 날짜에 하나인 시장 조사와 수시 점검·심층 조사를 구분한다. UTC 날짜와 뉴욕 거래일을 혼용하지 않는다 |
-| `hybrid/market/discovery.mjs`, `scan.mjs`, `expand.mjs`, `view.mjs` | 종목·키워드가 필수인 `screening`은 보조 목록만 만든다. 시점별 전체 검색을 열고 상단 6개 제한은 표시 단계에서만 적용한다. 이름 없는 이벤트가 먼저 들어와 조사되게 한다 |
+| `hybrid/ops/plan.mjs`, `worker.mjs`, `trial.mjs` | 고정 10거래일·겨울 시각을 분리하고 주입된 거래 일정·가상 시계를 쓴다. 장전 08:15 ET, 장전 08시부터 마감 60분 후까지 15분, 장마감 45분 후 심층 조사, 장외·휴장 4시간 점검, 당시 알려진 발표의 −5/+5/+10분 재점검을 같은 규칙으로 생성한다. 이미 지난 슬롯을 새 일정으로 소급 생성하지 않는다 |
+| `hybrid/market.mjs`, `pulse.mjs`, `market/track.mjs` | CLI의 전역 DB·현재 시각·파일 발행과 회차 실행을 분리해 `runWake(ctx, lane)`로 추출한다. 한 날짜에 하나인 시장 조사와 수시 점검·심층 조사를 구분한다. UTC 날짜와 뉴욕 거래일을 혼용하지 않는다 |
+| `hybrid/market/discovery.mjs`, `scan.mjs`, `expand.mjs`, `view.mjs` | 운영판의 독립 검색과 기존 6건 제한을 원래 위치에 둔다. 개발판의 screening과 확장 탐색은 해당 버전을 비교할 때만 호출한다. 제한을 옮기면 전략 변경이다 |
 | `hybrid/market/feed.mjs`, `prices.mjs`, `followers.mjs`, `documents.mjs`, `finance.mjs` | 실시간 수집·기업 검증·문서 읽기·첨부·가격 조회에 동일한 인터페이스 주입. 과거에는 당시 버전만 읽는다. 후일의 분할조정·현재 기업 프로필·최종 산업분류·오늘의 주가를 참조하지 않는다 |
 | `hybrid/research.mjs`, `search.mjs`, `review.mjs`, `market/gaps.mjs` | 경쟁사, 반대 의견, 간접 수요와 미확인 후보에 대한 재조사도 똑같은 도구를 쓴다. 미확인을 자동 부정으로 바꾸지 않는다 |
 | `hybrid/runtime/provider.mjs`, `codex.mjs`, `hosted.mjs` | 모델 선택 유지. 역사 모드에서 Codex 내장 검색과 Claude·Gemini의 네이티브 검색 도구를 끈다. 호스트가 `ask → tool → observe → ask → finish`를 반복한다. 최종 출력은 기존 스키마에 연결한다. 실시간과 과거의 공통 도구를 쓰는 동시점 비교를 별도로 둔다 |
 | `hybrid/runtime/isolated.mjs`, `paths.mjs`, `lab.mjs` | JS 네트워크 차단만으로 자식 프로세스·호스팅 도구가 차단되지 않는다. 과거 검색기는 네트워크·원본 DB·외부 파일이 없는 프로세스, 모델 호출기는 허용한 모델 요청만 하는 별도 경계로 분리한다. CLI의 실제 오늘 날짜·자동 로딩 파일·세션 기억도 점검한다 |
-| `hybrid/store.mjs`, `memory/journal.mjs`, `delivery.mjs`, `market/decision.mjs` | 날짜 단독 캐시를 버리고 입력 판본·마감·역할·전략·조사 이력·모델·프롬프트를 키에 포함한다. 회차별 가상 시작·소요·전달 시각과 모든 하위 호출의 영수증을 저장한다. 저장 결과 재생과 새 판단을 구분한다 |
+| `hybrid/store.mjs`, `memory/journal.mjs`, `delivery.mjs`, `market/decision.mjs` | 실험 저장소를 분리한다. 운영의 논리 캐시 키와 적중 규칙은 유지하고 감사용으로 입력 판본·마감·역할·전략·조사 이력·모델·프롬프트를 키에 포함한다. 회차별 가상 시작·소요·전달 시각과 모든 하위 호출의 영수증을 저장한다. 저장 결과 재생과 새 판단을 구분한다 |
 | `hybrid/runtime/observed.mjs`, `evaluation/d2/compare`, 기존 2년 평가기 | 저장 응답 재현, 제한 자료 실험, 가격 결과 계산으로 보존한다. 새 발굴 실험은 같은 입력 조건에서 두 전략을 각각 처음부터 실행한다. 기존의 가명 후보·인위적 날짜·가짜 문서 주소는 새 조사기에 건네지 않는다 |
 
 첫 실험은 후보 종목이나 특정 테마를 제시하지 않는다. 장전 조사 중 새 정보가 나와도 마감이 고정된 회차에는 넣지 않는다. 다음 회차에서 변화로 처리한다. 소요 시간·원천 지연은 실제 로그와 추정치를 분리하고, 완료 이전 가격에 진입한 것으로 계산하지 않는다. 과거 실행 결과는 연구용 디렉터리에만 쓴다. 실시간 운영 DB·X 수집기·GitHub Pages·주문과 분리한다.
