@@ -1,0 +1,145 @@
+[
+  {
+    "name": "fetch-fixture",
+    "version": "1.0.0",
+    "owner": "fetch",
+    "requires": [],
+    "provides": ["fetch@v1"],
+    "tools": ["snapshot"],
+    "timeoutMs": 3000,
+    "tokenCap": 0,
+    "missing": "pause"
+  },
+  {
+    "name": "risk-fixture",
+    "version": "1.0.0",
+    "owner": "risk",
+    "requires": ["fetch@v1"],
+    "provides": ["risk@v1"],
+    "tools": ["snapshot"],
+    "timeoutMs": 3000,
+    "tokenCap": 0,
+    "missing": "pause"
+  },
+  {
+    "name": "notify-fixture",
+    "version": "1.0.0",
+    "owner": "notify",
+    "requires": ["risk@v1"],
+    "provides": ["notify@v1"],
+    "tools": ["snapshot"],
+    "timeoutMs": 3000,
+    "tokenCap": 0,
+    "missing": "pause"
+  },
+  {
+    "name": "classify-fixture",
+    "version": "1.0.0",
+    "owner": "classify",
+    "requires": ["fetch@v1"],
+    "provides": ["classify@v1"],
+    "tools": ["snapshot"],
+    "timeoutMs": 3000,
+    "tokenCap": 0,
+    "missing": "observe"
+  },
+  {
+    "name": "explore-fixture",
+    "version": "1.0.0",
+    "owner": "explore",
+    "requires": ["classify@v1"],
+    "provides": ["explore@v1"],
+    "tools": ["snapshot"],
+    "timeoutMs": 3000,
+    "tokenCap": 0,
+    "missing": "observe"
+  },
+  {
+    "name": "research-fixture",
+    "version": "1.0.0",
+    "owner": "research",
+    "requires": ["explore@v1"],
+    "provides": ["research@v1"],
+    "tools": ["snapshot", "model"],
+    "timeoutMs": 90000,
+    "tokenCap": 12000,
+    "missing": "observe"
+  },
+  {
+    "name": "publishthesis-fixture",
+    "version": "1.0.0",
+    "owner": "publishThesis",
+    "requires": ["research@v1"],
+    "provides": ["publishthesis@v1"],
+    "tools": ["snapshot"],
+    "timeoutMs": 3000,
+    "tokenCap": 0,
+    "missing": "pause"
+  },
+  {
+    "name": "strategy-fixture",
+    "version": "1.0.0",
+    "owner": "strategy",
+    "requires": ["publishthesis@v1"],
+    "provides": ["strategy@v1"],
+    "tools": ["snapshot"],
+    "timeoutMs": 3000,
+    "tokenCap": 0,
+    "missing": "pause"
+  },
+  {
+    "name": "allocate-fixture",
+    "version": "1.0.0",
+    "owner": "allocate",
+    "requires": ["strategy@v1", "risk@v1"],
+    "provides": ["allocate@v1"],
+    "tools": ["snapshot"],
+    "timeoutMs": 3000,
+    "tokenCap": 0,
+    "missing": "pause"
+  },
+  {
+    "name": "simulate-fixture",
+    "version": "1.0.0",
+    "owner": "simulate",
+    "requires": ["allocate@v1", "fetch@v1"],
+    "provides": ["simulate@v1"],
+    "tools": ["snapshot"],
+    "timeoutMs": 3000,
+    "tokenCap": 0,
+    "missing": "pause"
+  },
+  {
+    "name": "settle-fixture",
+    "version": "1.0.0",
+    "owner": "settle",
+    "requires": ["simulate@v1"],
+    "provides": ["settle@v1"],
+    "tools": ["snapshot"],
+    "timeoutMs": 3000,
+    "tokenCap": 0,
+    "missing": "pause"
+  },
+  {
+    "name": "measure-fixture",
+    "version": "1.0.0",
+    "owner": "measure",
+    "requires": ["settle@v1", "publishthesis@v1"],
+    "provides": ["measure@v1"],
+    "tools": ["snapshot"],
+    "timeoutMs": 3000,
+    "tokenCap": 0,
+    "missing": "pause"
+  },
+  {
+    "name": "export-fixture",
+    "version": "1.0.0",
+    "owner": "export",
+    "requires": ["measure@v1"],
+    "provides": ["export@v1"],
+    "tools": ["snapshot"],
+    "timeoutMs": 3000,
+    "tokenCap": 0,
+    "missing": "pause"
+  }
+]

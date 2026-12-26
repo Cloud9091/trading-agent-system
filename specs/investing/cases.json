@@ -1,0 +1,139 @@
+[
+  {
+    "id": "T01",
+    "given": {
+      "known": ["gpu"],
+      "root": "newProduct",
+      "moveBps": 0,
+      "edges": [["newProduct", "compute"], ["compute", "power"], ["power", "supplier"], ["power", "compute"]]
+    },
+    "expected": { "newTopic": true, "candidates": ["power", "supplier"] }
+  },
+  {
+    "id": "T02",
+    "given": { "origin": "press-1", "copies": 10, "correction": 50, "cutoffs": [49, 50] },
+    "expected": [[1, "claim"], [1, "corrected"]]
+  },
+  {
+    "id": "T03",
+    "given": {
+      "paths": { "cpu": ["usage", "outsideChip"], "security": ["usage", "permissions"] },
+      "broken": "outsideChip"
+    },
+    "expected": ["cpu"]
+  },
+  {
+    "id": "T04",
+    "given": { "history": [["ai", 1, "failed"]], "arrivals": ["space", "ai"] },
+    "expected": [["ai", 1, "failed"], ["space", 1, "discovered"], ["ai", 2, "discovered"]]
+  },
+  {
+    "id": "T05",
+    "given": { "runway": 45, "catalyst": 90, "dilutionVerified": false, "liquid": false },
+    "expected": { "retain": true, "eligible": false }
+  },
+  {
+    "id": "T06",
+    "given": { "rotation": 40, "growth": 60, "sell": 40, "fill": 15 },
+    "expected": { "rotation": 25, "growth": 60, "total": 85, "pending": 25, "newSell": 0 }
+  },
+  {
+    "id": "T07",
+    "given": { "approved": 7, "current": 8, "filled": 12, "requested": 40 },
+    "expected": { "additional": 0, "exposed": 12 }
+  },
+  {
+    "id": "T08",
+    "given": { "active": { "market": 0, "issuer": 0 }, "corrected": "issuer", "target": 200 },
+    "expected": 0
+  },
+  {
+    "id": "T09",
+    "given": {
+      "observations": [[false, false, true, true], [false, true, true, false], [false, true, true, true]]
+    },
+    "expected": [false, false, true]
+  },
+  {
+    "id": "T10",
+    "given": {
+      "modelMs": 120000,
+      "tokens": 0,
+      "macOnline": false,
+      "hostOnline": true,
+      "ack": [false, true],
+      "delays": [0, 5000]
+    },
+    "expected": { "research": false, "gap": true, "sentAt": 0, "ackAt": 5000, "attempts": 2 }
+  },
+  {
+    "id": "T11",
+    "given": {
+      "qty": 10,
+      "prevClose": 100,
+      "gapOpen": 64,
+      "states": ["halted", "open", "delisted"],
+      "split": 2
+    },
+    "expected": { "eligiblePrices": [null, 64, null], "splitQty": 20, "pendingLoss": true }
+  },
+  {
+    "id": "T12",
+    "given": {
+      "days": [
+        [false, false, false, false, true, true],
+        [false, false, false, false, true, false],
+        [false, false, false, false, true]
+      ]
+    },
+    "expected": [["confirmed", 5, 6], ["temporary", 5, null], ["pending", 5, null]]
+  },
+  {
+    "id": "T13",
+    "given": { "cutoff": 20, "observations": [[1, 5, 5, 100], [1, 10, 25, 103], [1, 25, 26, 110]] },
+    "expected": [100, 110]
+  },
+  {
+    "id": "T14",
+    "given": {
+      "original": ["feed1", "research1", "strategy1"],
+      "replacement": ["feed2", "research2", "strategy2"]
+    },
+    "expected": [["feed1", "research1", "strategy1"], ["feed2", "research2", "strategy2"]]
+  },
+  {
+    "id": "T15",
+    "given": {
+      "previous": { "version": 1 },
+      "requests": [
+        { "version": 2, "rights": "public", "ledger": 42, "count": 9 },
+        { "version": 3, "rights": "unknown", "raw": "restricted" }
+      ]
+    },
+    "expected": [{ "version": 2, "count": 9 }, { "version": 2, "count": 9 }]
+  },
+  {
+    "id": "T16",
+    "given": {
+      "decision": 20,
+      "responses": [["a", 10, true], ["b", 22, true], ["c", 12, false]],
+      "winners": ["b"]
+    },
+    "expected": { "all": ["a", "b", "c"], "agreed": ["a"], "missed": ["b"] }
+  },
+  {
+    "id": "T17",
+    "given": { "bucketLimit": 1200, "issuerLimit": 500, "used": [410, 390, 350], "request": 300 },
+    "expected": { "granted": 50, "blocked": 250 }
+  },
+  {
+    "id": "T18",
+    "given": {
+      "epoch": 4,
+      "execution": "fill-1",
+      "qty": 15,
+      "attempts": [[4, "fill-1"], [5, "fill-1"], [4, "fill-2"]]
+    },
+    "expected": { "settled": 15, "status": ["posted", "duplicate", "old_epoch"] }
+  }
+]
