@@ -1,5 +1,7 @@
 # 구현계획과 검증 규약
 
+**역사 시뮬레이션의 우선 기준**　[원천과 결손](replay-coverage.ko.md) · [당시 정보만으로 조사하는 설계](replay-architecture.ko.md) · [구현 순서](replay-implementation.ko.md). 기존 제한 입력 시험으로 자유 조사나 선제 발굴 능력의 우열을 판단할 수 없다.
+
 [안내](README.ko.md) · [전체 구조](architecture.ko.md) · [상세설계](design.ko.md) · [파일별 조치](inventory.ko.md) · [요구사항](requirements.ko.md)
 
 2026-12-26 · G1.4 개정 3. 운영 기준은 G1.3, 개발 복제본에는 [D0~D2의 첫 구현](../../discovery/hybrid/D2.ko.md)이 있다. [D2 확장 7단계](d2-discovery-plan.ko.md)의 개발 실험을 진행했다. [비교 결과](d2-next-results.ko.md)와 설계 규약을 구분한다. 아래 표에는 기존 단계의 목표와 남은 계획을 함께 기록한다. 시험 명세는 통과 실적과 구분한다.

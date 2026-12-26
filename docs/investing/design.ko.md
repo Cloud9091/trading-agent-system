@@ -1,5 +1,7 @@
 # 상세설계 · 사건, 산업 간 연결, 시장 관심과 기업 판단
 
+**역사 시뮬레이션의 우선 기준**　[원천과 결손](replay-coverage.ko.md) · [당시 정보만으로 조사하는 설계](replay-architecture.ko.md) · [구현 순서](replay-implementation.ko.md). 기존 제한 입력 시험으로 자유 조사나 선제 발굴 능력의 우열을 판단할 수 없다.
+
 [안내](README.ko.md) · [전체 구조](architecture.ko.md) · [파일 대조](inventory.ko.md) · [검증 및 단계](implementation.ko.md) · 2026-12-26
 
 기존 함수와 테이블은 실제 이름으로 표기했다. 아래 신규 필드·테이블·시각·순위 규칙은 **구현할 제안**이다. 기본 시장은 미국 정규장, 독자 시각은 KST, 거래일은 뉴욕 현지 날짜, 저장 시각은 UTC다.
