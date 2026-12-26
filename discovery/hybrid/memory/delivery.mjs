@@ -1,5 +1,6 @@
-import { id, registerCase, rememberFact } from "./cases.mjs";
 import { hash } from "../store.mjs";
+import { id, registerCase, rememberFact } from "./cases.mjs";
+
 const spans = { rotation: 90, growth: 365 };
 export function releaseFor(db, view) {
   const r = db.get(

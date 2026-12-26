@@ -1,5 +1,5 @@
-import { relative } from "./followers.mjs";
-import { expandPrices } from "./followers.mjs";
+import { expandPrices, relative } from "./followers.mjs";
+
 // The original feed has noisy ticker tags. Never convert headlines alone into independent decisions.
 const supply =
   /\b(awarded|wins?|won|secured?|secures|signed|signs|enters|received?|receives)\b.{0,100}\b(contracts?|agreements?|orders?|approvals?)\b/i;

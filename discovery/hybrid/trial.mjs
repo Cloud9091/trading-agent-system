@@ -8,7 +8,9 @@ import { runSlot } from "./ops/worker.mjs";
 import { publish } from "./store.mjs";
 
 process.umask(0o077);
+
 import { lab } from "./runtime/paths.mjs";
+
 const lane = process.argv[2];
 if (lab) {
   if (lane !== "discovery" || process.argv.length !== 3) throw Error("lab only supports discovery");

@@ -1,9 +1,9 @@
-import { importLegacy } from "./cases.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { boot } from "../../../specs/investing/contracts.ts";
+import { importLegacy } from "./cases.mjs";
 import profile from "./research.json" with { type: "json" };
 
 boot([profile], ["research@v2"]);

@@ -1,4 +1,3 @@
-import { radarURL } from "../runtime/paths.mjs";
 import { DatabaseSync } from "node:sqlite";
 import { yahooProvider } from "../../../dist/data/yahoo/provider.js";
 import { universe } from "../../../radar/prices.mjs";
@@ -6,10 +5,10 @@ import { firstLead } from "../../../specs/investing/policy.ts";
 import { checkCompany } from "../finance.mjs";
 import { client, earnings } from "../market/live.mjs";
 import { et, ticker } from "../market/prices.mjs";
+import { expertVersion } from "../memory/cases.mjs";
+import { radarURL } from "../runtime/paths.mjs";
 import { hash } from "../store.mjs";
 import { latestRound, recall, remember } from "./db.mjs";
-
-import { expertVersion } from "../memory/cases.mjs";
 export function register(db, round, groups = universe) {
   return db.tx(() => registerRound(db, round, groups));
 }

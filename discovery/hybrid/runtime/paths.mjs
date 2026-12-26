@@ -1,4 +1,4 @@
-import { realpathSync, mkdirSync } from "node:fs";
+import { mkdirSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 export const lab = process.env.DISCOVERY_LAB;
 if (lab && !["online", "replay", "observed", "test", "coverage"].includes(lab))

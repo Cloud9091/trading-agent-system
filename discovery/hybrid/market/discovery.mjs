@@ -1,16 +1,16 @@
 import { z } from "zod";
 import { domains, verify } from "../documents.mjs";
-import { checkCompany } from "../finance.mjs";
 import { blocked } from "../experts/analysis.mjs";
+import { checkCompany } from "../finance.mjs";
 import { asOf } from "../memory/cases.mjs";
-import { et, ticker } from "./prices.mjs";
+import { discoveredFirms } from "../research.mjs";
+import { companyReview } from "../review.mjs";
 import { expandPrices, relative, snapshot } from "./followers.mjs";
+import { et, ticker } from "./prices.mjs";
+import { inspectCoverage, orderQuestions, questions } from "./questions.mjs";
+import { company } from "./scan.mjs";
 import { topicOf } from "./signals.mjs";
 import { filterNews } from "./view.mjs";
-import { questions, inspectCoverage, orderQuestions } from "./questions.mjs";
-import { company } from "./scan.mjs";
-import { companyReview } from "../review.mjs";
-import { discoveredFirms } from "../research.mjs";
 
 const clear = (x) => !blocked(x, { sources: [] });
 function https(s) {

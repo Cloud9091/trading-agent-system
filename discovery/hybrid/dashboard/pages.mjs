@@ -1,7 +1,7 @@
-import { denyLive } from "../runtime/paths.mjs";
 import { loadSettings, resolvePaths } from "../../../dist/config/index.js";
 import { checkBriefing, deployBriefing } from "../../../radar/pages.mjs";
 import { privateNames, settings } from "../experts/db.mjs";
+import { denyLive } from "../runtime/paths.mjs";
 import { dashboard } from "./view.mjs";
 
 export async function publishPages(db, stamp, model, preview = false) {

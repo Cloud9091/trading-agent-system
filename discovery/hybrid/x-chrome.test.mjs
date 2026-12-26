@@ -244,7 +244,8 @@ test("X has its own hourly clock, respects longer server holds and stops at the 
   const db = journal(":memory:");
   init(db);
   const config = {
-    sources: ["x:one", "threads:two"], interval: 30,
+    sources: ["x:one", "threads:two"],
+    interval: 30,
     x: { interval: 60, trialUntil: "2026-01-04T10:00:00+09:00" },
   };
   const at = (min) => new Date(Date.parse(published) + min * 60000).toISOString();
@@ -270,8 +271,11 @@ test("resume a limited account next cycle, then skip unchanged posts and revisit
   const db = journal(":memory:");
   init(db);
   const config = { sources: ["x:one", "x:two", "x:three"], x: { interval: 60, trialUntil: "2099-01-01" } };
-  const visits = [], pauses = [];
-  let path, limit = true, text = "own";
+  const visits = [],
+    pauses = [];
+  let path,
+    limit = true,
+    text = "own";
   const tab = new EventEmitter();
   tab.goto = async (url) => {
     path = new URL(url).pathname;
@@ -283,10 +287,12 @@ test("resume a limited account next cycle, then skip unchanged posts and revisit
   tab.waitForTimeout = async () => {};
   tab.evaluate = snapshot;
   tab.close = async () => {};
-  const cycle = () => collectSources(db, config, {
-    onlyX: true, sleep: async (ms) => pauses.push(ms),
-    openProfile: async () => ({ newPage: async () => tab, close: async () => {} }),
-  });
+  const cycle = () =>
+    collectSources(db, config, {
+      onlyX: true,
+      sleep: async (ms) => pauses.push(ms),
+      openProfile: async () => ({ newPage: async () => tab, close: async () => {} }),
+    });
   try {
     put(db, "x:one", { ...row(head), transport: "export" }, published);
     const first = await cycle();
@@ -300,14 +306,23 @@ test("resume a limited account next cycle, then skip unchanged posts and revisit
     assert.equal(JSON.parse(recall(db, "x/lifecycle")).limited, true);
     limit = false;
     await cycle();
-    assert.deepEqual(visits.splice(0), ["/two", `/two/status/${head}`, "/three", `/three/status/${head}`, "/one"]);
+    assert.deepEqual(visits.splice(0), [
+      "/two",
+      `/two/status/${head}`,
+      "/three",
+      `/three/status/${head}`,
+      "/one",
+    ]);
     assert.equal(recall(db, "x/pending/x:two"), "[]");
     assert.equal(recall(db, "x/resume"), "");
     await cycle();
     assert.deepEqual(visits.splice(0), ["/one", "/two", "/three"]);
     assert.equal(JSON.parse(recall(db, "x/lifecycle")).reused, 3);
     text = "edited";
-    assert.equal((await cycle()).reduce((n, s) => n + s.added, 0), 3);
+    assert.equal(
+      (await cycle()).reduce((n, s) => n + s.added, 0),
+      3,
+    );
   } finally {
     db.close();
   }
@@ -320,7 +335,11 @@ test("a rate-limited timeline behind a loaded page stops further visits and rele
   let visits = 0;
   tab.goto = async () => {
     visits++;
-    tab.emit("response", { status: () => 429, url: () => "https://x.com/", headers: () => ({ "retry-after": "7200" }) });
+    tab.emit("response", {
+      status: () => 429,
+      url: () => "https://x.com/",
+      headers: () => ({ "retry-after": "7200" }),
+    });
     return { status: () => 200 };
   };
   tab.waitForFunction = async () => {

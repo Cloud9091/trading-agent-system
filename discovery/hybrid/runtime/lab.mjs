@@ -1,11 +1,12 @@
 import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
-import { join, resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { readFileSync, existsSync } from "node:fs";
-import { folder, localDir, workspace } from "./paths.mjs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { KEY_VARS, loadSettings } from "../../../dist/config/index.js";
 import { readSelection } from "./config.mjs";
+import { folder, localDir, workspace } from "./paths.mjs";
+
 process.umask(0o077);
 const mode = process.argv[2]?.slice(2);
 if (

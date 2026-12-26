@@ -1,6 +1,6 @@
 import { verify } from "./documents.mjs";
 import { candidates, checkCompany, checkSection } from "./finance.mjs";
-import { critique, companyReview } from "./review.mjs";
+import { companyReview, critique } from "./review.mjs";
 import { search } from "./search.mjs";
 
 // First-pass discovery shares one market research result. No per-company model calls.

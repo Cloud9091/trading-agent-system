@@ -1,4 +1,5 @@
 import { esc as e, link } from "../report.mjs";
+
 const route = { follower: "후발 수혜", event: "새 사건", revival: "재점화" };
 const number = (n, suffix = "%") =>
   Number.isFinite(n) ? (n > 0 ? "+" : "") + n.toFixed(2) + suffix : "자료 부족";

@@ -1,22 +1,23 @@
 import assert from "node:assert/strict";
-import test from "node:test";
-import { DatabaseSync } from "node:sqlite";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import test from "node:test";
+import { opportunities } from "./dashboard/opportunities.mjs";
 import { init } from "./experts/db.mjs";
 import { register } from "./experts/follow.mjs";
-import { journal } from "./memory/journal.mjs";
+import { enrich, scanContext, selectCompanies } from "./market/discovery.mjs";
+import { followers, relative } from "./market/followers.mjs";
+import { questions } from "./market/questions.mjs";
+import { selectLeads } from "./market/signals.mjs";
+import { filterNews } from "./market/view.mjs";
 import { asOf, importLegacy, registerCase, rememberFact } from "./memory/cases.mjs";
 import { commit, delivered, releaseFor } from "./memory/delivery.mjs";
-import { swing } from "./strategies/swing.mjs";
+import { journal } from "./memory/journal.mjs";
 import { profile } from "./strategies/index.mjs";
-import { followers, relative } from "./market/followers.mjs";
-import { scanContext, selectCompanies, enrich } from "./market/discovery.mjs";
-import { filterNews } from "./market/view.mjs";
-import { selectLeads } from "./market/signals.mjs";
-import { opportunities } from "./dashboard/opportunities.mjs";
-import { questions } from "./market/questions.mjs";
+import { swing } from "./strategies/swing.mjs";
+
 const cut = "2026-01-04T12:00:00.000Z",
   later = "2026-01-05T13:00:00.000Z";
 function dbFor(t) {
@@ -308,10 +309,10 @@ test("D2 uncategorized leads remain separate, reprints merge, input cannot inclu
   assert.equal(JSON.stringify(scanContext(d, input, cut, profile().plan)).includes("secret"), false);
 });
 
-import { activeSignals, storeSignals } from "./market/signals.mjs";
-import { turn, orderQuestions } from "./market/questions.mjs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { orderQuestions, turn } from "./market/questions.mjs";
+import { activeSignals, storeSignals } from "./market/signals.mjs";
 
 test("D0 offline process refuses external network and Pages, regardless of credentials", () => {
   const script = `import {publishPages} from './discovery/hybrid/dashboard/pages.mjs';

@@ -60,9 +60,12 @@ export function xSnapshot({ name, id, menu }) {
       const handle =
         [...header.querySelectorAll("a[href]")]
           .map(ownPath)
-          .find((p) => /^\/\w{1,15}$/.test(p))?.slice(1) ??
-        card.querySelector('[data-testid^="UserAvatar-Container-"]')?.dataset.testid
-          .match(/^UserAvatar-Container-(\w{1,15})$/)?.[1].toLowerCase() ??
+          .find((p) => /^\/\w{1,15}$/.test(p))
+          ?.slice(1) ??
+        card
+          .querySelector('[data-testid^="UserAvatar-Container-"]')
+          ?.dataset.testid.match(/^UserAvatar-Container-(\w{1,15})$/)?.[1]
+          .toLowerCase() ??
         header.textContent.match(/@(\w{1,15})\b/)?.[1]?.toLowerCase();
       if (!handle || !Number.isFinite(Date.parse(time))) continue;
       const data = content(all);
@@ -81,7 +84,8 @@ export function xSnapshot({ name, id, menu }) {
         handle,
         published: new Date(time).toISOString(),
         url: key ? `https://x.com/${handle}/status/${key}` : undefined,
-        preview: data.preview || /(?:…|\.\.\.)$/.test(data.text) || /(?:더 보기|show more)$/i.test(card.innerText),
+        preview:
+          data.preview || /(?:…|\.\.\.)$/.test(data.text) || /(?:더 보기|show more)$/i.test(card.innerText),
       };
     }
   }
@@ -138,8 +142,13 @@ async function expandQuote(tab, q, old, end, pause, limited) {
   if (q.url && !q.preview && size < 265) return;
   if (size >= 265) q.preview = true;
   const prefix = q.text.replace(/(?:…|\.\.\.)$/, "").trimEnd();
-  if (old?.verified && old.handle === q.handle && old.published === q.published &&
-      old.text.startsWith(prefix) && (!q.url || q.url === old.url)) {
+  if (
+    old?.verified &&
+    old.handle === q.handle &&
+    old.published === q.published &&
+    old.text.startsWith(prefix) &&
+    (!q.url || q.url === old.url)
+  ) {
     Object.assign(q, { url: old.url, verified: true, text: old.text, preview: false });
     return;
   }
@@ -162,9 +171,14 @@ async function expandQuote(tab, q, old, end, pause, limited) {
   }
   const id = tab.url().match(path)?.[1];
   if (!id) return;
-  const result = await tab.waitForFunction(xSnapshot, { name: q.handle, id, menu: accountMenu }, {
-    polling: 150, timeout: left(),
-  });
+  const result = await tab.waitForFunction(
+    xSnapshot,
+    { name: q.handle, id, menu: accountMenu },
+    {
+      polling: 150,
+      timeout: left(),
+    },
+  );
   const row = (await result.jsonValue()).rows?.[0];
   await result.dispose();
   if (row?.published !== q.published || row.preview || !row.text.startsWith(prefix)) return;
@@ -193,12 +207,18 @@ async function visit(tab, name, id, ms, expectedPhotos, oldQuote, pause, limits)
     // current profile or a previous capture indicated more photos.
     const row = first.rows[0];
     let snapshot = first;
-    if (!id || row.urls.length < Math.max(expectedPhotos, row.photos) ||
-        (row.quote ? row.quote.urls.length < row.quote.photos : row.text.length <= 8)) {
+    if (
+      !id ||
+      row.urls.length < Math.max(expectedPhotos, row.photos) ||
+      (row.quote ? row.quote.urls.length < row.quote.photos : row.text.length <= 8)
+    ) {
       await tab.waitForTimeout(500);
       const settled = await tab.evaluate(xSnapshot, args);
-      if (settled?.rows && (!id || (settled.rows[0].urls.length >= row.urls.length &&
-          (!row.quote || settled.rows[0].quote)))) snapshot = settled;
+      if (
+        settled?.rows &&
+        (!id || (settled.rows[0].urls.length >= row.urls.length && (!row.quote || settled.rows[0].quote)))
+      )
+        snapshot = settled;
       if (settled?.issue) return settled;
     }
     if (id && !limits.hit) {
@@ -220,20 +240,35 @@ async function visit(tab, name, id, ms, expectedPhotos, oldQuote, pause, limits)
 // Only reuse a complete permalink previously verified for this account. A
 // matching ID alone is insufficient when the text, quote or pictures changed.
 function unchanged(name, item, prior) {
-  if (!prior || prior.transport !== "x-chrome" || prior.withdrawn || prior.restricted ||
-      prior.url !== `https://x.com/${name}/status/${item.id}`) return false;
+  if (
+    !prior ||
+    prior.transport !== "x-chrome" ||
+    prior.withdrawn ||
+    prior.restricted ||
+    prior.url !== `https://x.com/${name}/status/${item.id}`
+  )
+    return false;
   function matches(card, old) {
     if (!card || !old) return !card && !old;
-    if (!card.urls || old.preview || card.published !== old.published || card.handle !== old.handle ||
-        (card.url && card.url !== old.url)) return false;
+    if (
+      !card.urls ||
+      old.preview ||
+      card.published !== old.published ||
+      card.handle !== old.handle ||
+      (card.url && card.url !== old.url)
+    )
+      return false;
     const text = clean(card.text);
     if (text !== clean(old.text)) {
       const prefix = text.replace(/(?:…|\.\.\.)$/, "").trimEnd();
       if (!(card.preview || old.verified) || !prefix || !clean(old.text).startsWith(prefix)) return false;
     }
     const media = old.media ?? [];
-    return card.photos <= card.urls.length && media.length === card.urls.length &&
-      media.every((m, i) => m.file && m.url === card.urls[i].split("?")[0]);
+    return (
+      card.photos <= card.urls.length &&
+      media.length === card.urls.length &&
+      media.every((m, i) => m.file && m.url === card.urls[i].split("?")[0])
+    );
   }
   return matches(item, prior) && matches(item.quote, prior.quote);
 }
@@ -246,7 +281,9 @@ export async function readX(name, pending, read, clock = () => performance.now()
     return { results: [], status: profile.issue ?? "프로필 확인 실패", stop: profile.stop };
   const visible = new Map(profile.rows.map((r) => [r.id, r]));
   const queue = pending.filter((key) => /^\d{10,22}$/.test(key));
-  const fresh = [...visible.keys()].filter((key) => queue.includes(key) || !unchanged(name, visible.get(key), known(key)));
+  const fresh = [...visible.keys()].filter(
+    (key) => queue.includes(key) || !unchanged(name, visible.get(key), known(key)),
+  );
   const reused = visible.size - fresh.length;
   const [head, ...rest] = fresh;
   const due = queue.find((key) => key !== head);
@@ -279,7 +316,8 @@ export async function readX(name, pending, read, clock = () => performance.now()
     }
   }
   const next = [...new Set([...queue, ...work])].filter((key) => !attempted.has(key)).concat(failed);
-  const full = reused + results.filter((x) => visible.has(x.id) && !x.preview && (x.text || x.quote?.text)).length;
+  const full =
+    reused + results.filter((x) => visible.has(x.id) && !x.preview && (x.text || x.quote?.text)).length;
   const quoted = results.filter((x) => x.quote).length;
   const status = [
     `Chrome · 첫 화면 본문 ${full}/${visible.size}건`,
@@ -317,11 +355,26 @@ export async function collectX(tab, name, pending, known, images, { sleep, postM
     waiting += elapsed;
     return elapsed;
   };
-  const result = await readX(name, pending, async (author, id, ms, photos) => {
-    if (id && !limits.hit) await pause();
-    const old = id && known(id);
-    return visit(tab, author, id, ms, Math.max(photos ?? 0, old?.media?.length ?? 0), old?.quote, pause, limits);
-  }, () => performance.now() - waiting, known);
+  const result = await readX(
+    name,
+    pending,
+    async (author, id, ms, photos) => {
+      if (id && !limits.hit) await pause();
+      const old = id && known(id);
+      return visit(
+        tab,
+        author,
+        id,
+        ms,
+        Math.max(photos ?? 0, old?.media?.length ?? 0),
+        old?.quote,
+        pause,
+        limits,
+      );
+    },
+    () => performance.now() - waiting,
+    known,
+  );
   // An unavailable image CDN must not hold up the next account.
   const mediaBudget = AbortSignal.timeout(10000);
   async function attach(row, old = []) {
@@ -330,7 +383,9 @@ export async function collectX(tab, name, pending, known, images, { sleep, postM
     row.media =
       old.length === refs.length && old.every((x, i) => x.file && x.url === refs[i])
         ? old
-        : result.stop || limits.hit ? refs.map((url) => ({ url })) : await images(row.urls, mediaBudget, limits);
+        : result.stop || limits.hit
+          ? refs.map((url) => ({ url }))
+          : await images(row.urls, mediaBudget, limits);
     delete row.urls;
     delete row.photos;
   }
@@ -338,8 +393,12 @@ export async function collectX(tab, name, pending, known, images, { sleep, postM
     const old = known(row.id);
     await attach(row, old?.media);
     if (row.quote) await attach(row.quote, old?.quote?.media);
-    if (limits.hit && [...row.media, ...(row.quote?.media ?? [])].some((m) => !m.file) &&
-        !result.pending.includes(row.id)) result.pending.push(row.id);
+    if (
+      limits.hit &&
+      [...row.media, ...(row.quote?.media ?? [])].some((m) => !m.file) &&
+      !result.pending.includes(row.id)
+    )
+      result.pending.push(row.id);
   }
   return result;
 }

@@ -1,10 +1,10 @@
-import { denyLive } from "../runtime/paths.mjs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { et } from "../market/prices.mjs";
 import { daily, latest } from "../market/track.mjs";
 import { environment } from "../runtime/codex.mjs";
 import { workerSettings } from "../runtime/config.mjs";
+import { denyLive } from "../runtime/paths.mjs";
 import { claim, decide, plan, start } from "./plan.mjs";
 
 function execute(file, args) {

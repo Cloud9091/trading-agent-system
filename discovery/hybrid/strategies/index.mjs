@@ -3,6 +3,7 @@ import { resolvePaths } from "../../../dist/config/index.js";
 import { boot } from "../../../specs/investing/contracts.ts";
 import research from "../memory/research.json" with { type: "json" };
 import { swing } from "./swing.mjs";
+
 const registry = { swing };
 const routes = ["event", "follower", "revival"];
 const role = (name, requires, provides) => ({

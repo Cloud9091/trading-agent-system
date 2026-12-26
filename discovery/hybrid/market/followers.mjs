@@ -1,7 +1,7 @@
-import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { universe } from "../../../radar/prices.mjs";
+import { readFileSync } from "node:fs";
 import { yahooProvider } from "../../../dist/data/yahoo/provider.js";
+import { universe } from "../../../radar/prices.mjs";
 import { radar } from "../experts/follow.mjs";
 import { folder } from "../runtime/paths.mjs";
 import { memo } from "../store.mjs";

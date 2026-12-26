@@ -5,14 +5,14 @@ import { calendar, eventCard, evidence, pct, pulse, releases, sectors } from "..
 import { et } from "../market/prices.mjs";
 import { story, subject } from "../market/pulse-brief.mjs";
 import { panel, watchCases } from "../memory/brief.mjs";
+import { releaseFor } from "../memory/delivery.mjs";
 import { operationDetails, operations, timeline } from "../ops/brief.mjs";
 import { end } from "../ops/plan.mjs";
 import { card, esc as e, link } from "../report.mjs";
 import { hash, publish, read, root } from "../store.mjs";
+import { opportunities } from "./opportunities.mjs";
 import { publicSections } from "./public.mjs";
 
-import { releaseFor } from "../memory/delivery.mjs";
-import { opportunities } from "./opportunities.mjs";
 const asset = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const css = asset("style.css");
 const script = asset("controls.js");

@@ -1,9 +1,10 @@
 // Price coverage audit, after a decision. Cannot issue a forecast or call an LLM.
 import { DatabaseSync } from "node:sqlite";
-import { lab, rootURL } from "./paths.mjs";
-import { read, publish } from "../store.mjs";
 import { snapshot } from "../market/followers.mjs";
 import { inspectCoverage } from "../market/questions.mjs";
+import { publish, read } from "../store.mjs";
+import { lab, rootURL } from "./paths.mjs";
+
 if (lab !== "coverage") throw Error("coverage only");
 const db = new DatabaseSync(new URL("watch.sqlite", rootURL), { readOnly: true });
 const row = db.prepare("SELECT id,cutoff FROM market_views ORDER BY cutoff DESC LIMIT 1").get();

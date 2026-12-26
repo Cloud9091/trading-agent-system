@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { refreshDashboard, dashboard } from "./dashboard/view.mjs";
+import { dashboard, refreshDashboard } from "./dashboard/view.mjs";
 import { render } from "./market/brief.mjs";
 import { scan } from "./market/scan.mjs";
 import { activeSignals, fromDaily, routeReviews, storeSignals } from "./market/signals.mjs";
@@ -10,12 +10,14 @@ import { journal } from "./memory/journal.mjs";
 import { hash, publish, root } from "./store.mjs";
 
 process.umask(0o077);
-import { commit, delivered, releaseFor } from "./memory/delivery.mjs";
-import { prepareScan, enrich } from "./market/discovery.mjs";
-import { profile, localOptions } from "./strategies/index.mjs";
-import { lab } from "./runtime/paths.mjs";
+
+import { enrich, prepareScan } from "./market/discovery.mjs";
 import { snapshot } from "./market/followers.mjs";
-import { read, keep } from "./store.mjs";
+import { commit, delivered, releaseFor } from "./memory/delivery.mjs";
+import { lab } from "./runtime/paths.mjs";
+import { keep, read } from "./store.mjs";
+import { localOptions, profile } from "./strategies/index.mjs";
+
 const args = lab ? [lab === "replay" ? "--replay" : "--online"] : process.argv.slice(2);
 if (args.length > 1 || args.some((x) => !["--online", "--replay"].includes(x)))
   throw Error("market.mjs [--online | --replay]");

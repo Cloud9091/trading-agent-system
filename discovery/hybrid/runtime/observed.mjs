@@ -1,19 +1,20 @@
 // Rerun from the persisted PUBLIC evidence without the original decisions, users or keys.
-import { read, hash, publish } from "../store.mjs";
+
+import { DatabaseSync } from "node:sqlite";
+import { dashboard } from "../dashboard/view.mjs";
+import { enrich, prepareScan } from "../market/discovery.mjs";
+import { snapshot } from "../market/followers.mjs";
+import { questions } from "../market/questions.mjs";
+import { fromDaily, storeSignals } from "../market/signals.mjs";
+import { daily } from "../market/track.mjs";
+import { actions } from "../market/view.mjs";
 import { id } from "../memory/cases.mjs";
 import { commit, delivered } from "../memory/delivery.mjs";
 import { journal } from "../memory/journal.mjs";
-import { daily } from "../market/track.mjs";
-import { snapshot } from "../market/followers.mjs";
-import { questions } from "../market/questions.mjs";
-import { prepareScan, enrich } from "../market/discovery.mjs";
-import { dashboard } from "../dashboard/view.mjs";
-import { profile, localOptions } from "../strategies/index.mjs";
-import { DatabaseSync } from "node:sqlite";
-import { rootURL } from "./paths.mjs";
-import { lab } from "./paths.mjs";
-import { actions } from "../market/view.mjs";
-import { storeSignals, fromDaily } from "../market/signals.mjs";
+import { hash, publish, read } from "../store.mjs";
+import { localOptions, profile } from "../strategies/index.mjs";
+import { lab, rootURL } from "./paths.mjs";
+
 if (lab !== "observed") throw Error("offline only");
 const strategy = profile(localOptions());
 const source = new DatabaseSync(new URL("watch.sqlite", rootURL), { readOnly: true });
