@@ -1,6 +1,6 @@
 # 시장의 하루를 되감아 AI가 직접 조사하는 환경
 
-[설계 안내](README.ko.md) · [원천 전수 점검](replay-coverage.ko.md) · [코드와 구현 순서](replay-implementation.ko.md)
+[730일 뉴스 재생 실측과 제약](replay-lab.ko.md) · [설계 안내](README.ko.md) · [원천 전수 점검](replay-coverage.ko.md) · [코드와 구현 순서](replay-implementation.ko.md)
 
 **첫 납품물은 730일 동안 매일 무슨 일이 알려졌고, 무엇이 그날까지 확인되지 않았는지 조사할 수 있는 기록이다.** 그 기록으로 당일의 정보 환경을 재현한 뒤 종목이나 사건을 지정하지 않고 AI를 투입한다. 전략의 강약을 판정하기 전에 그 전략을 시험할 조건부터 확인한다. 이 문서는 목표 설계다. 수집한 자료와 아직 실현되지 않은 기능의 경계는 [점검 결과](replay-coverage.ko.md)에 표시한다.
 

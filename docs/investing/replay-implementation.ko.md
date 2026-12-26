@@ -1,6 +1,6 @@
 # 역사 조사 환경의 구현 순서
 
-[목표 설계](replay-architecture.ko.md) · [실측과 누락](replay-coverage.ko.md) · [기존 평가 기준](implementation.ko.md)
+[730일 뉴스 재생 실측과 제약](replay-lab.ko.md) · [목표 설계](replay-architecture.ko.md) · [실측과 누락](replay-coverage.ko.md) · [기존 평가 기준](implementation.ko.md)
 
 **순서는 자료 확보 → 순서 복원 → 검색과 운영 연결 → 무지정 발굴 → 비교 평가다.** 앞 단계의 공백을 가격·공시 태그·사후 작성된 사건 요약으로 대신해 뒤 단계를 실행하지 않는다. 운영 G1.3과 개발 D2.2의 기존 동작을 보존한다. 아래 경로에서 `hybrid`는 `discovery/hybrid`, 새 연구 도구의 루트는 `evaluation/historical-research`다. [현재 사전 조사 도구](../../evaluation/event-replay-audit/README.md)는 별도다.
 

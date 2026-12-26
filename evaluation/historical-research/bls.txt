@@ -1,0 +1,46 @@
+2025-01-10|USDL-25-0003|Employment 2024-12 / US nonfarm payrolls +256,000 / unemployment rate 4.1%|https://www.bls.gov/news.release/archives/empsit_01102025.htm
+2025-01-15|USDL-25-0021|CPI-U 2024-12 SA +0.4% month over month / NSA +2.9% year over year|https://www.bls.gov/news.release/archives/cpi_01152025.htm
+2025-02-07|USDL-25-0133|Employment 2025-01 / US nonfarm payrolls +143,000 / unemployment rate 4.0%|https://www.bls.gov/news.release/archives/empsit_02072025.htm
+2025-02-12|USDL-25-0174|CPI-U 2025-01 SA +0.5% month over month / NSA +3.0% year over year|https://www.bls.gov/news.release/archives/cpi_02122025.htm
+2025-03-07|USDL-25-0296|Employment 2025-02 / US nonfarm payrolls +151,000 / unemployment rate 4.1%|https://www.bls.gov/news.release/archives/empsit_03072025.htm
+2025-03-12|USDL-25-0332|CPI-U 2025-02 SA +0.2% month over month / NSA +2.8% year over year|https://www.bls.gov/news.release/archives/cpi_03122025.htm
+2025-04-04|USDL-25-0452|Employment 2025-03 / US nonfarm payrolls +228,000 / unemployment rate 4.2%|https://www.bls.gov/news.release/archives/empsit_04042025.htm
+2025-04-10|USDL-25-0459|CPI-U 2025-03 SA -0.1% month over month / NSA +2.4% year over year|https://www.bls.gov/news.release/archives/cpi_04102025.htm
+2025-05-02|USDL-25-0658|Employment 2025-04 / US nonfarm payrolls +177,000 / unemployment rate 4.2%|https://www.bls.gov/news.release/archives/empsit_05022025.htm
+2025-05-13|USDL-25-0786|CPI-U 2025-04 SA +0.2% month over month / NSA +2.3% year over year|https://www.bls.gov/news.release/archives/cpi_05132025.htm
+2025-06-06|USDL-25-0927|Employment 2025-05 / US nonfarm payrolls +139,000 / unemployment rate 4.2%|https://www.bls.gov/news.release/archives/empsit_06062025.htm
+2025-06-11|USDL-25-0955|CPI-U 2025-05 SA +0.1% month over month / NSA +2.4% year over year|https://www.bls.gov/news.release/archives/cpi_06112025.htm
+2025-07-03|USDL-25-1089|Employment 2025-06 / US nonfarm payrolls +147,000 / unemployment rate 4.1%|https://www.bls.gov/news.release/archives/empsit_07032025.htm
+2025-07-15|USDL-25-1148|CPI-U 2025-06 SA +0.3% month over month / NSA +2.7% year over year|https://www.bls.gov/news.release/archives/cpi_07152025.htm
+2025-08-01|USDL-25-1202|Employment 2025-07 / US nonfarm payrolls +73,000 / unemployment rate 4.2%|https://www.bls.gov/news.release/archives/empsit_08012025.htm
+2025-08-12|USDL-25-1264|CPI-U 2025-07 SA +0.2% month over month / NSA +2.7% year over year|https://www.bls.gov/news.release/archives/cpi_08122025.htm
+2025-09-05|USDL-25-1344|Employment 2025-08 / US nonfarm payrolls +22,000 / unemployment rate 4.3%|https://www.bls.gov/news.release/archives/empsit_09052025.htm
+2025-09-11|USDL-25-1356|CPI-U 2025-08 SA +0.4% month over month / NSA +2.9% year over year|https://www.bls.gov/news.release/archives/cpi_09112025.htm
+2025-10-24|USDL-25-1502|CPI-U 2025-09 SA +0.3% month over month / NSA +3.0% year over year|https://www.bls.gov/news.release/archives/cpi_10242025.htm
+2025-11-20|USDL-25-1487|Employment 2025-09 / US nonfarm payrolls +119,000 / unemployment rate 4.4%|https://www.bls.gov/news.release/archives/empsit_11202025.htm
+2025-12-16|USDL-25-1581|Employment 2025-11 / US nonfarm payrolls +64,000 / unemployment rate 4.6%|https://www.bls.gov/news.release/archives/empsit_12162025.htm
+2025-12-18|USDL-25-1584|CPI-U 2025-11 SA +0.2% over 2 months / NSA +2.7% year over year|https://www.bls.gov/news.release/archives/cpi_12182025.htm
+2026-01-09|USDL-26-0020|Employment 2025-12 / US nonfarm payrolls +50,000 / unemployment rate 4.4%|https://www.bls.gov/news.release/archives/empsit_01092026.htm
+2026-01-13|USDL-26-0042|CPI-U 2025-12 SA +0.3% month over month / NSA +2.7% year over year|https://www.bls.gov/news.release/archives/cpi_01132026.htm
+2026-02-11|USDL-26-0169|Employment 2026-01 / US nonfarm payrolls +130,000 / unemployment rate 4.3%|https://www.bls.gov/news.release/archives/empsit_02112026.htm
+2026-02-13|USDL-26-0186|CPI-U 2026-01 SA +0.2% month over month / NSA +2.4% year over year|https://www.bls.gov/news.release/archives/cpi_02132026.htm
+2026-03-06|USDL-26-0367|Employment 2026-02 / US nonfarm payrolls -92,000 / unemployment rate 4.4%|https://www.bls.gov/news.release/archives/empsit_03062026.htm
+2026-03-11|USDL-26-0437|CPI-U 2026-02 SA +0.3% month over month / NSA +2.4% year over year|https://www.bls.gov/news.release/archives/cpi_03112026.htm
+2026-04-03|USDL-26-0580|Employment 2026-03 / US nonfarm payrolls +178,000 / unemployment rate 4.3%|https://www.bls.gov/news.release/archives/empsit_04032026.htm
+2026-04-10|USDL-26-0599|CPI-U 2026-03 SA +0.9% month over month / NSA +3.3% year over year|https://www.bls.gov/news.release/archives/cpi_04102026.htm
+2026-05-08|USDL-26-0687|Employment 2026-04 / US nonfarm payrolls +115,000 / unemployment rate 4.3%|https://www.bls.gov/news.release/archives/empsit_05082026.htm
+2026-05-12|USDL-26-0721|CPI-U 2026-04 SA +0.6% month over month / NSA +3.8% year over year|https://www.bls.gov/news.release/archives/cpi_05122026.htm
+2026-06-05|USDL-26-0786|Employment 2026-05 / US nonfarm payrolls +172,000 / unemployment rate 4.3%|https://www.bls.gov/news.release/archives/empsit_06052026.htm
+2026-06-10|USDL-26-0824|CPI-U 2026-05 SA +0.5% month over month / NSA +4.2% year over year|https://www.bls.gov/news.release/archives/cpi_06102026.htm
+2026-07-02|USDL-26-1125|Employment 2026-06 / US nonfarm payrolls +57,000 / unemployment rate 4.2%|https://www.bls.gov/news.release/archives/empsit_07022026.htm
+2026-07-14|USDL-26-1191|CPI-U 2026-06 SA -0.4% month over month / NSA +3.5% year over year|https://www.bls.gov/news.release/archives/cpi_07142026.htm
+2026-08-07|USDL-26-1291|Employment 2026-07 / US nonfarm payrolls -23,000 / unemployment rate 4.1%|https://www.bls.gov/news.release/archives/empsit_08072026.htm
+2026-08-12|USDL-26-1378|CPI-U 2026-07 SA +0.1% month over month / NSA +3.4% year over year|https://www.bls.gov/news.release/archives/cpi_08122026.htm
+2026-09-04|USDL-26-1435|Employment 2026-08 / US nonfarm payrolls +162,000 / unemployment rate 4.1%|https://www.bls.gov/news.release/archives/empsit_09042026.htm
+2026-09-11|USDL-26-1496|CPI-U 2026-08 SA +0.4% month over month / NSA +3.4% year over year|https://www.bls.gov/news.release/archives/cpi_09112026.htm
+2026-10-02|USDL-26-1549|Employment 2026-09 / US nonfarm payrolls +29,000 / unemployment rate 4.2%|https://www.bls.gov/news.release/archives/empsit_10022026.htm
+2026-10-14|USDL-26-1574|CPI-U 2026-09 SA +0.6% month over month / NSA +3.7% year over year|https://www.bls.gov/news.release/archives/cpi_10142026.htm
+2026-11-06|USDL-26-1632|Employment 2026-10 / US nonfarm payrolls +165,000 / unemployment rate 4.1%|https://www.bls.gov/news.release/archives/empsit_11062026.htm
+2026-11-10|USDL-26-1685|CPI-U 2026-10 SA +0.4% month over month|https://www.bls.gov/news.release/archives/cpi_11102026.htm
+2026-12-04|USDL-26-1747|Employment 2026-11 / US nonfarm payrolls -6,000 / unemployment rate 4.0%|https://www.bls.gov/news.release/archives/empsit_12042026.htm
+2026-12-10|USDL-26-1764|CPI-U 2026-11 SA -0.1% month over month / NSA +3.7% year over year|https://www.bls.gov/news.release/cpi.htm

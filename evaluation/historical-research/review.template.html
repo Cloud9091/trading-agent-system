@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>시장 복기실 · 730일</title>
+<style>
+:root{color-scheme:light;--ink:#152b37;--muted:#556977;--line:#d6dfde;--sea:#046452;--paper:#f4f6f4;--warm:#934720}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--paper);word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1120px;margin:auto;padding:25px 30px 80px}
+header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;padding-bottom:20px}
+h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-1.2px}h2{font-size:20px;line-height:1.48;margin:9px 0 8px}
+small,.muted{color:var(--muted);font-size:13px}
+button,input,select{font:inherit;max-width:100%;min-width:0;border:1px solid #bdcece;border-radius:8px;background:white;color:inherit;padding:7px 12px}
+button,select,input[type=range]{cursor:pointer}button:hover,button.on{background:#ddf6ee;color:var(--sea);border-color:#499586}
+button:disabled{opacity:.35;cursor:default}
+nav{border-bottom:1px solid var(--line);padding-bottom:12px}
+#time{background:#123747;border-radius:14px;color:#fff;padding:19px 22px;margin:16px 0}
+#clock{font:600 23px ui-monospace,monospace}#time .muted{color:#c1d8de}#time button{color:white;background:transparent;border-color:#7795a2;font-size:13px}
+#time .row:first-child{justify-content:space-between}#scrub{width:100%;padding:0;margin:22px 0 10px;accent-color:#79e3ca}
+#filters{margin-bottom:14px}#search{flex:1;min-width:135px}
+.card{background:#fff;border:1px solid var(--line);padding:18px 20px;border-radius:12px;margin-bottom:13px}
+#case{background:#fef6e8;border-color:#ecd7b8}
+#case h2,#audit.on,.warning{color:var(--warm)}
+#case p{margin:8px 0} details{margin-top:10px} summary{cursor:pointer;color:var(--sea)}
+[hidden]{display:none!important}.tag{font-size:12px;font-weight:600;border-radius:5px;background:#d9eee7;color:var(--sea);padding:2px 7px;white-space:nowrap}
+.tag.warn{background:#fff1dc;color:var(--warm)}
+#list article{display:grid;grid-template-columns:93px 1fr;gap:10px;padding:16px 4px;border-bottom:1px solid var(--line)}
+#list time,.date{color:var(--sea);font:600 14px/1.6 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#list h3{margin:6px 0 0;font-size:16px;font-weight:600;line-height:1.45;word-break:normal}
+#list p{margin-top:8px;font-size:14px;color:#395665;white-space:pre-line;word-break:normal}
+#case #chainDates button{font-size:13px;padding:4px 8px}
+#count{margin:14px 0 0;font-size:13px}.spacer{flex:1}
+@media(max-width:680px){main{padding:17px 13px}h1{font-size:24px}#time,.card{padding:14px 13px}#list article{grid-template-columns:1fr;gap:4px}button,input,select{padding:7px 9px;font-size:14px}header,.row,nav{gap:7px}#clock{font-size:20px}#filters select{max-width:100%}}
+</style>
+<main>
+<header><div><h1>시장 복기실</h1><div class="muted">2024.12.25 – 2026.12.24 &nbsp; / &nbsp; 뉴욕 시간 &nbsp; / &nbsp; 730일</div></div>
+<div class="row"><button id="root">단서 한 줄</button><button id="audit">사후 검토표 열기</button></div></header>
+<nav><button id="back" aria-label="전날">←</button><input type="date" id="date" min="2024-12-25" max="2026-12-24" aria-label="기준일"><button id="next" aria-label="다음날">→</button><span id="session" class="tag"></span><span class="spacer"></span><span id="seq" class="muted"></span><button id="roll">다른 날 보기</button></nav>
+<div id="time">
+<div class="row"><span id="clock"></span><span id="agenda" class="muted"></span></div>
+<input id="scrub" type="range" min="0" aria-label="재생 시각">
+<div class="row"><button data-t="08:15">장전 08:15</button><button data-t="12:00">정오</button><button data-t="16:45">16:45</button><button data-t="23:59">하루 끝</button><span class="spacer"></span><button id="step">다음 소식 →</button></div>
+</div>
+<div id="rootpanel" class="card" hidden><b>기업명을 가린 추론 연습</b><p id="seed"></p><p class="muted">이 단서로 수요가 늘거나 줄어드는 곳, 병목, 반대 근거를 적어 보세요. 원자료를 바탕으로 새로 쓴 연습 문장입니다.</p><div class="row"><button id="prevseed">앞 과제</button><button id="nextseed">다음 과제</button><span id="seedindex"></span></div></div>
+<div id="case" class="card" hidden>
+<div class="row"><b class="warning">사후 검토 전용</b><span class="muted">기준 시각 이후에 확인된 내용 포함</span></div>
+<h2 id="topic"></h2>
+<p id="finding"></p><div class="row" id="badges"></div><p id="near"></p><p id="memo" class="warning"></p>
+<details><summary>선정 근거와 다른 보도 후보</summary><p id="original"></p><div id="evidence"></div><div id="similar"></div></details>
+<p class="muted" id="stats"></p>
+<div class="row"><select id="thread" aria-label="사건 흐름"><option value="">25개 사건 흐름 찾아보기</option></select></div>
+<div id="trail" hidden><p id="why"></p><div id="chainDates" class="row"></div><p id="challenge"></p></div>
+</div>
+<div id="normal">
+<div id="filters" class="row"><select id="tier" aria-label="근거 범위"><option value="0">당시 저장·편집·수신</option><option value="1" selected>+ 관측 구간·보관 지면</option><option value="2">+ 공식 발표·공시 자료</option><option value="3">+ 미확정 게시 시각</option></select><input id="search" type="search" placeholder="이날 표본에서 검색" aria-label="이날 표본 검색"></div>
+<div class="card"><h2>그때 읽을 수 있던 소식</h2>
+<p class="muted">시간순으로 추린 원문 언어 표본입니다. 표시는 이 환경에서 처음 읽도록 허용한 시각입니다. 문장이 편집에서 빠지거나 내용이 바뀔 수 있습니다. 별도 검색기에서 전체 색인과 보관한 판본을 조회할 수 있습니다. 제목만 남은 자료도 있습니다.</p>
+<div id="count"></div><section id="list"></section></div>
+</div>
+<small>사람용 복기 화면입니다. 날짜별 표본에 없는 소식도 검색기에 있을 수 있습니다. 이 파일에는 검토용 미래 정보가 들어 있어 AI에 제공하지 않습니다. 외부 링크는 자동으로 열리지 않습니다.</small>
+</main>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), {days,threads}=JSON.parse($("data").textContent), dates=Object.keys(days), seeds=dates.filter(d=>days[d].seed);
+const tiers=["당시 기록","관측 복원","발표 자료","시각 미확정"];
+const source={wiki:"사건 연표 편집",warc:"웹 캡처",cc:"웹 캡처 제목",gkg:"뉴스 관측",techmeme:"기술 지면",memeorandum:"시사 지면",hn:"개발자 게시글",rss:"수신 기록",inspection:"사전 공개",register:"연방관보",bea:"경제분석국",bea_text:"경제분석국 본문",bls:"노동통계국",nasa:"미 항공우주국",fed:"연준",fed_text:"연준 본문",wire:"기업 발표",newsmood:"뉴스 메타데이터"};
+let root=false,audit=false;
+function add(parent,tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;parent.append(n);return n}
+function jump(d,keep=false){if(!days[d])return;$("date").value=d;$("scrub").max=days[d].length/60-1;if(!keep)$("scrub").value=$("scrub").max;render()}
+function displayClock(d,minute){const length=days[d].length;let m=minute;
+if(length===82800 && m>=120)m+=60;if(length===90000&&m>=120)m-=60;
+return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")+(length===90000&&minute>=60&&minute<180?(minute<120?" EDT":" EST"):"")}
+function showAudit(d,a){
+ const q=a.review;
+ $("topic").textContent=q.topic;
+ $("finding").textContent=q.match?"선정한 주소 또는 같은 제목이 처음 보인 때  "+q.match.t.replace("T"," ").slice(0,19)+" · "+(source[q.match.src]||q.match.src):"3일 뒤까지 같은 주소나 제목을 확인하지 못했어요.";
+ $("badges").replaceChildren();
+ q.exact.forEach((v,i)=>add($("badges"),"span",(i?"누적 ":"")+tiers[i]+(v?" · "+q.times[i].slice(5,16).replace("T"," "):" —"),"tag"+(v?"":" warn")));
+ $("near").textContent="다른 매체의 유사 제목 후보 · 이전 이틀 "+q.other[0]+"곳 / 당일 "+q.other[1]+"곳 / 이후 이틀 "+q.other[2]+"곳. 단어가 겹친 매체 수이며 독립 확인 여부는 미검토입니다.";
+ $("original").textContent=q.original; $("memo").textContent=q.note||"";
+ $("evidence").textContent=q.match?q.match.title:"";
+ $("similar").replaceChildren();q.similar.forEach(r=>add($("similar"),"p",r.t.slice(0,16)+"  "+r.title,"muted"));
+ $("stats").textContent="당일 전체 기록 "+q.counts.reduce((a,b)=>a+b,0).toLocaleString()+"건 · 연표 최종본의 "+q.world[1]+"개 항목 중 당일 끝까지 해당 날짜 편집에 인용 링크가 보인 항목 "+q.world[0]+"개"+(q.gap?" · 뉴스 관측 파일이 비어 있어 대체 자료 사용":"");
+ const idx=$("thread").value;$("trail").hidden=idx==="";
+ if(idx!==""){const [,series,why,caution]=threads[+idx];$("why").textContent=why;$("challenge").textContent=caution;$("chainDates").replaceChildren();
+ series.forEach(date=>{const n=add($("chainDates"),"button",date.slice(2)+" "+days[date].review.topic,date===d?"on":"");n.onclick=()=>jump(date)})}
+}
+function render(){
+ const d=$("date").value,a=days[d];if(!a)return;
+ const min=+$("scrub").value,cut=min*60+59,i=dates.indexOf(d);
+ $("clock").textContent=displayClock(d,min)+" ET";
+ $("agenda").textContent=!root&&a.fed?"연준 정책 성명 예정 14:00 · 기자회견 예정 14:30":"해당 분의 끝까지";
+ $("seq").textContent=(i+1)+" / 730";$("session").textContent=a.session?"거래일":"휴장일";
+ $("back").disabled=root||i===0;$("next").disabled=root||i===729;$("date").disabled=root;
+ $("rootpanel").hidden=!root;$("normal").hidden=root;$("case").hidden=!audit;
+ $("root").textContent=root?"일반 재생으로":"단서 한 줄";$("root").classList.toggle("on",root);
+ $("audit").textContent=audit?"검토표 닫기":"사후 검토표 열기";$("audit").classList.toggle("on",audit);
+ if(audit)showAudit(d,a);
+ $("list").replaceChildren();
+ if(root){$("seedindex").textContent=(seeds.indexOf(d)+1)+" / 50";$("seed").textContent=a.seed[0]<=cut?a.seed[1]+" · "+a.seed[2]:"아직 공개되지 않았습니다.";$("step").disabled=a.seed[0]<=cut;return}
+ const limit=+$("tier").value, q=$("search").value.trim().toLowerCase();
+ const filtered=a.events.filter(r=>r[2]<=limit&&(!q||[r[3],r[4],r[6]].join(" ").toLowerCase().includes(q)));
+ const visible=filtered.filter(r=>r[0]<=cut);
+ $("step").disabled=!filtered.some(r=>r[0]>cut);
+ $("count").textContent=visible.length?"현재까지 표본 "+visible.length+"건 · 최근 소식부터 표시":"지금 조건에서 표시할 표본이 없습니다.";
+ for(const [t,when,tier,src,h,url,b] of visible.reverse()){
+  const article=add($("list"),"article","");article.dataset.t=t;add(article,"time",when);
+  const body=add(article,"div",""),line=add(body,"div","","row");add(line,"span",source[src]||src,"tag");add(line,"small",tiers[tier]);
+  if(url){try{add(line,"small",new URL(url).hostname)}catch{}}
+  add(body,"h3",h);
+  if(b){const more=add(body,"details","");add(more,"summary","보관 문단 일부");add(more,"p",b)}
+ }
+}
+threads.forEach(([label],i)=>add($("thread"),"option",label).value=i);
+$("thread").onchange=()=>{const v=$("thread").value;v===""?render():jump(threads[+v][1][0])};
+$("date").onchange=()=>jump($("date").value);$("tier").onchange=render;$("scrub").oninput=render;$("search").oninput=render;
+$("back").onclick=()=>jump(dates[dates.indexOf($("date").value)-1]);$("next").onclick=()=>jump(dates[dates.indexOf($("date").value)+1]);
+$("roll").onclick=()=>{const pool=root?seeds:dates;jump(pool[Math.floor(Math.random()*pool.length)])};
+$("root").onclick=()=>{root=!root;audit=false;jump(root&&!days[$("date").value].seed?seeds[0]:$("date").value)};
+$("audit").onclick=()=>{root=false;audit=!audit;render()};
+$("nextseed").onclick=()=>jump(seeds[(seeds.indexOf($("date").value)+1)%seeds.length]);
+$("prevseed").onclick=()=>jump(seeds[(seeds.indexOf($("date").value)+49)%seeds.length]);
+for(const n of document.querySelectorAll("[data-t]"))n.onclick=()=>{const d=$("date").value;let m=0;while(m<+ $("scrub").max&&displayClock(d,m)!==n.dataset.t)m++;$("scrub").value=m;render()};
+$("step").onclick=()=>{const d=days[$("date").value],min=+$("scrub").value;const v=root?d.seed:d.events.find(r=>r[0]>min*60+59&&r[2]<=+$("tier").value&&[r[3],r[4],r[6]].join(" ").toLowerCase().includes($("search").value.trim().toLowerCase()));if(v)$("scrub").value=Math.floor(v[0]/60);render()};
+jump(dates[0]);
+</script>
+</html>

@@ -1,0 +1,11 @@
+kind,group,count,strict,archive,dated,leads,same_day_archive,later_archive,later_leads,day_three_only,related_prior,related_today,related_later,unmatched,archive_and_other
+editor,all,730,338,522,533,677,519,43,39,2,227,332,304,12,259
+editor,A,68,36,46,47,61,46,7,6,0,18,28,27,1,23
+editor,C,101,50,76,76,95,75,5,5,0,34,52,40,1,42
+editor,E,134,54,99,99,126,99,7,6,1,37,49,51,1,43
+editor,H,44,7,30,30,41,30,3,3,0,7,14,16,0,8
+editor,M,54,19,32,42,50,32,4,4,0,25,31,28,0,19
+editor,P,89,53,71,71,83,69,5,4,1,50,66,61,1,53
+editor,R,50,25,34,34,44,34,5,5,0,20,36,38,1,26
+editor,T,190,94,134,134,177,134,7,6,0,36,56,43,7,45
+control,all,730,500,503,503,504,500,188,187,4,268,397,388,35,310

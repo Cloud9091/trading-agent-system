@@ -1,6 +1,6 @@
 # 투자 시스템 설계 안내
 
-**역사 시뮬레이션의 우선 기준**　[원천과 결손](replay-coverage.ko.md) · [당시 정보만으로 조사하는 설계](replay-architecture.ko.md) · [구현 순서](replay-implementation.ko.md). 기존 제한 입력 시험으로 자유 조사나 선제 발굴 능력의 우열을 판단할 수 없다.
+**역사 시뮬레이션의 우선 기준**　[730일 뉴스 재생 실측과 제약](replay-lab.ko.md) ·　[원천과 결손](replay-coverage.ko.md) · [당시 정보만으로 조사하는 설계](replay-architecture.ko.md) · [구현 순서](replay-implementation.ko.md). 기존 제한 입력 시험으로 자유 조사나 선제 발굴 능력의 우열을 판단할 수 없다.
 
 **2026-12-26 · G1.4 개정 3 · 운영은 G1.3, 이 브랜치는 [D0~D2 개발판](../../discovery/hybrid/D2.ko.md)**
 
