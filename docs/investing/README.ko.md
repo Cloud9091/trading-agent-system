@@ -6,13 +6,13 @@
 
 ## 무엇부터 읽을까
 
-| 질문 | 현재 기준 문서 |
-|---|---|
-| 시스템을 어떻게 구성하고 전략을 바꿀 수 있나 | [전체 설계와 편중 검토](architecture.ko.md) |
-| 가설을 어떻게 만들고 어떤 기록을 어느 시점에 남기나 | [상세설계와 화면 예시](design.ko.md) |
-| 기존의 어떤 코드를 유지·확장·수정·폐기하나 | [G1.3 파일별 대응표](inventory.ko.md) |
-| 사용자가 말한 요구와 연구 결과가 어디에 들어갔나 | [요구사항 30개와 연구 판단](requirements.ko.md) |
-| 어느 순서로 구현하고 어떻게 증명할 것인가 | [개발 D0~D6, 성과 규약과 인수 시험](implementation.ko.md) |
+| 질문                                                | 현재 기준 문서                                            |
+| --------------------------------------------------- | --------------------------------------------------------- |
+| 시스템을 어떻게 구성하고 전략을 바꿀 수 있나        | [전체 설계와 편중 검토](architecture.ko.md)               |
+| 가설을 어떻게 만들고 어떤 기록을 어느 시점에 남기나 | [상세설계와 화면 예시](design.ko.md)                      |
+| 기존의 어떤 코드를 유지·확장·수정·폐기하나          | [G1.3 파일별 대응표](inventory.ko.md)                     |
+| 사용자가 말한 요구와 연구 결과가 어디에 들어갔나    | [요구사항 30개와 연구 판단](requirements.ko.md)           |
+| 어느 순서로 구현하고 어떻게 증명할 것인가           | [개발 D0~D6, 성과 규약과 인수 시험](implementation.ko.md) |
 
 [원복·복제·실제 운영 표본과 검증 결과](../../evaluation/g13-design-20261226/README.md)는 이 PC의 비공개 기록이다. [현행 실행 안내](../../discovery/hybrid/README.md)와 새 설계를 구분한다.
 
@@ -34,12 +34,12 @@
 
 이 폴더가 다음 구현의 기준이다. 이전 문서의 ‘현재’, ‘우선’, ‘신규’는 해당 문서를 쓴 시점의 표현이다. 아래의 이력 문서는 과거 이유와 장기 연구 규격을 확인할 때 읽는다. 이전 제안의 테이블·단계·모델명을 합쳐서 모두 만들지 않는다.
 
-| 이력 | 계승한 내용 | 개정 2에서 정리한 부분 |
-|---|---|---|
-| [최초 제품 계획](../event-investing-plan.ko.md), [전체 구조](../event-investing-architecture.ko.md), [상세 규격](../event-investing-detailed-design.ko.md) | 전체 책임, 두 기간, G0 계약과 G2~G5 모의 설계 | 첫 개발은 기회 제공과 참고 신호. 계좌 조건은 장기 모의 범위 |
-| [G1 실제 결과](../event-investing-g1.ko.md), [발굴 재설계](../event-investing-discovery-redesign.ko.md) | 이익·시장 규모·채택을 각각 검토 | 단일 실적 요건과 초기 기업 배제를 분리 |
-| [G1.3 조사 설계](../event-investing-g13-codex-plan.ko.md), [이관](../event-investing-g13-migration.ko.md) | 하이브리드 조사·개정·복구 | Codex 전용 명칭은 현행 provider 경로를 적용 |
-| [시장 감시](../event-investing-market-watch.ko.md), [전문가](../event-investing-expert-review.ko.md), [IAS 검토](../ias-integration-review.ko.md) | 관측과 조사 분리, 지정 글의 우선 활용 | 위험 원장의 소유권 분리, 독립과 개인 계보 추적. IAS 상시 의존성 없음 |
-| [G1.4 초안 계획](../event-investing-g14-plan.ko.md), [초안 상세](../event-investing-g14-detail.ko.md) | 선제 발굴·노출과 장기 평가 질문 | 별도 버전의 구현은 철수했다. 공통 실행기와 기존 분석 경로를 확장하는 계획으로 대체 |
+| 이력                                                                                                                                                       | 계승한 내용                                   | 개정 2에서 정리한 부분                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [최초 제품 계획](../event-investing-plan.ko.md), [전체 구조](../event-investing-architecture.ko.md), [상세 규격](../event-investing-detailed-design.ko.md) | 전체 책임, 두 기간, G0 계약과 G2~G5 모의 설계 | 첫 개발은 기회 제공과 참고 신호. 계좌 조건은 장기 모의 범위                        |
+| [G1 실제 결과](../event-investing-g1.ko.md), [발굴 재설계](../event-investing-discovery-redesign.ko.md)                                                    | 이익·시장 규모·채택을 각각 검토               | 단일 실적 요건과 초기 기업 배제를 분리                                             |
+| [G1.3 조사 설계](../event-investing-g13-codex-plan.ko.md), [이관](../event-investing-g13-migration.ko.md)                                                  | 하이브리드 조사·개정·복구                     | Codex 전용 명칭은 현행 provider 경로를 적용                                        |
+| [시장 감시](../event-investing-market-watch.ko.md), [전문가](../event-investing-expert-review.ko.md), [IAS 검토](../ias-integration-review.ko.md)          | 관측과 조사 분리, 지정 글의 우선 활용         | 위험 원장의 소유권 분리, 독립과 개인 계보 추적. IAS 상시 의존성 없음               |
+| [G1.4 초안 계획](../event-investing-g14-plan.ko.md), [초안 상세](../event-investing-g14-detail.ko.md)                                                      | 선제 발굴·노출과 장기 평가 질문               | 별도 버전의 구현은 철수했다. 공통 실행기와 기존 분석 경로를 확장하는 계획으로 대체 |
 
 다음 개정은 해당 기준 문서의 같은 절을 수정한다. 새로운 실험값은 실험 판본과 근거를 기록하고, 변경한 요구 ID·파일·해당 시험을 함께 수정한다. 기존 목차 앞에 상충하는 추가 지침을 누적하지 않는다.

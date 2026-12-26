@@ -275,7 +275,11 @@ export function imported(config, cut) {
   }
   return rows;
 }
-export async function collectSources(db, config, { onlyX = false, openProfile = openXProfile, sleep = wait } = {}) {
+export async function collectSources(
+  db,
+  config,
+  { onlyX = false, openProfile = openXProfile, sleep = wait } = {},
+) {
   const cut = new Date().toISOString();
   const mode = config.x?.mode ?? "chrome";
   const xSources = config.sources.filter((k) => k.startsWith("x:"));
@@ -288,8 +292,7 @@ export async function collectSources(db, config, { onlyX = false, openProfile = 
     record(value) {
       this.hit = true;
       const until = /^\d+$/.test(value) ? Date.now() + Number(value) * 1000 : Date.parse(value);
-      if (Number.isFinite(until) && until > (this.until ?? 0) && until < 8640000000000000)
-        this.until = until;
+      if (Number.isFinite(until) && until > (this.until ?? 0) && until < 8640000000000000) this.until = until;
     },
   };
   const postMs = (config.x?.postDelaySeconds ?? 8) * 1000;
@@ -375,8 +378,7 @@ export async function collectSources(db, config, { onlyX = false, openProfile = 
             if (limits.hit) {
               xStop = "요청 제한 · 다음 수집으로 이월";
               if (!/429|요청 한도/.test(status)) status += " · HTTP 429";
-            }
-            else if (captured.stop) xStop = `수집 보류 · ${status}`;
+            } else if (captured.stop) xStop = `수집 보류 · ${status}`;
           }
         } else if (mode === "api" && process.env.TA_X_BEARER)
           ({ status, results, latest } = await xapi(handle, process.env.TA_X_BEARER));

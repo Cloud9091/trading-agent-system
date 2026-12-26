@@ -1,4 +1,5 @@
 ---
+
 name: sector-forecast
 description: Compare persistence with rotation at 5, 20 and 60 sessions.
 ---

@@ -1,4 +1,5 @@
 ---
+
 name: catalyst-discovery
 description: Separate announced future events from scenarios.
 ---

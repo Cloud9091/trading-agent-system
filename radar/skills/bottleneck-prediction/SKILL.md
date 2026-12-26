@@ -1,4 +1,5 @@
 ---
+
 name: bottleneck-prediction
 description: Map a demand shock to a constrained input, capacity response, affected industry and lag.
 ---

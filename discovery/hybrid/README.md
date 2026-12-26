@@ -20,11 +20,11 @@ P0와 P1은 사용자가 공개 사건을 지정하면 핵심 질문 하나를 �
 }
 ```
 
-| provider | 연결 | 모델 선택 |
-|---|---|---|
-| `codex` | 기존 CLI 로그인과 앱의 ChatGPT 설정 | CLI 기본값. `discovery.providers.codex.model`과 절대 경로 `discovery.providers.codex.command`로 지정 가능 |
-| `claude` | `tradingagents key anthropic` 또는 `ANTHROPIC_API_KEY` | `discovery.providers.claude.model` |
-| `gemini` | `tradingagents key google` 또는 `GEMINI_API_KEY` | `discovery.providers.gemini.model` |
+| provider | 연결                                                   | 모델 선택                                                                                                 |
+| -------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `codex`  | 기존 CLI 로그인과 앱의 ChatGPT 설정                    | CLI 기본값. `discovery.providers.codex.model`과 절대 경로 `discovery.providers.codex.command`로 지정 가능 |
+| `claude` | `tradingagents key anthropic` 또는 `ANTHROPIC_API_KEY` | `discovery.providers.claude.model`                                                                        |
+| `gemini` | `tradingagents key google` 또는 `GEMINI_API_KEY`       | `discovery.providers.gemini.model`                                                                        |
 
 Claude와 Gemini는 [앱 모델 목록](../../src/models/catalog.ts)의 기본 모델을 사용한다. 모델을 지정할 때는 서비스 접두사 없이 해당 API의 모델 ID만 쓴다. [Claude 웹 검색](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) 또는 [Gemini 검색](https://ai.google.dev/gemini-api/docs/google-search)과 [구조화 출력](https://ai.google.dev/gemini-api/docs/structured-output)을 지원하는 모델이 필요하다. 검색 횟수는 응답에서 확인한 도구 결과 수다. 과금 건수와 다를 수 있다.
 
@@ -86,7 +86,7 @@ TA_CHROME_TEST=1 node --experimental-strip-types --test discovery/hybrid/x-chrom
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | 거래일 08시부터 마감 1시간 후까지 | 15분마다 헤드라인과 시장 지수를 조회한다. 발표 시각 전 5분, 후 5분과 10분에는 5분 단위로 추가 확인한다.                                     |
 | 그 밖의 시간과 휴장일             | 4시간마다 피드를 확인한다. 지연 자료로 당일 급변을 판정하지 않는다.                                                                         |
-| 08시 15분                         | 하루 한 번 독립 시장 탐색을 시도한다. 월요일은 주간 우선순위도 다시 정한다. 첫날은 기존 장전 탐색을 사용한다.                              |
+| 08시 15분                         | 하루 한 번 독립 시장 탐색을 시도한다. 월요일은 주간 우선순위도 다시 정한다. 첫날은 기존 장전 탐색을 사용한다.                               |
 | 마감 45분 후                      | 예산이 있으면 새 산업 또는 기존 가설 중 한 건을 심층 조사한다. 긴급 재조사를 우선하고 매 세 번째 거래일에는 대기 중인 기존 가설을 우선한다. |
 
 macOS는 피드와 조사 명령을 각각 5분, 15분 단위로 깨운다. 달력 호출 지연에 대비해 로컬 타이머로 1분마다 예정 시각을 다시 확인한다. 명령은 예정 회차가 있을 때만 외부 호출을 한다. SQLite의 실행 경로와 예정 시각으로 중복을 방지하고 누락된 회차를 현재 결과로 소급 채우지 않는다. 절전·로그아웃 중에는 수집할 수 없다. 당일 장부의 사용량 미확인이나 합산 16만 토큰 도달 시 다음 모델 호출을 보류한다. 개별 호출이 기준을 넘길 수 있고 Radar 사용량은 별도다. 신규 유료 모델과 주문·외부 알림은 사용하지 않는다.

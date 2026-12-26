@@ -29,44 +29,55 @@ export function chronology(db, cut) {
   return first;
 }
 function recentQuotes(db, now, active) {
-  const entries = db.all(
-    `SELECT source,body FROM expert_posts WHERE seq IN
+  const entries = db
+    .all(
+      `SELECT source,body FROM expert_posts WHERE seq IN
      (SELECT max(seq) FROM expert_posts WHERE observed<=? AND source LIKE 'x:%'
       AND source IN (SELECT value FROM json_each(?)) GROUP BY origin)
      AND json_extract(body,'$.quote') IS NOT NULL
      AND NOT coalesce(json_extract(body,'$.restricted'),0)
      AND NOT coalesce(json_extract(body,'$.withdrawn'),0)
      ORDER BY published DESC LIMIT 12`,
-    now, JSON.stringify([...active]),
-  ).map((row) => ({ ...JSON.parse(row.body), source: row.source }));
+      now,
+      JSON.stringify([...active]),
+    )
+    .map((row) => ({ ...JSON.parse(row.body), source: row.source }));
   if (!entries.length) return "";
-  return `<details class="sub"><summary>최근 X 인용글 · ${entries.length}건</summary><small>시각은 KST 기준입니다. 공유만으로 동의 여부를 알 수 없습니다.</small>${entries.map((x) => {
-    const q = x.quote;
-    const ocr = (q.media ?? []).map((m) => m.file && JSON.parse(recall(db, `ocr/${m.file}`) || "null"))
-      .filter(Boolean).join("\n");
-    return `<div class="item"><small>${e(x.source)} · ${kst(x.published)} ${x.url ? link(x.url, "게시글") : ""}</small>
+  return `<details class="sub"><summary>최근 X 인용글 · ${entries.length}건</summary><small>시각은 KST 기준입니다. 공유만으로 동의 여부를 알 수 없습니다.</small>${entries
+    .map((x) => {
+      const q = x.quote;
+      const ocr = (q.media ?? [])
+        .map((m) => m.file && JSON.parse(recall(db, `ocr/${m.file}`) || "null"))
+        .filter(Boolean)
+        .join("\n");
+      return `<div class="item"><small>${e(x.source)} · ${kst(x.published)} ${x.url ? link(x.url, "게시글") : ""}</small>
       ${line("계정 본문", x.text || "본문 없음")}
       <small>@${e(q.handle)} · ${kst(q.published)} ${q.url ? link(q.url, "인용 원문") : ""}</small>
       ${line(q.verified ? "인용 원문 확인" : q.preview ? "인용 본문 일부" : "인용 카드", q.text || "이미지 게시글")}
       ${q.attachments ? line(`인용 이미지 ${q.attachments}장 · 자동 판독`, ocr || "판독 결과 없음") : ""}</div>`;
-  }).join("")}</details>`;
+    })
+    .join("")}</details>`;
 }
 function xTrial(db, now, config) {
   const x = config.x;
   if (!x?.trialUntil) return "";
   const end = Date.parse(x.trialUntil);
   const next = nextX(db, config);
-  const history = db.all("SELECT value FROM expert_state WHERE key LIKE 'x/trial/%'")
+  const history = db
+    .all("SELECT value FROM expert_state WHERE key LIKE 'x/trial/%'")
     .map(({ value }) => JSON.parse(value))
     .filter((run) => run.trialUntil === x.trialUntil && run.completed <= now);
   const due = next && next > Date.parse(now) ? `${kst(new Date(next).toISOString())} 이후` : "예약 대기";
   const state = Date.parse(now) >= end ? "종료" : next >= end ? "추가 실행 없음" : `다음 수집 ${due}`;
-  return line("X 시험 운영", [
-    `${x.interval || config.interval || 30}분 주기 · 계정 간 ${x.accountDelaySeconds ?? 30}초 · 글 간 ${x.postDelaySeconds ?? 8}초`,
-    `${state} · 종료 ${kst(x.trialUntil)} KST`,
-    `총 ${history.length}회 · 전 계정 완료 ${history.filter((r) => r.accounts === r.complete && !r.limited).length}회`,
-    `요청 제한 ${history.filter((r) => r.limited).length}회 · 재사용 ${history.reduce((n, r) => n + r.reused, 0)}건`,
-  ].join(" · "));
+  return line(
+    "X 시험 운영",
+    [
+      `${x.interval || config.interval || 30}분 주기 · 계정 간 ${x.accountDelaySeconds ?? 30}초 · 글 간 ${x.postDelaySeconds ?? 8}초`,
+      `${state} · 종료 ${kst(x.trialUntil)} KST`,
+      `총 ${history.length}회 · 전 계정 완료 ${history.filter((r) => r.accounts === r.complete && !r.limited).length}회`,
+      `요청 제한 ${history.filter((r) => r.limited).length}회 · 재사용 ${history.reduce((n, r) => n + r.reused, 0)}건`,
+    ].join(" · "),
+  );
 }
 export function privateBrief(db, now = new Date().toISOString(), config = settings()) {
   if (!privateTable(db)) return;

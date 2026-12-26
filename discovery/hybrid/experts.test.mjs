@@ -100,8 +100,12 @@ test("X quotes remain separate, private, deduplicated and limited to active acco
   const db = open();
   const config = { sources: ["x:watcher"] };
   const quote = {
-    handle: "external", text: "CITED <script> @external", published: t, attachments: 1,
-    media: [{ file: "photo" }], url: "https://x.com/external/status/12345678901",
+    handle: "external",
+    text: "CITED <script> @external",
+    published: t,
+    attachments: 1,
+    media: [{ file: "photo" }],
+    url: "https://x.com/external/status/12345678901",
   };
   const own = { ...post, text: "✅", transport: "x-chrome" };
   const save = (quote) => put(db, config.sources[0], { ...own, quote }, t);
@@ -119,10 +123,15 @@ test("X quotes remain separate, private, deduplicated and limited to active acco
     assert.match(html, /CHART/);
     assert.doesNotMatch(html, /INACTIVE|inactive|급락/);
     const qs = [];
-    await analyze(db, { paired: true, cut: t1, config, run: async (question) => {
-      qs.push(question);
-      return fake(qs.length === 3 ? { paths: [] } : { ideas: [] });
-    } });
+    await analyze(db, {
+      paired: true,
+      cut: t1,
+      config,
+      run: async (question) => {
+        qs.push(question);
+        return fake(qs.length === 3 ? { paths: [] } : { ideas: [] });
+      },
+    });
     assert.doesNotMatch(qs[0], /CITED|CHART/);
     for (const q of qs.slice(1)) {
       assert.match(q, /동의·추천을 추정하지 않는다/);
@@ -331,7 +340,10 @@ test("expert posts remain private when a public timer runs during collection gap
   put(db, source, { ...post, text: "급락 SECRET-TEXT", published: t1 }, t1);
   const visible = dashboard(db, when, { run: null, expertConfig: config });
   assert.match(visible, /SECRET-TEXT/);
-  assert.doesNotMatch(dashboard(db, when, { run: null, publicPage: true, expertConfig: config }), /SECRET-TEXT|계정 위험 단서/);
+  assert.doesNotMatch(
+    dashboard(db, when, { run: null, publicPage: true, expertConfig: config }),
+    /SECRET-TEXT|계정 위험 단서/,
+  );
   assert.doesNotMatch(dashboard(db, t, { run: null, expertConfig: config }), /SECRET-TEXT/);
   db.close();
 });

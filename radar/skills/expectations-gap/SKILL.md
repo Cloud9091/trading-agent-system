@@ -1,4 +1,5 @@
 ---
+
 name: expectations-gap
 description: Test whether strength already discounts growth using peer expectations and valuation when supplied.
 ---
