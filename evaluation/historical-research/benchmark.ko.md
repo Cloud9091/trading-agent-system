@@ -75,3 +75,14 @@ D2 전체 판단을 붙일 때는 [d2.mjs](d2.mjs)의 `withResearch("swingNext",
 `python3 -B -m unittest test_lab`과 `python3 -B test_tools.py`로 시간 경계와 검색, 격리 및 채점을 검사한다. 별도 로컬 D2 조사 결과가 있으면 `DISCOVERY_LAB=test node --no-warnings --experimental-strip-types verify-d2.mjs`로 최종 판단 인터페이스를 점검한다. 이 자료는 2년 재생 구간 이후의 사례라 역사적 비교에 사용하지 않았다.
 
 `common-v1`은 종목과 이벤트를 지정하지 않고 101개 시점을 재생했다. 기존 후보 탐색은 뉴스 제목과 기업명을 규칙으로 연결했다. 확장 후보 탐색은 같은 산업의 후발 기업과 이벤트 단서를 추가했다. 두 실행에서 질의·응답 지문과 채점표가 같았다. 21거래일이 경과한 96개 시점 중 상위 3개에 적중 종목이 있었던 횟수는 기본 17회, 확장 18회였다. 상승·과열 52개 시점에서는 8회와 9회였다. 한 시점 차이만으로 우열을 확정할 수 없다. 공급 관계 검증, 실제 전문가 원문 비교, AI 조사 전체 성능은 이번 시험 범위에 포함하지 않았다.
+
+## 공개 결과
+
+[시뮬레이션 대시보드](https://cloud9091.github.io/trading-agent-system/simulation.html)는 첫 화면에서 상승·과열, 21거래일, 상위 3개를 보여 준다. 상단은 기본과 확장 모두 판정한 시점만 비교한다. 아래 표는 각 전략에서 판정 가능한 모든 시점을 사용한다. 날짜별 종목, 적중 여부, 이후 수익률은 시점별 결과에서 확인한다.
+
+```sh
+python3 -B public_dashboard.py common-v1 lookback24-v1
+node verify-simulation.cjs
+```
+
+생성기는 완료한 실험을 다시 채점한 뒤 규칙 기반 3개 전략의 공개용 수치와 날짜, 티커만 한 HTML에 넣는다. 전문가 글을 허용한 실험은 이 공개 형식에서 제외한다. 브라우저 검사는 로컬 Chrome과 playwright-core를 사용한다. 개발 브랜치에는 생성기·템플릿·검사를 기록하고, Pages의 main 브랜치에는 생성된 simulation.html만 루트에 반영한다. 시장 브리핑과 별도로 갱신하는 실험 결과다.
