@@ -1,6 +1,6 @@
-# D2 발굴 개선 구현 계획
+# D2 개선 구현 계획 · 산업 생태계와 시장 관심 전파
 
-**상태는 설계 제안이다.** 기준은 개발 브랜치 `dev/g14-d2`의 `7a92147`이다. 아래 새 함수·파일·설정은 아직 구현하지 않았다. [전체 설계](architecture.ko.md) · [상세설계 §4~5](design.ko.md) · [D0~D6 및 평가 규약](implementation.ko.md) · [이전 시험 규칙](../../evaluation/d2/ab/plan.md)
+**G1.4 개정 3 · 구현 전**　개발 브랜치 `dev/g14-d2`의 실행 코드 기준은 `7a92147`이다. 이 문서는 직전 계획 `7ba0fae`를 대체한다. 아래 새 함수·파일·설정은 아직 구현하지 않았다. [전체 설계](architecture.ko.md) · [상세설계 §4~5](design.ko.md) · [D0~D6 및 평가 규약](implementation.ko.md) · [이전 시험 규칙](../../evaluation/d2/ab/plan.md)
 
 **목표는 상승장에서 시장의 관심이 곧 옮겨갈 회사와 그 이유를 남보다 먼저 보여주는 것이다.** 1~3개월에 관심이 옮겨갈 근거와 3~12개월에 사업이 커질 조건을 따로 판단한다. 실적 흑자, 시가총액, 차트 돌파를 일괄 진입 조건으로 두지 않는다. 시장 국면과 충격은 참고 신호로 유지한다.
 
@@ -21,13 +21,18 @@
 
 ## 2. 실행 흐름과 기존 코드의 경계
 
+**먼저 예측하고 평가할 대상은 어느 분야의 관심이 다음에 바뀔지다.** 단서 확대는 그 경로의 공백을 채우고, 기업 선별은 수혜 가능성을 비교한다. 검증은 각각의 연결을 바꿀 증거를 찾는다. [산업별 상태와 가상 재생](design.ko.md#4-산업-생태계-탐색과-시장-관심의-이동)을 기준으로 한다.
+
 ```text
-당시 공개 명부·시세·기사·일정·독립 기억
-  → 탐색 단서 모음 → 같은 사건의 대안 기업 비교 → 최초 가설 저장
-  → 확보된 자료로 검증 → 기회·추가 조사·기각 분류
-  → 내부 10곳 / 첫 화면 3곳 / 변경 알림 → 실제 노출 기록
-                          ↘ 핵심 미확인 질문 → 다음 회차의 근거와 개정
+당시 공개 관측 + 독립 기억 → 기대와 실제가 달라진 사건 및 기존 경로 변경
+  → 기존 가지의 다음 병목·파생 분야·대안·새 사건을 한 번의 시장 조사에서 제안
+  → 최초 관계·기업 제안 보존 → 실제 근거와 당시 분야 관측 대조
+  → 현재 주도·다음 분야 전망 0~2개 + 독립적인 기업 촉매
+  → 경로별 기업 비교 → 기회·조사 대기·기각 → 내부 10사 / 상단 3사
+  → 실제 노출 및 실패 기록 → 새 근거가 바뀐 가지를 다음 회차에 재개
 ```
+
+한 회차의 목표 구조는 이렇다. 당일 처음 발견된 분야도 즉시 평가할 수 있지만 당시 확보한 근거가 없으면 질문으로 남긴다. 후보를 먼저 고르고 뒤늦게 그 회사를 정당화하는 산업 설명을 만들지 않는다.
 
 - [market.mjs](../../discovery/hybrid/market.mjs)의 실험 경로에서만 연결한다. 기존 G1.3 운영·예약·Pages, 주문, X 수집 주기는 건드리지 않는다. 별도 상시 에이전트도 추가하지 않는다.
 - [전략 등록부](../../discovery/hybrid/strategies/index.mjs)의 기존 `swing`을 대조군으로 남기고 `swingNext`를 추가한다. `event / follower / revival`은 발굴 이유다. 산업 명부와 기사는 단서가 들어온 위치이므로 두 설정을 분리한다.
@@ -40,6 +45,12 @@
     "routes": ["event", "follower", "revival"],
     "discoveryPlan": {
       "sources": ["theme", "industry", "publicEvent", "recheck"],
+      "ecosystem": {
+        "enabled": true,
+        "extensionsPerPath": 2,
+        "newEdgesPerRun": 12,
+        "fieldSlots": 2
+      },
       "peerHints": 7,
       "newsHints": 12,
       "reviewBatches": 1
@@ -48,7 +59,83 @@
 }
 ```
 
-`profile()`은 현재 첫 성공 전략을 선택한다. 실험에서는 기본 전략 실패 시 대체 실행을 별도 기록하고 신전략 성공으로 세지 않는다. 공급자 전환은 기존 `runtime/provider.mjs`를 통한다. 공개 입력 지문, 전략 버전·설정, 프롬프트·스키마 지문, 공급자·모델과 기준 시각을 실험 ID에 묶는다.
+`profile()`은 현재 첫 성공 전략을 선택한다. 신규 `discoveryPlan`을 `plan`에 복사해 버전과 함께 고정하고, `swingNext`를 선택한 실험에서만 새 조사 계약을 사용한다. 같은 호출에서 함께 실행한 `swing`은 새 입력을 받은 참고 결과다. 공정한 구판 비교에는 기존 설정·입력 생성 경로를 따로 실행한다. 실험에서는 기본 전략 실패 시 대체 실행을 별도 기록하고 신전략 성공으로 세지 않는다. 공급자 전환은 기존 `runtime/provider.mjs`를 통한다. 공개 입력 지문, 전략 버전·설정, 프롬프트·스키마 지문, 공급자·모델과 기준 시각을 실험 ID에 묶는다.
+
+### 2.1 실행 코드에서 확인한 제약과 교체 범위
+
+| 현재 코드                                                                                                             | 변경 계획                                                                                                                                                      |
+| --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `prompts/market.ko.md`의 대표 기회 1개, `market/scan.mjs`의 문자열 chain, `contracts.ts`의 2차 경로 한 가지           | 기존 출력은 G1.3과 구판 재생에 둔다. 실험 응답에 여러 관계와 미해결 질문을 추가하고 대표 기회는 요약용으로만 쓴다.                                             |
+| `specs/investing/policy.ts`의 `pathsFrom()`은 주어진 간선에서 2~3단계 경로를 열거한다                                 | G0 순환 방지와 `affected()`를 회귀 기준으로 쓴다. 직접 수혜 1단계와 여러 회차 누적 경로, 방향·조건·시점별 판본은 별도 계산한다.                                |
+| `market/signals.mjs`의 `topicsFor()` 및 `routeReviews()`는 기존 주제와 revisions가 있는 회사 경로를 중심으로 작동한다 | 기존 위험 처리를 유지하고 티커 없는 산업과 동적 분야를 새 탐색 입력에도 전달한다. 기존 `deep` 작업에 회사 없는 경로를 억지로 넣지 않는다.                      |
+| `market/view.mjs`의 `actions()`는 정정·철회를 새 조사로 만들지 않는다                                                 | `storeSignals()`가 반환한 변경 ID를 근거별로 역조회한다. 원 발표와 연결되지 않은 제삼자 반론은 대체 근거로 따로 남긴다.                                        |
+| `runtime/capture.py`는 종가만 저장하고 `screening()`은 최근 7일·일부 키워드·종목 태그 중심이다                        | 장기 비교용 거래량과 정정 시각을 별도 판본으로 확보한다. 관심 집계는 필터 이전의 공개 자료로 계산한다. 모델이 스스로 찾은 기사 수를 시장 관심으로 세지 않는다. |
+| `strategies/swing.mjs`의 `events.has(x.cycle)`은 같은 주기의 두 번째 회사를 밀어낸다                                  | 구판을 보존한다. 새 전략은 서로 경쟁하는 구매 기회 단위로 대표를 고른 뒤 공통 노출을 표시한다.                                                                 |
+
+### 2.2 코드 계약과 실행 주체
+
+신규 파일은 `discovery/hybrid/` 기준이다. 아래 타입은 저장·계산 계약의 핵심 필드다. 모델에는 자체 ID 발급, 시세 판정, 데이터베이스 쓰기 권한을 주지 않는다. 모델의 임시 참조를 정규화할 때 원본을 찾지 못하면 관계를 보류한다.
+
+```ts
+type Relation = {
+  root: string;
+  from: string;
+  to: string;
+  kind: "adoption" | "demand" | "constraint" | "substitute" | "supply" | "displace";
+  sign: "positive" | "negative" | "uncertain";
+  buyer: string | null;
+  spend: string | null;
+  condition: string;
+  counter: string;
+  next: string;
+  due: string | null;
+  horizon: "rotation" | "growth";
+  refs: string[];
+};
+type FieldCall = {
+  field: string;
+  pathVersions: string[][];
+  asOf: string;
+  observationId: string;
+  basketVersion: string | null;
+  horizon: "rotation" | "growth";
+  expected: "early" | "spread" | "lead" | "revival";
+  whyNext: string;
+  alternative: string;
+  invalid: string;
+  targetSessions: 5 | 21 | 63 | 126 | 252;
+  checkBy: string;
+};
+```
+
+| 책임        | 파일과 제안 함수                                                                             | 입력과 출력                                                                                                                                                                  |
+| ----------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 사건과 관계 | 신규 `market/ecosystem.mjs`의 `normalizeRelations()`, `affectedPaths()`, `planExpansion()`   | 사건·과거 관계·변경 근거에서 새 관계, 영향을 받은 경로, 다음 질문을 만든다. 조회·저장은 호출자가 담당한다.                                                                   |
+| 영속 기록   | 신규 `memory/ecosystem.mjs`의 `graphAt()`, `appendRevision()`, `saveObservation()`           | 기준 시점에 유효한 노드·관계·근거와 관측을 읽고 변경분을 추가한다.                                                                                                           |
+| 관측        | 신규 `market/attention.mjs`의 `observeField()`, `transition()`                               | 시점별 표본·공개 기사·일봉과 이전 상태로 관심 단계, 통계와 결측 사유를 계산한다.                                                                                             |
+| 조사        | `market/scan.mjs`, 신규 `prompts/companies-next.ko.md`, `market/discovery.mjs`               | `nextDiscoverySchema`에서 기존 기업 출력과 함께 `roots[], nodes[], relations[], leads[], comparisons[], fieldIdeas[]`를 받는다. 근거·대안·반증을 시장 조사 한 번에 요청한다. |
+| 순위        | 신규 `strategies/rotation.mjs`의 `rankFields()`, `strategies/swing-next.mjs`의 `swingNext()` | 같은 관측에서 현재 주도, 다음 분야 전망과 경쟁 설명을 먼저 만든다. 기업별 증거를 함께 읽어 상단을 만든다.                                                                    |
+| 출력과 검증 | `dashboard/opportunities.mjs`, 신규 `evaluation/d2/compare/`                                 | 전망·관측·업데이트의 차이, 기업 선택과 미선정 사유를 보여 주고 만기 이후 별도로 평가한다.                                                                                    |
+
+### 2.3 재귀적 탐색을 제한된 비용으로 지속하는 방법
+
+1. `graphAt(db, scope, inputCut)`은 직전의 유효한 관계와 보류 질문을 반환한다. 모든 과거 원문 대신 직전 경로·신규 사실·직접 반례와 아직 비어 있는 연결만 요약한다. 고정된 산업 목록은 힌트로 쓴다. 이름만 비슷한 분야는 자동 병합하지 않는다.
+2. `planExpansion()`은 철회·임박한 확인일, 새 병목과 미탐색 가지, 오래 대기한 질문을 비교한다. 같은 사건의 깊은 가지 하나가 예산을 소진하지 않도록 사건 간, 같은 사건 안의 서로 다른 가지 간에 순서를 돌린다. 기존 후보 재검토 중에도 새로운 사건을 탐색한다.
+3. 조사 요청은 각 도착점마다 ‘도입이 늘면 무엇이 더 필요해지는가, 무엇이 줄어드는가, 누가 언제 지출할 수 있는가, 어떤 대안이 이 수요를 없애는가’를 적용한다. 첫 실험에서 **경로당 새 연결 2단계, 회차 전체 새 관계 12개**까지 한 응답에서 제안한다. 이미 발견한 부분을 읽고 다음 회차에서 그 끝부터 확장한다. 영구 깊이 제한이나 연결마다 별도의 모델 호출은 없다. 기존 근거 철회는 신규 관계 상한과 분리한다.
+4. `normalizeRelations()`는 같은 경로 안의 반복 방문을 중단한다. 서로 다른 경로에서 동일한 병목에 도달한 경우 노드는 합치고 경로는 보존한다. 이미 알려진 대상이라도 다른 원인과 시기의 독립 증거는 받는다. 긍정·부정 부호를 단순 곱해 경제 효과를 확정하지 않는다.
+5. 확인 질문에 새로 답할 수 없거나 유효 기한이 지났으면 대기·만료로 남긴다. 사용량 한도에 닿은 질문은 커서와 마지막 근거를 보존한다. 새 근거·기한 도래·사업 변화에만 재개하며 기존 질문의 단순 반복은 같은 작업으로 합친다.
+6. `affectedPaths()`는 개정된 근거 → 직접 연결 → 의존 경로 → 해당 분야·회사·기간 순으로 영향 범위를 찾는다. 필수 연결이 깨진 경로만 보류한다. 같은 수혜로 연결되는 다른 경로는 다시 계산하고, 독립적인 새 증거가 있으면 유지한다. 전체 산업의 가격 관측은 지우지 않는다.
+
+### 2.4 시장 관측과 예측의 분리
+
+- `runtime/capture.py`의 고정 시험 자료는 그대로 둔다. `runtime/universe.mjs`에 `loadPanel(cut, version)`을 두고 표본별 구성원과 원천별 일봉·자료 버전을 읽는다. `market/followers.mjs`의 현재 파일 허용 목록에 임의 경로를 허용하지 않는다. 새 명부·거래량은 전용 명세와 해시로 검증한다.
+- `market/attention.mjs`의 `mapToField(item, dictionaryAtCut)`는 기사 태그·기업 ID와 당시 확인된 제품명·별칭을 대조해 분야, 근거 위치, 방향, 판정 불가 사유를 남긴다. 여러 분야에 해당하면 각 분야에는 한 번, 전체 원천에는 한 번 센다. 티커 하나로 복수 사업을 구별할 수 없으면 특정 제품 관심으로 넣지 않는다. 검색용 사전도 판본화한다. 새 별칭으로 확보한 과거 보도 통계는 현재 시점의 보조 비교에만 쓰고 과거의 최초 포착 시각을 고치지 않는다.
+- `observeField()`는 거래일별로 동일 출처 수집 범위에서 원천을 중복 제거한다. 한 보도자료의 재전송과 경로별 중복 티커는 한 번만 센다. 해당 분야 원천 건수와 전체 건수의 5일 합계 비율을 직전 20일과 비교한다. 장후 자료는 다음 정규 세션에 귀속한다. 출처 변경·관측 누락·0분모는 명시한다. 부정·혼합·분류 불명 기사는 관심량과 방향을 따로 저장한다.
+- 거래대금은 거래 당시 가격과 거래량의 일관된 조합을 사용한다. 수익률용 소급 조정 종가와 무조정 거래량을 자동으로 곱하지 않는다. 기본 실험은 현재와 직전 창의 공통 유효 기업만 쓰고 표본 수와 제외 사유를 출력한다. 선두를 뺀 결과가 뒤집히면 ‘대표주 집중’으로 표시한다.
+- `transition()`은 [상세설계 §4.2](design.ko.md)의 규칙을 적용한다. 분야 자료에 새 신호가 생겨도 연결 근거가 없다면 독립적 시장 변화로 보존한다. 모델이 예측한 분야만 관측하면 놓친 기회를 계산할 수 없으므로 동결 명부의 다른 분야에도 같은 계산을 적용한다.
+- `tracePropagation(pathVersions, history, cut)`은 사건 이후 같은 관심 주기의 원천 증가·거래 확산·주도 진입별 최초 세션을 모은다. 도착 분야 세션에서 출발 분야 세션을 뺀 거래일 차이가 양수면 순방향, 0이면 동시, 음수면 역순이다. 이미 반응한 분야는 선반영, 한쪽이 없거나 중간 공백이 있으면 시차 미확인이다. 같은 원천·겹치는 회사 제외 후 뒤집히면 대안 설명을 표시한다. 한 가지가 아직 반응 전이어도 다른 가지를 계속 관측한다.
+- `rankFields()`는 직접 반증·이미 주도·근거 공백을 따로 분류한다. 남은 후보는 새로 바뀐 전파 조건, 실제 공급·대체 여지, 현재 관심·가격과의 차이, 다음 확인 사건 순으로 비교한다. 근거 참조가 없는 우위나 자료가 없다는 이유로 주는 보너스는 없다. 동일 근거의 여러 표현은 같은 경로로 묶는다. 동점이면 원인·고객이 덜 겹치는 쪽, 최초 기록, 고정 ID 순이다. 각 상위 후보에 가장 가까운 대안과 이기는 조건을 함께 남긴다.
+- 지금 단계와 다음 전망은 구분한다. `FieldCall`의 단기 주도 예상은 매일 전망 중 지정 회차에 별도 채점한다. 이미 주도한 분야의 지속 전망과 아직 뜨지 않은 분야의 예측을 혼합하지 않는다. 개별 연결을 확인할 수 없어도 당시 미제안·판정 불가 사유를 기록한다.
 
 ## 3. 탐색 범위 확대
 
@@ -98,6 +185,8 @@
 ```ts
 type Comparison = {
   eventKey: string;
+  pathVersions: string[][];
+  demandKey: string;
   candidate: string;
   alternative: string | null;
   mechanism: "spillover" | "adoption" | "turnaround" | "supplyRelief" | "other";
@@ -113,33 +202,66 @@ type Comparison = {
 
 - `refs`에는 실제 입력의 원문·공시·발표 식별자만 참조한다. 증거가 없는 우위는 검증할 질문으로 바꾼다. 같은 티커라도 비교 기간·수혜 전제가 다르면 분리한다.
 - 신규 `strategies/compare.mjs`의 `compareEvent(cases, comparisons, horizon)`는 해당 사건과 기업에 연결된 근거가 있는 우선 판단만 사용한다. 비교가 모순되거나 순환하면 동률로 두고 반론을 남긴다. 타 사건의 기업을 직접 비교한 것처럼 꾸미지 않는다.
-- 신규 `strategies/swing-next.mjs`의 `swingNext()`는 같은 사건의 대표와 대안을 먼저 고른다. 사건 간에는 새 정보가 바꾼 기대와 남아 있는 전파 경로, 확인 시점과 반증, 기업 비교 근거, 독립 출처 순으로 본다. 출처 수·문장 길이·시가총액을 합산하지 않는다. 고객 중복과 최초 관측·고정 ID는 동점일 때 쓴다.
+- 신규 `strategies/swing-next.mjs`의 `swingNext()`는 같은 구매 결정과 지출 항목의 대표와 대안을 먼저 고른다. 서로 다른 수혜 경로 간에는 새 정보가 바꾼 기대와 남아 있는 전파 경로, 확인 시점과 반증, 기업 비교 근거, 독립 출처 순으로 본다. 출처 수·문장 길이·시가총액을 합산하지 않는다. 고객 중복과 최초 관측·고정 ID는 동점일 때 쓴다.
 - `priceState()`의 5·21일 판정은 선반영 단서로 재사용한다. 최근 급등만으로 선두를 복제하지 않고, 이미 강한 주식도 새로운 주문·고객·시장 변화가 기존 기대를 다시 바꿨다면 조건부 검토한다. 증거가 약하면 보류한다. 63일 추세는 재점화와 지속 약세를 구분할 보조 자료다.
 - 1~3개월 순환 후보를 먼저 보여주고 3~12개월 성장 관점을 별도로 기록한다. 장기만 유효한 회사는 성장 관찰에 남긴다. 단기 순위와 섞지 않는다. 3위와 첫 탈락 기업 사이의 결정적 차이도 저장한다.
 
+**상단 중복 처리**　`demandKey`는 구매자·조달 프로젝트·지출 항목·대체 가능한 제품 역할을 정규화한 키다. 모델의 임시 키를 검증 없이 쓰지 않는다. 연결이 서로 다른 사건에서 왔어도 같은 구매를 놓고 경쟁하면 한 자리다. 하나의 사건에서 생긴 냉각과 변압기처럼 독립적인 지출이면 각각 한 자리를 받을 수 있다. 구매자가 불명확하면 같은 근원과 동일 병목·제품 역할로 잠정 묶고 근거 부족을 표시한다. 서로 다른 키라도 동일 지출에 의존하면 공통 노출을 표시한다. 같은 회사의 복수 경로는 한 카드에 합치고 각 경로의 반증과 장기 가설을 보존한다.
+
 ### 4.2 기존 순위 코드에 연결하는 방식
 
-신규 전략도 기존 `{ top, ranked, alerts, compare }` 반환 형식을 유지한다. 상단 밖의 추가 조사 질문과 경로별 판정 사유는 별도 `followups`와 `trace`에 둔다. 다음은 실험용 호출 순서 예시다.
+신규 전략은 기존 `{ top, ranked, alerts, compare }`에 `fieldCalls, followups, trace`를 더한다. 아래는 실험용 호출 순서다. 보존·재개용 함수는 제안이며 실제 모델 호출은 기존 실행기만 맡는다.
 
 ```js
-const hints = selectHints(collectLeads(snapshot, past, plan), plan);
-await recordHints(db, runId, hints);
-const scanResult = await scan(db, cut, priorView, invoke, { ...context, hints });
-await recordProposals(db, runId, scanResult.answer);
-const body = await collect(scanResult, priorView, online);
+const input = snapshot(inputCut);
+const extra = await prepareScan(db, input, inputCut, strategy.plan);
+const past = graphAt(db, scope, inputCut);
+const questions = planExpansion(past, input, plan);
+const hints = selectHints(collectLeads(input, past, plan), plan);
+await recordHints(db, runId, { questions, hints, input });
+const raw = await resumeScan(runId, () =>
+  scan(db, inputCut, priorView, invoke, { ...extra, questions, hints }),
+);
+await recordProposals(db, runId, raw.answer);
+const body = await collect(raw, priorView, online);
 const view = { ...body, id: hash(body) };
-const packet = await enrich(view, scanResult.answer, snapshot, io);
-const assessed = assessEvidence(packet, scanResult.answer.comparisons);
-const result = commit(db, view, assessed, strategy, decisionAt);
+saveViewAndActions(db, view);
+const changed = storeSignals(db, fromDaily(view), view.recorded);
+const packet = await enrich(view, raw.answer, input, io);
+const sealed = sealEvidence(packet, input, scope, mode);
+const graph = normalizeRelations(past, raw.answer, sealed, changed);
+const panel = loadPanel(sealed.cut, sealed.version);
+const observations = unionFields(panel, graph).map((field) =>
+  transition(past, observeField(field, panel, past)),
+);
+const propagation = tracePropagation(graph.paths, [...past.history, ...observations], sealed.cut);
+const assessed = assessEvidence(packet, raw.answer.comparisons, graph, sealed);
+const result = commit(
+  db,
+  view,
+  {
+    ...assessed,
+    graph,
+    observations,
+    propagation,
+    fieldIdeas: raw.answer.fieldIdeas,
+    cut: sealed.cut,
+  },
+  strategy,
+  decisionAt,
+);
 ```
 
-호출 예시는 새 경로만 축약했다. `scan()`에서 설정에 따라 새 프롬프트·스키마를 선택하고, 실제 연결에서는 기존 `market_views` 저장과 작업 등록을 유지한다. `assessEvidence()`는 기존 `commit()` 입력 형식에 회사별 비교 결과·증거·보류 사유를 추가한다. `strategies/index.mjs`의 동기 전략 내부에서는 저장소와 모델을 호출하지 않는다. `commit()`이 반환하는 발행 기록과 추가 질문을 같은 트랜잭션에서 저장하고, 후속 실행은 발행 뒤에 한다. 기존 `db.tx()` 안에 다시 트랜잭션을 열지 않는다.
+- `market.mjs`에서 기존 `market_views / market_actions` 저장과 `routeReviews()` 호출을 유지한다. 요약 코드에서 생략한 철회 포함 변경분은 해당 회차 전체의 근거 판본과 대조한다. 신호 저장 직후 중단되어 재처리 시 `changed`가 비어도 직전 확정 판단 이후의 변경을 다시 읽는다. `latest_signals`의 현재 상태를 과거 판단에 쓰지 않는다.
+- `sealEvidence()`는 온라인에서 최종 확보 시각까지 확인한 자료를 봉인한다. 재생에서는 입력 마감을 연장하지 않는다. 조사 중 찾은 근거는 관계 평가에만 추가한다. 관측 모집단은 사전에 정한 수집 범위를 유지한다. 새 분야는 별도 표본을 만들 수 없으면 결측 관측을 남긴다.
+- `memory/delivery.mjs`의 `commit()`은 기존 `registerCase()`를 유지하고 신전략에만 `{ cases, cut, previous, graph, observations, propagation, fieldIdeas, comparisons }`를 전달한다. `swingNext()` 안에서 `rankFields()` → `compareEvent()` → 상단 결정을 순수 계산한다. 모델·저장소 호출은 없다.
+- 같은 트랜잭션에서 관계 판본, 관측, 기업 연결, 판단, 발행과 추가 조사 예약을 확정한다. 중첩 트랜잭션은 열지 않는다. 회사 연결과 무관하게 `decisions.body`에 당시 관측과 시차 참조를 함께 저장한다. 회사가 0개여도 `decisions.body.fieldCalls`와 로컬 발행 요약은 남긴다. 화면 전달 성공을 확인해야 실제 노출로 센다. 추가 조사는 발행 뒤에 한다.
 
 ### 4.3 사용자가 받아볼 글의 기준
 
 가상 사례에서 에이전트 사용량이 급증했다면, 선두의 주가 상승 외에 어느 작업에서 CPU·전력 사용이 늘고 어느 구매자가 얼마나 빨리 조달할 수 있는지 확인한다. A는 신규 고객 인증이 끝나 다음 분기 발주 가능성이 있고 B는 2년 후에야 증설된다면 단기는 A, 장기는 B의 조건을 따로 본다. A가 적자여도 조사한다. 실사용 비용 절감이 추가 수요를 상쇄하거나 인증이 취소되면 판단을 바꾼다.
 
-[dashboard/opportunities.mjs](../../discovery/hybrid/dashboard/opportunities.mjs)는 상단 최대 3곳에 **무슨 변화가 있었나 → 왜 이 회사인가 → 왜 아직 기회가 남았나 → 다음에 무엇을 확인하나 → 무엇이 틀리면 접나**를 보여준다. 원문·대안·재무·세부 가격은 펼침 영역에 둔다. 상단이 비어 있으면 조사 중인 가장 중요한 질문과 진행 상태를 한 줄로 알린다. 보류를 추천으로 집계하지 않는다.
+[dashboard/opportunities.mjs](../../discovery/hybrid/dashboard/opportunities.mjs)는 먼저 현재 주도·다음 분야와 아직 확인되지 않은 연결을 보여 준다. 기업 상단 최대 3곳에 **무슨 변화가 있었나 → 왜 이 회사인가 → 왜 아직 기회가 남았나 → 다음에 무엇을 확인하나 → 무엇이 틀리면 접나**를 보여준다. 원문·대안·재무·세부 가격은 펼침 영역에 둔다. 상단이 비어 있으면 조사 중인 가장 중요한 질문과 진행 상태를 한 줄로 알린다. 보류를 추천으로 집계하지 않는다.
 
 ## 5. 발굴과 검증 분리
 
@@ -147,9 +269,32 @@ const result = commit(db, view, assessed, strategy, decisionAt);
 
 현재 `selectCompanies()`는 원천 기사와 연결되지 않는 회사를 제외한다. `memory/delivery.mjs`는 순위를 받은 기업만 내부 평가를 예약한다. `case_links`는 제품을 식별자의 일부로 사용한다. 제품 미확인 후보를 그 테이블에 억지로 넣으면 보완 후 별개 기업 가설로 중복될 수 있다.
 
-신규 `memory/006.sql`과 `memory/leads.mjs`에서 **최초 단서와 변동 이력**만 추가한다. 아래는 제안 스키마다. 기존 가설·판단·발행·평가 예약 테이블은 유지한다.
+신규 `memory/006.sql`에 아래 표를 추가한다. `memory/ecosystem.mjs`가 분야와 관계를, `memory/leads.mjs`가 회사 단서를 기록한다. 아래는 제안 스키마다. 기존 가설·판단·발행·평가 예약 테이블은 유지한다.
 
 ```sql
+CREATE TABLE ecosystem_nodes (
+  id TEXT PRIMARY KEY, scope TEXT NOT NULL, kind TEXT NOT NULL,
+  subject TEXT NOT NULL, first_seen TEXT NOT NULL, body TEXT NOT NULL,
+  UNIQUE(scope, kind, subject)
+);
+CREATE TABLE relation_versions (
+  seq INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE, scope TEXT NOT NULL,
+  root TEXT NOT NULL REFERENCES ecosystem_nodes(id), edge_key TEXT NOT NULL,
+  src TEXT NOT NULL REFERENCES ecosystem_nodes(id),
+  dst TEXT NOT NULL REFERENCES ecosystem_nodes(id),
+  horizon TEXT NOT NULL, prior TEXT REFERENCES relation_versions(id),
+  observed TEXT NOT NULL, state TEXT NOT NULL, digest TEXT NOT NULL,
+  run TEXT NOT NULL, body TEXT NOT NULL, CHECK(src <> dst),
+  UNIQUE(scope, root, edge_key, horizon, run)
+);
+CREATE INDEX relation_asof ON relation_versions(scope,root,edge_key,horizon,observed,seq);
+CREATE TABLE field_observations (
+  id TEXT PRIMARY KEY, scope TEXT NOT NULL, field TEXT NOT NULL REFERENCES ecosystem_nodes(id),
+  session TEXT NOT NULL, observed TEXT NOT NULL, basket TEXT NOT NULL,
+  method TEXT NOT NULL, panel TEXT NOT NULL, body TEXT NOT NULL,
+  UNIQUE(scope,field,session,basket,method,panel)
+);
+CREATE INDEX field_asof ON field_observations(scope,field,observed);
 CREATE TABLE leads (
   id TEXT PRIMARY KEY, scope TEXT NOT NULL, origin TEXT NOT NULL,
   subject TEXT NOT NULL, premise TEXT NOT NULL, first_seen TEXT NOT NULL,
@@ -164,6 +309,9 @@ CREATE TABLE lead_events (
 CREATE INDEX lead_asof ON lead_events(lead, observed, seq);
 ```
 
+- 노드 ID는 영역과 정규화한 주체에 귀속된다. 과거 이름을 덮어쓰지 않는다. 관계 키는 출발·도착·관계 종류와 구매 맥락을 포함한다. 각 실행에서 상충 근거를 모아 관계·기간당 한 번만 개정한다. 직전과 같은 의미면 생략하고 A→B→A는 세 판본이다. `body`에 원천 신호·사실의 판본과 확인 질문·반증을 넣는다.
+- `graphAt()`은 동일 영역이고 `observed <= cut`인 행을 먼저 고른 뒤 `(root,edge_key,horizon)`별 최신 `observed,seq`를 뽑고 그때 철회를 적용한다. 철회를 먼저 걸러 과거 관계가 살아나는 오류를 막는다. 노드·출처도 같은 시각 경계를 적용한다. 모든 연결에 대해 양끝과 근원, 이전 판본의 영역 일치를 확인한다.
+- `field_observations`에 당시 명부와 방법, 자료 지문, 원시 통계와 이전 상태를 남긴다. 표본 없음은 명시적인 결측 판본으로 둔다. `lead_events.body`의 확정 연결과 `FieldCall.pathVersions`는 경로별 순서가 있는 관계 판본 ID 배열이다. `cycles.parent`는 이전 주기만 가리키며 경제적 의존 관계는 여기에 넣지 않는다. 확정 전에 임시 참조를 해소하고 미해결 건은 원제안에 남긴다. 회사 개정은 기존 `case_links`와 연결한다.
 - `subject`에는 발행사 ID를 우선하고 불명확하면 사건별 임시 식별자를 쓴다. `premise`는 제품명 문구 대신 수요 경로와 수혜 전제의 고정 키다. 같은 사건의 재인용과 정정은 기존 기원으로 연결한다. 나중에 신원이 확인되면 연결 이력을 추가한다. 최초 관측 시각과 당시 미확인 상태를 고쳐 쓰지 않는다.
 - `market.mjs`에서 조사 전 후보 집합과 모델에 실제로 보낸 단서를 저장한다. `scan()`이 반환되면 기업 제안을 즉시 남긴다. `collect()`·`enrich()` 실패 후에도 이력은 살아 있다. `discoverySchema`의 상세 회사 항목을 다 채울 수 없는 경우를 위해 실험 스키마에 `leads[]`를 별도로 둔다. 각 항목은 `eventKey, subject, premise, symbol, reason, question, refs`로 제한한다. 미확정 티커는 비워 둔다. 산업만 포착한 경우 기업 적중으로 세지 않는다.
 - `journal.mjs`에 v5→v6 이관을 추가한다. 과거에 없던 최초 발굴 시점은 생성하지 않는다. `lead_events`에서 관측, 모델 제안, 검증 대기, 증거 보강, 반박·철회를 읽고 기존 `registerCase()`와 연결한다. 내부 선정과 실제 상단 시각은 기존 `decisions / deliveries`를 참조한다.
@@ -186,20 +334,22 @@ CREATE INDEX lead_asof ON lead_events(lead, observed, seq);
 
 - **일상 판단**　공개 자료로 만든 독립 판단 I를 먼저 확정한다. D3에서 기존 `experts/analysis.mjs`의 개인 종합 S가 독립 판단과 지정 글, 사적 기억을 함께 검토한다. 개인 화면은 S의 결론과 변경 사유를 우선 보여주고 I와의 차이를 펼친다. 글이 없거나 개인 분석이 중단돼도 I는 남는다.
 - **정기 비교**　동일한 공개 입력, 마감, 모델, 질문, 도구와 출력 한도를 고정해 글 없는 B와 글을 더한 P를 서로 격리한다. I와 S의 단순 성과 차이를 전문가의 기여도로 쓰지 않는다. 동일한 티커라도 수혜 이유와 다음 촉매가 다르면 종목만 일치한 것으로 기록한다.
+- **비교 단위**　같은 사건 포착 → 같은 수요 경로 → 다음 분야·방향·시점 → 기업과 선택 이유 → 실제 상단까지 어디서 차이가 생겼는지 비교한다. 전문가가 처음 찾은 병목, 독립 판단의 오류를 고친 반례, 오히려 늦어진 사례도 센다. B/P의 공개 관계와 관측은 같은 사본에서 출발한다. P/S가 추가한 노드·분야 명칭·표본까지 개인 영역으로 격리한다.
 - **공정한 시점**　전문가 글보다 앞선 것은 단순 명부 편입, 회사만 언급, 수혜 원리까지 독립적으로 제안, 상단 제공을 구분한다. 독립 선행의 기준은 최소한 기업과 수혜 원리의 최초 저장이다. 전문가 게시 시각과 실제 수집 시각 양쪽에 대한 차이를 보존한다. 원문 발행 시각이 불명확하면 게시 기준 선행성은 미판정이다.
 - **역류 방지**　전문가가 처음 제안한 기업·검색어·확인 질문은 개인 영역의 `private/*`에만 쓴다. 개인 브리핑을 위한 후속 확인도 개인 전용 작업과 캐시를 쓴다. 공개 후보 목록, 재조사 큐, 기억, 프롬프트, 공개 Pages에는 전달하지 않는다. 개인 사례에서 배운 일반 규칙은 다음 실험 버전에만 반영한다.
 - **구현 범위**　D2 개선에서는 공개 단계 이력과 비교에 필요한 식별자만 준비한다. 개발판의 `expertReview / pairedReview` 기본 비활성 설정은 그대로 둔다. 현재 G1.3의 수집·결합·주간 비교는 별개로 유지한다. D3에서 동일 조건의 전문가 비교와 개인 종합을 연결하고, D5에서 발행 후 장기 성과를 정산한다.
 
 ## 7. 코드를 바꿀 순서
 
-| 커밋 단위             | 구현 범위                                                                                                                        | 완료를 확인할 시험                                                                                                                                                           |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 01 · 비교 기반        | `strategies/index.mjs`, `market.mjs`, `runtime/observed.mjs`, 신규 `evaluation/d2/compare/`                                      | 이전 D2 응답과 순위를 기준으로 고정한다. 새 실험은 입력을 공유하되 결과·캐시·DB를 분리한다. 기존 판본 재생에서 모델 호출은 0회다.                                            |
-| 02 · 최초 발견 보존   | `memory/006.sql`, `journal.mjs`, `leads.mjs`, `market.mjs`, 신규 `leads.test.mjs`                                                | 제품 미상→제품 확인, 정정, 동일 입력 재시작, 동일 회사의 별개 촉매를 재생한다. 완료 단계는 중복 생성되지 않고 최초 시각과 이전 판단이 유지된다.                              |
-| 03 · 단서 확대        | §3의 명부·업종·공개 사건 모듈과 신규 `universe.test.mjs`                                                                         | 당시 명부, 업종 이동, 상장 직후, 시세 일부 누락, 티커 없는 기사, 동명 기업, 기존 경로 비활성화를 시험한다. 미래 자료를 바꿔도 이전 단서는 같아야 한다.                       |
-| 04 · 기업 비교        | 실험 스키마·프롬프트, `compare.mjs`, `swing-next.mjs`, 신규 `selection.test.mjs`                                                 | 기존 A02~A05와 추가 반례를 사용한다. 적자 소형주에 최초 유료 고객이 생기는 경우와 경쟁력이 약화된 경우가 구별된다. 같은 사건 비교 순서를 뒤집어도 동일 근거라면 결과는 같다. |
-| 05 · 후속 검증·노출   | `verification.mjs`, `research.mjs`, `review.mjs`, `memory/delivery.mjs`, `dashboard/opportunities.mjs`, 신규 `followup.test.mjs` | 제목만 일치, 본문 반박, 한도 소진, 검증 실패 후 재개, 약화 알림, 화면 저장 실패, 상단 0건과 첫 노출을 검증한다.                                                              |
-| 06 · 비교 실행과 결정 | `evaluation/d2/compare/{run.mjs,score.py,report.py}`, 기존 `d2.test.mjs` 회귀 및 비공개 비교 격리 시험                           | 단계별 적중과 실패 원인, 호출·시간·메모리, 근거 품질을 비교한다. 개인 글만 바꿔도 공개 I와 B의 입력·출력 지문은 유지돼야 한다.                                               |
+| 커밋 단위             | 구현 범위                                                                                                   | 완료를 확인할 시험                                                                                                                                    |
+| --------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01 · 최소 흐름        | `strategies/index.mjs`, `market.mjs`, `runtime/observed.mjs`, `evaluation/d2/compare/`                      | 기존 `swing` 응답 고정. 작은 저장 응답으로 사건 하나 → 분야 한 곳 → 기업 0~1곳 → 로컬 요약 → 만기 판정까지 한 번에 재생한다. 호출·예약·외부 배포 0건. |
+| 02 · 경로와 최초 발견 | `memory/{006.sql,journal,ecosystem,leads}`, `market/ecosystem.mjs`, `ecosystem.test.mjs`                    | 첫 단서, 회사 미정, 합류·순환, 일부 철회, 판본 복원, 같은 회차 중단 후 재개를 시험한다.                                                               |
+| 03 · 자료와 관심      | §3의 명부·시세 모듈, `market/attention.mjs`, `attention.test.mjs`                                           | 표본 이동, 장후 정정, 부정 기사, 재전송, 결측, 선두 제외, 동시·역순 전환을 시험한다. 미래 자료를 바꿔도 이전 관측이 같다.                             |
+| 04 · 공개 탐색        | `scan.mjs`, `questions.mjs`, `discovery.mjs`, `market/leads.mjs`, 실험 프롬프트와 `expansion.test.mjs`      | 지정 종목 없이 낯선 산업에서 시작해 다음 회차에 병목을 확장한다. 관계 상한·반대 경로·티커 오인·새 사건 배분을 시험한다.                               |
+| 05 · 분야와 기업 선정 | `strategies/{rotation,compare,swing-next}.mjs`, `memory/delivery.mjs`, `selection.test.mjs`                 | 분야만 발행, 독자적 기업 촉매, 적자 소형주, 같은 발주의 대안과 독립 병목, 입력 순서 뒤집기를 시험한다.                                                |
+| 06 · 검증과 전달      | `market/verification.mjs`, `research.mjs`, `review.mjs`, `dashboard/opportunities.mjs`, `followup.test.mjs` | 제목만 일치, 본문 반박, 예산 소진·재개, 약화 알림, 화면 실패, 최초 노출·발행 뒤 검증을 시험한다.                                                      |
+| 07 · 비교             | `evaluation/d2/compare/{run.mjs,score.py,report.py}`, 기존 `d2.test.mjs`                                    | §8을 시간순 재생하고 미사용 구간과 새 동시 기록을 분리한다. 요청·시간·최대 메모리도 보고한다. 개인 표식 격리를 시험하고 실제 B/P 연결은 D3로 넘긴다.  |
 
 **중요한 연결 지점**
 
@@ -209,12 +359,18 @@ CREATE INDEX lead_asof ON lead_events(lead, observed, seq);
 
 ## 8. 개선 여부를 판단할 실험
 
-| 비교 | 고정하는 항목                                     | 바꾸는 항목과 지표                                                                                                            |
-| ---- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 탐색 | 당시 명부, 각 방식의 단서 수 최대 7개, 동일 시점  | 고정 테마, 세부 업종, 혼합 경로를 비교한다. 중복을 뺀 최초 포착과 명부·규모·경로별 미발굴을 본다.                             |
-| 선별 | 같은 후보·동일 원문과 마감, 같은 상단 수          | 기존 순서, 동일 수 무작위, 기존 `swing`, 새 비교 순위를 대조한다. 4~7번에서 올라온 정답과 그 때문에 밀려난 정답을 함께 센다.  |
-| 검증 | 최초 제안과 당시 사용 가능 자료, 동일 비용 상한   | 후속 보완 유무별 순위 변경, 잘못된 기업 연결, 근거 미확인, 최초 제안부터 상단까지 지연, 탈락 뒤 적중을 측정한다.              |
-| 전체 | 기업·사건 미지정, 같은 모델·검색 조건·마감과 예산 | 구 D2와 새 D2를 독립 실행하고 G1.3 대표 기회도 병기한다. 첫 1곳과 실제 상단 전체를 따로 보고 노출 수·빈 화면·오류를 공개한다. |
+| 비교      | 고정하는 항목                                     | 바꾸는 항목과 지표                                                                                                                                 |
+| --------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 탐색      | 당시 명부, 각 방식의 단서 수 최대 7개, 동일 시점  | 고정 테마, 세부 업종, 혼합 경로를 비교한다. 중복을 뺀 최초 포착과 명부·규모·경로별 미발굴을 본다.                                                  |
+| 생태계    | 같은 출발 사건·단서 수·예산                       | 직접 연결만 허용한 경우와 다음 회차까지 확장한 경우의 추가 발굴·오연결·검증 지연·놓친 직접 기회를 비교한다.                                        |
+| 관심 전파 | 동일 관계·명부·시점, 다음 분야 최대 두 곳         | 수요 근거만 사용, 직전 상대강도 순위, 관심까지 사용한 순위를 비교한다. 최초 예측이 반응보다 앞섰는지, 시장 전반 상승·공통 기업을 빼도 같은지 본다. |
+| 선별      | 같은 후보·동일 원문과 마감, 같은 상단 수          | 기존 순서, 동일 수 무작위, 기존 `swing`, 새 비교 순위를 대조한다. 4~7번에서 올라온 정답과 그 때문에 밀려난 정답을 함께 센다.                       |
+| 검증      | 최초 제안과 당시 사용 가능 자료, 동일 비용 상한   | 후속 보완 유무별 순위 변경, 잘못된 기업 연결, 근거 미확인, 최초 제안부터 상단까지 지연, 탈락 뒤 적중을 측정한다.                                   |
+| 전체      | 기업·사건 미지정, 같은 모델·검색 조건·마감과 예산 | 구 D2와 새 D2를 독립 실행하고 G1.3 대표 기회도 병기한다. 첫 1곳과 실제 상단 전체를 따로 보고 노출 수·빈 화면·오류를 공개한다.                      |
+
+**실험 순서**　기존 `swing` → 단서만 확대 → 다단계 생태계 추가 → 관심 관측 추가 → 기업 비교 교체 → 선택적 후속 검증 순으로 하나씩 켠다. 각 단계와 직전 단계, 완성본과 기존판을 모두 비교한다. 전체 비교는 단서 7곳·내부 10곳·상단 3곳 및 총 검색·토큰 예산을 맞춘다. 산업 2곳 예측이 없던 구판은 분야 실적을 0으로 두지 않는다. 분야 비교용 기준은 같은 날 아직 주도 전인 분야 중 직전 상대강도 상위 두 곳이다. 별도 고정 자료 실험에서는 단계별 입력을 동일하게 묶어 전 단계 차이를 제거한다.
+
+**분야 지표**　[평가 규약](implementation.ko.md)의 5일 주도 성공률과 실제 조기 관심·거래 확산의 발생 여부를 따로 본다. 단기 주도와 초기 관심, 재점화는 서로 대신 적중할 수 없다. 최초 예측 후 다음 5거래일의 첫 상태 전환과 21·63일 누적 전환을 따로 기록한다. 기존 기회 재발행으로 예측일을 당기거나 기한을 연장하지 않는다. 비교군이 없는 새로운 분야는 근거 진척과 시점을 기록하고 상대 순위는 미판정이다.
 
 **주 지표**　기존 평가 규약대로 상승·과열로 판단한 고정 주간 회차에서 상단 최대 3곳 중 한 곳 이상이 21거래일 신규 강세가 된 주의 비율이다. 직전 21거래일 상위 20% 밖이고 제공 후 첫 정규장 시가부터 21번째 확정 종가까지 수익률이 상위 20%, 양수, SPY 초과이며 거래대금 증가 배율이 전체 중앙값의 1.25배 이상이어야 한다. 정상 빈 회차도 분모에 넣고 미성숙·가격 누락·발행 장애는 구분한다.
 
