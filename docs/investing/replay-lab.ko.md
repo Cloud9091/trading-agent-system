@@ -2,6 +2,8 @@
 
 **시계를 앞으로 돌리며 당시 뉴스로 조사할 수 있다. 사건을 못 찾았을 때 모델의 잘못과 자료의 공백을 구분해서 읽어야 한다.** 미국 동부 시간 2024년 12월 25일부터 2026년 12월 24일까지 501거래일과 229휴장일을 포함했다. 운영 시스템과 분리된 개발용 복제본에서만 실행했다.
 
+**후속 구현** [공통 테스트와 결과 해석](../../evaluation/historical-research/benchmark.ko.md)에서 같은 뉴스 시계에 전략별 검색, 종가 시세, 선택적 전문가 글, 예측 저장 및 별도 채점을 연결했다. 아래의 원자료 조사와 후보 탐색 비교는 별개 실험이다.
+
 [사용법과 시각 규칙](../../evaluation/historical-research/README.md) · [사건 일지](../../evaluation/historical-research/editorial.txt) · [25개 흐름](../../evaluation/historical-research/threads.txt) · [하루별 원천](../../evaluation/historical-research/coverage.csv) · [선정·대조 결과](../../evaluation/historical-research/cases.csv) · [분야별 격차](../../evaluation/historical-research/balance.csv)
 
 ## 실제로 되감은 범위

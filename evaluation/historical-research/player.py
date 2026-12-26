@@ -41,17 +41,20 @@ def et(d, m):
     return int(dt.datetime.fromisoformat(d).replace(hour=m // 60, minute=m % 60, tzinfo=ET).timestamp())
 
 
-def schedule():
-    with (AUD / "daily.csv").open() as f:
-        for day in csv.DictReader(f):
-            d = day["day_et"]
-            slots = {et(d, 60 * i) for i in range(0, 24, 4)}
-            if int(day["session"]):
-                close = 780 if d in EARLY else 960
-                slots.update(et(d, i) for i in [495, *range(570, close + 1, 15), close + 45])
-            if d in FOMC_DAYS:
-                slots.update(et(d, i + j) for i in [840, 870] for j in [-5, 5, 10])
-            yield d, sorted(slots)
+def schedule(sessions=None):
+    if sessions is None:
+        with (AUD / "daily.csv").open() as f:
+            sessions = {x["day_et"] for x in csv.DictReader(f) if int(x["session"])}
+    from stage import DAYS
+
+    for d in DAYS:
+        slots = {et(d, 60 * i) for i in range(0, 24, 4)}
+        if d in sessions:
+            close = 780 if d in EARLY else 960
+            slots.update(et(d, i) for i in [495, *range(570, close + 1, 15), close + 45])
+        if d in FOMC_DAYS:
+            slots.update(et(d, i + j) for i in [840, 870] for j in [-5, 5, 10])
+        yield d, sorted(slots)
 
 
 def safeurl(u):

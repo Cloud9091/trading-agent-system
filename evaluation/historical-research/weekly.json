@@ -1,0 +1,10 @@
+{
+  "start":"2024-12-25",
+  "end":"2026-12-24",
+  "track":"archive",
+  "cadence":"weekly",
+  "arms":{
+    "screen":{"command":["node","--no-warnings","--experimental-strip-types","$LAB/screen.mjs"],"options":{"mode":"screen","hours":48}},
+    "expanded":{"command":["node","--no-warnings","--experimental-strip-types","$LAB/screen.mjs"],"options":{"mode":"expanded","hours":48}}
+  }
+}
