@@ -2,7 +2,7 @@
 
 [목표 동작과 조사 결과](replay-operations.ko.md) · [대상 파일과 직접 호출 위치](replay-data/operations-scope.csv) · [시간표 정답](replay-data/operations-calendar.csv)
 
-아래는 목표 구조다. [1차 실행 기록](replay-sample.ko.md)과 [실행기](../../evaluation/historical-research/operations/README.md)가 구현된 범위를 구분한다. 기존 730일 전수 실행은 선택적 장기 단계로 남긴다.
+아래는 목표 구조다. [1차 실행 기록](replay-sample.ko.md), [세 개선안의 A·B 비교](replay-improvements.ko.md)와 [실행기](../../evaluation/historical-research/operations/README.md)가 구현된 범위를 구분한다. 기존 730일 전수 실행은 선택적 장기 단계로 남긴다.
 
 | 단계 | 구간 시험에 반영할 작업 |
 |---|---|

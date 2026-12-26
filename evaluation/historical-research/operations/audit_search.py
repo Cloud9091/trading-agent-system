@@ -13,8 +13,8 @@ class Check(Player):
                 del r['provenance'],r['text']
         return r
 
-def check(key,watch=False):
-    folder=HERE/'data'/key
+def check(key,watch=False,*,workspace=None):
+    folder=(workspace or (HERE/'data'))/key
     with Check('dated',START) as p,(folder/'calls.jsonl').open() as f,(folder/'audit.jsonl').open('w') as output:
         while True:
             pos=f.tell()

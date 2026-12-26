@@ -44,3 +44,16 @@ python3 -B measure.py --brief --final
 - compare.mjs는 기록된 실제 시장 입력을 운영 원본과 사본의 같은 함수에 넣어 브리핑 후속 작업, 기사 평가, 순차 위험 계산을 대조한다. 별도 모델 응답의 동일성을 강제하지 않는다.
 - check_preview.mjs는 B구간의 차단 기록을 조사한다. 당시 브리핑과 감시 기록을 재구성해서 금칙어의 영향을 로컬 메모리에서만 확인한다. 공개 송신 경로가 없다.
 - 완료 후 python3 -B table.py로 문서용 집계표를 얻고 python3 -B daybook.py로 data/first-report.html을 만든다. 전자는 집계만 포함하며 후자는 로컬 열람 전용이다.
+
+## A·B 단일 변경 비교
+
+[실험 조건과 판정](../../../docs/investing/replay-improvements.ko.md)
+
+기준은 최초 A·B 실행과 당시의 data/reference다. 새 실행은 data/v2 아래에만 기록한다. 기존 사본에 이어서 돌리거나 이미 있는 결과를 덮어쓰지 않는다. 처음부터 재현할 때에는 보존한 최초 시험 환경을 별도 작업 공간에 두고 data/v2가 비어 있는 상태로 시작한다. macOS에서 cp -c를 사용하므로 같은 APFS 볼륨을 쓴다.
+
+1. 이 디렉터리에서 `python3 -B seed_variants.py`로 두 구간 직전의 기본 검색 인덱스를 만든다.
+2. 원문 보강판에만 추가 자료가 필요하다. 보존한 data/v2/sources를 쓰거나 `python3 -B restore.py news`와 `python3 -B restore.py release`를 실행한다. 재수집하면 개정·삭제로 자료가 달라질 수 있다. filing_text.py는 선택적인 SEC 보조 수집기다. 이 시험에서는 접근 거절로 추가 자료가 없었다. `python3 -B supplement.py`와 `python3 -B enriched.py prepare`로 시점별 자료와 색인을 고정한다.
+3. ARM은 discovery, budget, source 중 하나다. `python3 -B variants.py prepare ARM A B`와 `python3 -B tests.py ARM`을 실행한다. `node --test variants.test.mjs`는 추가 단위 시험이다.
+4. `python3 -B variants.py run ARM A`와 `python3 -B variants.py run ARM B`는 실제 모델을 호출한다. 구간마다 별도 프로세스로 실행한다. 각 판이 모두 종료된 뒤 다음 판을 시작한다. 같은 시점의 정보여도 응답과 실행 시간은 달라질 수 있다.
+5. `python3 -B validate_variants.py ARM`은 모델을 호출하지 않는다. 최초 해시, 변경 파일 범위, 일정과 분 단위 진행, 과거 검색 재생, 읽기 시점과 원본 판단 함수의 일치를 점검한다. 자료가 없는 실행, 예산에 따른 보류, 공개용 미리보기 검사 실패는 결과에 남긴다.
+6. 세 판 검증 후 `node --no-warnings --experimental-strip-types paired.mjs`, `python3 -B supply_counts.py`, `python3 -B comparison.py`를 실행한다. 고정 인용 대조와 본문 수는 모델 판단에서 분리한다. data/v2/comparison.html은 로컬 전용이며 DB, 응답, 개인 자료와 함께 Git과 배포 대상에서 제외한다.

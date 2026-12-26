@@ -4,7 +4,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 const base=fileURLToPath(new URL('.',import.meta.url));
-const folder=join(base,'data/B');
+const folder=process.argv[2]?join(base,'data/v2',process.argv[2],process.argv[3]):join(base,'data/B');
 const root=join(folder,'runtime');
 process.env.REPLAY_HOME=folder;
 globalThis.Sim={schedule:JSON.parse(readFileSync(join(folder,'schedule.json')))};

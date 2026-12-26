@@ -11,8 +11,8 @@ def lines(file):
                 if line.endswith('\n'):yield json.loads(line)
 def ny(s):return dt.datetime.fromisoformat(s).astimezone(ET)
 def matching(x):return bool(re.search('deep[ -]?seek|딥[ -]?시크',json.dumps(x,ensure_ascii=False),re.I))
-def measure(k,final=False):
-    folder=HERE/'data'/k
+def measure(k,final=False,*,workspace=None):
+    folder=(workspace or (HERE/'data'))/k
     root=folder/'runtime/evaluation/g13'
     db=sqlite3.connect((root/'watch.sqlite').as_uri()+'?mode=ro',uri=True)
     db.row_factory=sqlite3.Row
@@ -54,7 +54,7 @@ def measure(k,final=False):
     for c in calls:
         usage=json.loads(c['usage'] or '{}') or {}
         for n in ('input_tokens','output_tokens','cached_input_tokens','tokens'):
-            status['usage'][n]+=usage.get(n,0) or 0
+            status['usage'][n]+=usage.get(n,usage.get(n.removesuffix('_tokens'),0)) or 0
     status['daysOver']=sum(1 for _ in query("select day from calls group by day having sum(json_extract(usage,'$.tokens'))>=160000"))
     status['tables']={n:query('select count(*) from '+n).fetchone()[0] for n in
         'pulses market_views signals market_actions paths revisions jobs expert_posts expert_rounds expert_cases'.split()}

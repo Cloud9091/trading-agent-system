@@ -14,7 +14,7 @@ async function load(root){
 }
 const original=await load(join(base,'data/reference'));
 for(const k of ['A','B']){
-  const folder=join(base,'data',k);
+  const folder=join(base,'data',...(process.argv[2]?['v2',process.argv[2]]:[]),k);
   const root=join(folder,'runtime');
   process.env.REPLAY_HOME=folder;
   globalThis.Sim={schedule:JSON.parse(readFileSync(join(folder,'schedule.json')))};

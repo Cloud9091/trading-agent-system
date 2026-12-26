@@ -2,14 +2,14 @@
 import sys,os,time,subprocess,shutil,json,select,datetime as dt
 from sample import HERE
 from stage import ET
-def run(k):
+def run(k, *, workspace=None, server=None):
     if k not in ('A','B'):raise ValueError('phase 1 only')
-    folder=HERE/'data'/k
+    folder=(workspace or (HERE/'data'))/k
     schedule=json.loads((folder/'schedule.json').read_text())
     clock=min(schedule['mid'].values())
     env=dict(HOME=str(HERE.home()),PATH='/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin',
              LANG='en_US.UTF-8',REPLAY_HOME=str(folder),REPLAY_PYTHON=sys.executable,
-             REPLAY_SERVER=str(HERE/'history.py'),REPLAY_AT=str(clock))
+             REPLAY_SERVER=str(server or (HERE/'history.py')),REPLAY_AT=str(clock))
     if 'TMPDIR' in os.environ:env['TMPDIR']=os.environ['TMPDIR']
     ticks=(folder/'ticks.csv').open('x')
     err=(folder/'worker.log').open('a')

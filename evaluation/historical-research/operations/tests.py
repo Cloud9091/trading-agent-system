@@ -4,7 +4,7 @@ from snapshot import digest
 from snapshot import bind_calendar
 from pathlib import Path
 import json,shutil,sys,datetime as dt,subprocess,os,tempfile
-def tests():
+def tests(arm=None):
     series=draw()
     assert len(series)==12 and len(set(sum(series.values(),[])))==120
     assert not set(series['A'])&set(series['B'])
@@ -17,6 +17,9 @@ def tests():
     for k in 'AB':
         manifest=json.loads((base/k/'manifest.json').read_text())
         for name,h in manifest['code'].items():assert digest(reference/name)==h,name
+    if arm:
+        assert arm in ('discovery','source','budget','replicate','joint')
+        base=base/'v2'/arm
     fixtures=['trial','market','pulse','memory','experts','hybrid']
     def exercise(path,env,flag,name):
         command=['node','--no-warnings','--experimental-strip-types',*flag,'--test',*['discovery/hybrid/'+x+'.test.mjs' for x in fixtures]]
@@ -34,7 +37,9 @@ def tests():
         for name in ('clock.mjs','transport.mjs'):shutil.copy(base/'A/runtime'/name,dest/name)
         # Static UTC fixture uses the original Dec dates, not January 2025.
         now=int(dt.datetime.fromisoformat('2026-12-24T15:10:01Z').timestamp()*1000)
-        env=dict(os.environ,REPLAY_HOME=str(base/'A'),REPLAY_AT=str(now))
+        shutil.copy(base/'A/schedule.json',tmp)
+        (tmp/'inputs.db').symlink_to((base/'A/inputs.db').resolve())
+        env=dict(os.environ,REPLAY_HOME=str(tmp),REPLAY_AT=str(now))
         fixture=dest/'discovery/hybrid/hybrid.test.mjs'
         # Only the transport event changes. Keep the failure checks and test explicit web rejection.
         s=fixture.read_text().replace('send("web_search");','''assert.throws(()=>send("web_search"),/disabled/);
@@ -52,4 +57,4 @@ def tests():
         shutil.copy(source/'discovery/hybrid/ops/plan.mjs',plan)
         bind_calendar(plan)
         subprocess.run(['node','--no-warnings','--experimental-strip-types','parity.mjs',str(plan)],cwd=HERE,check=True)
-if __name__=='__main__':tests()
+if __name__=='__main__':tests(*sys.argv[1:])
