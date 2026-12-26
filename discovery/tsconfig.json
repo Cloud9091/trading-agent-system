@@ -1,0 +1,1 @@
+{ "extends": "../specs/investing/tsconfig.json", "include": ["*.ts"] }
