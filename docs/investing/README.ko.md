@@ -1,6 +1,6 @@
 # 투자 시스템 설계 안내
 
-**정기운영 재현의 우선 기준**　[730일 정기운영 재현 설계](replay-operations.ko.md) · [코드별 구현 순서와 인수 시험](replay-workplan.ko.md)
+**정기운영 재현의 우선 기준**　[구간 표본과 정기운영 재현 설계](replay-operations.ko.md) · [코드별 구현 순서와 인수 시험](replay-workplan.ko.md)
 
 **역사 자료와 기존 실험**　[730일 뉴스 재생 실측과 제약](replay-lab.ko.md) ·　[원천과 결손](replay-coverage.ko.md) · [당시 정보만으로 조사하는 설계](replay-architecture.ko.md) · [구현 순서](replay-implementation.ko.md). 기존 제한 입력 시험으로 자유 조사나 선제 발굴 능력의 우열을 판단할 수 없다.
 

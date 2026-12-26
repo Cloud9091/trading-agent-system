@@ -2,7 +2,11 @@
 
 2024-12-25부터 2026-12-24까지 미국 동부 시간으로 순서대로 공개하는 **오프라인 연구 환경**이다. [실측 결과와 해석](../../docs/investing/replay-lab.ko.md), [상위 설계](../../docs/investing/replay-architecture.ko.md), [원자료 조사 도구](../event-replay-audit/README.md)를 함께 본다. 운영 DB, 수집 계정, API 키, 모델 설정, 주문, Pages와 연결하지 않는다.
 
-## 전략 비교
+## 정기운영 구간 시험
+
+운영 G1.3의 감시·장전·장후·전문가 판단을 실제 호출하는 경로는 [구간 실행기](operations/README.md)다. [1차 결과](../../docs/investing/replay-sample.ko.md)에서 결측과 실제 호출을 확인할 수 있다.
+
+## 규칙 전략 비교
 
 [공통 테스트 사용법](benchmark.ko.md)에 따라 이 폴더에서 `python3 -B lab.py weekly.json`을 실행한다. 한 번에 여러 전략을 비교하거나 기존 실행을 보존한 채 새 전략만 추가할 수 있다. 아래의 뉴스 검색기는 시세나 채점기 없이도 사용할 수 있다.
 
