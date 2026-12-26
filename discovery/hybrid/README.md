@@ -1,5 +1,7 @@
 # G1.3 · 사건에서 후속 수요 찾기
 
+[**G1.4 스윙 기회 브리핑**](swing/README.ko.md) · [개인 시연 화면](../../evaluation/g14/dashboard.html) · [검증 기록](../../evaluation/g14/report.md) · 기존 예약과 분리해 시험 중이다.
+
 [**통합 투자 브리핑 · GitHub Pages**](https://cloud9091.github.io/trading-agent-system/dashboard.html) · [로컬 상세본](../../evaluation/g13/dashboard.html) · [전체 설계](../../docs/event-investing-g13-codex-plan.ko.md) · [단계별 계획](../../docs/event-investing-g13-migration.ko.md)
 
 첫 화면에서 AI 핵심 판단, 투자 기회와 잠정 위험 신호를 확인한다. 판단 기준 시각과 시장 자료 수집 시각은 각각 한국 시각으로 표시한다. 아래 상세 분석에서 시장 근거, 산업 조사, 위험 원문, 기업별 가설, 예정 발표와 운영 일지를 펼칠 수 있다. 개별 보고서도 이전 링크에서 열 수 있다.
