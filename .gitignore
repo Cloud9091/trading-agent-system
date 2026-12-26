@@ -26,3 +26,20 @@ secrets.*
 *.sqlite*
 .DS_Store
 __pycache__/
+
+# Private desktop inputs, chat screenshots and browser sessions
+/.codex-attachments/
+/.codex/
+/.claude/
+/.gemini/
+**/x-chrome/
+**/chrome-profile/
+**/browser-profile/
+**/experts/config.json
+**/storageState.json
+**/storage-state.json
+**/cookies.json
+*.har
+*.sqlite-journal
+*.db-journal
+*.jsonl
