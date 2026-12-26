@@ -5,9 +5,9 @@ from sample import HERE,schedule
 from stage import rows,ET
 from player import EARLY,et,evidence
 ROOT=HERE.parents[5]
-def build(k):
-    if k not in ('A','B'):raise ValueError('phase 1 only')
-    path=HERE/'data'/k
+def build(k,*,workspace=None,source_config=None):
+    if k not in tuple('ABCDEFGHIJKL') or (workspace is None and k not in ('A','B')):raise ValueError('unknown window')
+    path=(workspace or HERE/'data')/k
     if (path/'runtime').exists():raise FileExistsError('frozen runtime')
     cfg=schedule(k)
     start,last=map(dt.date.fromisoformat,[cfg['sessions'][0],cfg['sessions'][-1]])
@@ -46,7 +46,7 @@ def build(k):
     raw=Path.home()/'investment-agent-system/data'
     sys.path.insert(0,str(raw.parent/'src'))
     from news_narrative_agent.data_ingestion import historical_day as hist,source_bundles as sb
-    sources=json.loads((ROOT/'evaluation/g13/experts/config.json').read_text())['sources']
+    sources=json.loads((source_config or ROOT/'evaluation/g13/experts/config.json').read_text())['sources']
     total=0
     with sb.read_view(raw):
         for i in range(-5,(last-start).days+2):

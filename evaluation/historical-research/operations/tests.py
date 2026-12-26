@@ -17,7 +17,9 @@ def tests(arm=None):
     for k in 'AB':
         manifest=json.loads((base/k/'manifest.json').read_text())
         for name,h in manifest['code'].items():assert digest(reference/name)==h,name
-    if arm:
+    if arm=="overnight":
+        base=base/arm
+    elif arm:
         assert arm in ('discovery','source','budget','replicate','joint')
         base=base/'v2'/arm
     fixtures=['trial','market','pulse','memory','experts','hybrid']
@@ -40,6 +42,13 @@ def tests(arm=None):
         shutil.copy(base/'A/schedule.json',tmp)
         (tmp/'inputs.db').symlink_to((base/'A/inputs.db').resolve())
         env=dict(os.environ,REPLAY_HOME=str(tmp),REPLAY_AT=str(now))
+        if arm=="overnight":
+            # Both exhaustion tests must exceed the new cap. Leave assertions intact.
+            limit=json.loads((dest/'discovery/hybrid/memory/research.json').read_text())['tokenCap']
+            for module,n in [('trial',165000),('pulse',180000)]:
+                test=dest/'discovery/hybrid'/(module+'.test.mjs')
+                assert test.read_text().count('input: '+str(n))==1
+                test.write_text(test.read_text().replace('input: '+str(n),'input: '+str(limit+n-160000)))
         fixture=dest/'discovery/hybrid/hybrid.test.mjs'
         # Only the transport event changes. Keep the failure checks and test explicit web rejection.
         s=fixture.read_text().replace('send("web_search");','''assert.throws(()=>send("web_search"),/disabled/);

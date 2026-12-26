@@ -13,8 +13,8 @@ async function load(root){
   return {view,signals,risk};
 }
 const original=await load(join(base,'data/reference'));
-for(const k of ['A','B']){
-  const folder=join(base,'data',...(process.argv[2]?['v2',process.argv[2]]:[]),k);
+for(const k of (process.argv[3]?[process.argv[3]]:['A','B'])){
+  const folder=join(base,'data',...(process.argv[2]==='overnight'?['overnight']:process.argv[2]?['v2',process.argv[2]]:[]),k);
   const root=join(folder,'runtime');
   process.env.REPLAY_HOME=folder;
   globalThis.Sim={schedule:JSON.parse(readFileSync(join(folder,'schedule.json')))};

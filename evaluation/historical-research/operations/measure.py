@@ -11,7 +11,7 @@ def lines(file):
                 if line.endswith('\n'):yield json.loads(line)
 def ny(s):return dt.datetime.fromisoformat(s).astimezone(ET)
 def matching(x):return bool(re.search('deep[ -]?seek|딥[ -]?시크',json.dumps(x,ensure_ascii=False),re.I))
-def measure(k,final=False,*,workspace=None):
+def measure(k,final=False,*,workspace=None,cap=160000):
     folder=(workspace or (HERE/'data'))/k
     root=folder/'runtime/evaluation/g13'
     db=sqlite3.connect((root/'watch.sqlite').as_uri()+'?mode=ro',uri=True)
@@ -55,7 +55,7 @@ def measure(k,final=False,*,workspace=None):
         usage=json.loads(c['usage'] or '{}') or {}
         for n in ('input_tokens','output_tokens','cached_input_tokens','tokens'):
             status['usage'][n]+=usage.get(n,usage.get(n.removesuffix('_tokens'),0)) or 0
-    status['daysOver']=sum(1 for _ in query("select day from calls group by day having sum(json_extract(usage,'$.tokens'))>=160000"))
+    status['daysOver']=sum(1 for _ in query("select day from calls group by day having sum(json_extract(usage,'$.tokens'))>=?",(cap,)))
     status['tables']={n:query('select count(*) from '+n).fetchone()[0] for n in
         'pulses market_views signals market_actions paths revisions jobs expert_posts expert_rounds expert_cases'.split()}
     status['experts']=dict(query('select kind,count(*) from expert_rounds group by kind'))
