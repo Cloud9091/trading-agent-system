@@ -10,7 +10,7 @@ boot([profile], ["research@v2"]);
 export const context = new AsyncLocalStorage();
 export const day = () => new Date().toISOString().slice(0, 10);
 
-import { rootURL } from "../runtime/paths.mjs";
+import { measured, rootURL } from "../runtime/paths.mjs";
 export function journal(file = new URL("watch.sqlite", rootURL)) {
   if (file instanceof URL) mkdirSync(new URL(".", file), { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(file);
@@ -25,6 +25,8 @@ export function journal(file = new URL("watch.sqlite", rootURL)) {
     db.exec(readFileSync(new URL("./004.sql", import.meta.url), "utf8"));
   if (db.prepare("PRAGMA user_version").get().user_version === 4)
     db.exec(readFileSync(new URL("./005.sql", import.meta.url), "utf8"));
+  if ((measured || file === ":memory:") && db.prepare("PRAGMA user_version").get().user_version === 5)
+    db.exec(readFileSync(new URL("./006.sql", import.meta.url), "utf8"));
   const get = (s, ...args) => db.prepare(s).get(...args);
   const all = (s, ...args) => db.prepare(s).all(...args);
   const run = (s, ...args) => db.prepare(s).run(...args);
@@ -101,7 +103,7 @@ export function journal(file = new URL("watch.sqlite", rootURL)) {
                 ) || used.length >= (kind === "search" ? 2 : 1)
       )
         throw Error("daily budget");
-      if (rows.reduce((s, x) => s + (JSON.parse(x.usage)?.tokens ?? 0), 0) >= profile.tokenCap)
+      if (!measured && rows.reduce((s, x) => s + (JSON.parse(x.usage)?.tokens ?? 0), 0) >= profile.tokenCap)
         throw Error("daily budget");
       run("INSERT INTO calls VALUES(?,?,?,?, 'pending',NULL,?)", id, today, kind, task, Date.now());
     });

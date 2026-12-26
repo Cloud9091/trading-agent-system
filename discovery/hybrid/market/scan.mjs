@@ -78,6 +78,62 @@ export const discoverySchema = schema.extend({
   companies: z.array(company),
   findings: z.array(z.strictObject({ route: z.enum(["event", "follower", "revival"]), result: s })),
 });
+const strings = z.array(s);
+const horizon = z.enum(["rotation", "growth"]);
+const choice = z.enum(["candidate", "alternative", "unresolved"]);
+export const nextDiscoverySchema = discoverySchema.extend({
+  roots: z.array(z.strictObject({ eventKey: s, expectation: s, surprise: s })),
+  nodes: z.array(z.strictObject({ name: s, aliases: strings, symbols: strings })),
+  relations: z.array(
+    z.strictObject({
+      root: s,
+      from: s,
+      to: s,
+      kind: z.enum(["adoption", "demand", "constraint", "substitute", "supply", "displace"]),
+      sign: z.enum(["positive", "negative", "uncertain"]),
+      buyer: s,
+      spend: s,
+      condition: s,
+      counter: s,
+      next: s,
+      due: s,
+      horizon,
+      refs: strings,
+    }),
+  ),
+  fieldIdeas: z.array(
+    z.strictObject({
+      root: s,
+      field: s,
+      horizon,
+      expected: z.enum(["early", "spread", "lead", "revival"]),
+      whyNext: s,
+      alternative: s,
+      invalid: s,
+      checkBy: s,
+    }),
+  ),
+  leads: z.array(
+    z.strictObject({ eventKey: s, subject: s, premise: s, symbol: s, reason: s, question: s, refs: strings }),
+  ),
+  comparisons: z.array(
+    z.strictObject({
+      eventKey: s,
+      field: s,
+      candidate: s,
+      alternative: s,
+      project: s,
+      role: s,
+      edge: s,
+      pricedIn: s,
+      blocker: s,
+      decisiveQuestion: s,
+      horizon,
+      preference: choice,
+      refs: strings,
+    }),
+  ),
+});
 export function request(cut, previous) {
   const prompt = readFileSync(new URL("../prompts/market.ko.md", import.meta.url), "utf8").replace(
     "{{cut}}",
@@ -112,30 +168,37 @@ export async function scan(db, cut, previous, run = invoke, extra) {
     prompt +=
       "\n" +
       readFileSync(new URL("../prompts/companies.ko.md", import.meta.url), "utf8") +
+      (extra.ecosystem
+        ? "\n" + readFileSync(new URL("../prompts/companies-next.ko.md", import.meta.url), "utf8")
+        : "") +
       "\n보조 관측 " +
       JSON.stringify(extra);
+    if (extra.ecosystem?.limits?.breadth)
+      prompt +=
+        "\n무관한 산업의 별도 원인도 살핀다. 직접 수혜가 이미 강하면 후속 지출·다른 고객·대체재에서 기업을 찾아 비교한다. 별도 수혜 경로의 회사에 동일 발주 참여를 요구하지 않는다. 아직 확정 매출이 없어도 확인 가능한 제품·실증과 다음 촉매가 있으면 조건부 companies로 제시한다. 개별주마다 기업 원문을 검색하라. 티커 없는 후속 산업도 기억하라. 원문 없는 후보 수를 채우지 않는다.";
   }
+  const shape = extra?.ecosystem ? nextDiscoverySchema : extra ? discoverySchema : schema;
   const task = hash([
     "market",
     "independent",
     cut.slice(0, 10),
     previous?.id,
     leads,
-    ...(extra ? [hash(prompt), hash(z.toJSONSchema(discoverySchema))] : []),
+    ...(extra ? [hash(prompt), hash(z.toJSONSchema(shape))] : []),
   ]);
   const key = ["market", task];
   return context.run({ db, task }, () =>
     memo(key, true, async () => {
       const result = await run(
         prompt,
-        extra ? discoverySchema : schema,
+        shape,
         extra ? { timeout: 420000, maxSearches: 12 } : { timeout: 230000, maxSearches: 6 },
       );
       return {
         ...result,
         cut,
         prompt,
-        ...(extra ? { schemaHash: hash(z.toJSONSchema(discoverySchema)) } : {}),
+        ...(extra ? { schemaHash: hash(z.toJSONSchema(shape)) } : {}),
         prior: previous?.id ?? null,
       };
     }),

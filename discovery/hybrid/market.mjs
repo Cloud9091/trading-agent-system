@@ -11,9 +11,13 @@ import { hash, publish, root } from "./store.mjs";
 
 process.umask(0o077);
 
-import { enrich, prepareScan } from "./market/discovery.mjs";
+import { prepareDecision } from "./market/decision.mjs";
+import { enrich, prepareScan, scanContext } from "./market/discovery.mjs";
+import { augment, expandContext } from "./market/expand.mjs";
 import { snapshot } from "./market/followers.mjs";
+import { researchGap } from "./market/gaps.mjs";
 import { commit, delivered, releaseFor } from "./memory/delivery.mjs";
+import { recordProposals } from "./memory/leads.mjs";
 import { lab } from "./runtime/paths.mjs";
 import { keep, read } from "./store.mjs";
 import { localOptions, profile } from "./strategies/index.mjs";
@@ -34,9 +38,21 @@ try {
       result = read(pending);
       if (!result) {
         const input = snapshot(cut);
-        const extra = await prepareScan(db, input, cut, strategy.plan);
+        let extra;
+        if (strategy.plan.discoveryPlan) {
+          augment(input, cut);
+          extra = expandContext(db, input, cut, strategy.plan, scanContext(db, input, cut, strategy.plan));
+        } else extra = await prepareScan(db, input, cut, strategy.plan);
         result = await scan(db, cut, view, undefined, extra);
         keep(pending, result);
+      }
+      if (strategy.plan.discoveryPlan) {
+        recordProposals(db, result.cut, result.answer, result.receipt.at ?? new Date().toISOString());
+        if (process.env.SCAN_ONLY === "1") {
+          console.log("scan", result.receipt.usage);
+          db.close();
+          process.exit(0);
+        }
       }
     } else result = await scan(db, cut, view);
     if (result.prior !== (view?.id ?? null)) throw Error("market history changed");
@@ -108,7 +124,11 @@ try {
       let input = read(name);
       if (!input) {
         if (lab !== "online") throw Error("No stored evidence for replay");
-        input = await enrich(view, result.answer);
+        if (strategy.plan.discoveryPlan) {
+          const tape = augment(snapshot(view.cut), view.cut);
+          const packet = await enrich(view, result.answer, tape);
+          input = prepareDecision(db, view, result.answer, tape, packet, strategy.plan.discoveryPlan);
+        } else input = await enrich(view, result.answer);
         keep(name, input);
       }
       r = commit(db, view, input, strategy);
@@ -130,6 +150,7 @@ try {
       }
       delivered(db, r, preview);
     }
+    if (lab === "online" && strategy.plan.discoveryPlan?.reviewBatches) await researchGap(db);
     console.log(fileURLToPath(oldFile));
     console.log(
       "independent",

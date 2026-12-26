@@ -113,9 +113,16 @@ function basePrice(prices, at, group, symbol, leader) {
   const age = Date.parse(at) - Date.parse(result.end);
   return { ...result, groupId: group?.id ?? null, stale: age > 5 * 86400000 };
 }
-function comparison(g, x) {
+function comparison(g, x, mode) {
+  const industries =
+    mode === "themes-only" ? [] : g.filter((y) => y.group === "industry" && y.members.includes(x.symbol));
+  const exact = industries.find((y) => y.name === x.theme || y.id === x.groupId);
+  if (exact) return exact;
   const groups = g.filter((y) => y.group === "theme" && y.members.includes(x.symbol));
-  return groups.find((y) => y.members.includes(x.leader)) ?? (groups.length === 1 ? groups[0] : null);
+  return (
+    groups.find((y) => y.members.includes(x.leader)) ??
+    (groups.length === 1 ? groups[0] : industries.length === 1 ? industries[0] : null)
+  );
 }
 function articleEvidence(input, item) {
   return input.articles.find(
@@ -174,7 +181,7 @@ export async function enrich(view, answer, input = snapshot(view.cut), io = {}) 
       );
       firms.set(x.symbol, { status: f.status, observed: f.at, values: f.values, knownAt: f.knownAt });
     }
-    const group = comparison(input.groups, x);
+    const group = comparison(input.groups, x, io.groups);
     const price = basePrice(input.prices, view.cut, group, x.symbol, x.leader);
     const market = input.prices.SPY ?? {},
       own = input.prices[x.symbol] ?? {};

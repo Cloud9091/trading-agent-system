@@ -4,7 +4,28 @@ import { boot } from "../../../specs/investing/contracts.ts";
 import research from "../memory/research.json" with { type: "json" };
 import { swing } from "./swing.mjs";
 
-const registry = { swing };
+import { swingNext } from "./swing-next.mjs";
+
+const registry = { swing, swingNext };
+export function discoveryPlan(x = {}) {
+  const limit = (n, d) => (Number.isInteger(n) && n >= 0 ? Math.min(n, d) : d);
+  const e = x.ecosystem ?? {};
+  return {
+    groupVersion: "industry-v1",
+    attention: x.attention !== false,
+    sources: x.sources ?? ["theme", "industry", "publicEvent", "recheck"],
+    peerHints: limit(x.peerHints, 7),
+    newsHints: limit(x.newsHints, 12),
+    reviewBatches: limit(x.reviewBatches, 1),
+    ecosystem: {
+      breadth: !!e.breadth,
+      enabled: e.enabled !== false,
+      extensionsPerPath: limit(e.extensionsPerPath, 2),
+      newEdgesPerRun: limit(e.newEdgesPerRun, 12),
+      fieldSlots: limit(e.fieldSlots, 2),
+    },
+  };
+}
 const routes = ["event", "follower", "revival"];
 const role = (name, requires, provides) => ({
   name,
@@ -43,7 +64,7 @@ export function profile(options = {}, plugins = registry) {
     enabled.some((r) => !routes.includes(r))
   )
     throw Error("Unknown strategy or route");
-  const ports = names.map((n) => "strategy." + n + "@v1");
+  const ports = names.map((n) => "strategy." + (n === "swingNext" ? "swing-next" : n) + "@v1");
   const order = boot(
     [
       research,
@@ -53,7 +74,8 @@ export function profile(options = {}, plugins = registry) {
     ["strategy@v1"],
   );
   const plan = {
-    version: "d2.1",
+    version: names.includes("swingNext") ? "d2.2" : "d2.1",
+    ...(names.includes("swingNext") ? { discoveryPlan: discoveryPlan(options.discoveryPlan) } : {}),
     name: options.profile ?? names[0],
     names,
     enabled,

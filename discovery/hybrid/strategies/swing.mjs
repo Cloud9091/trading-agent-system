@@ -10,7 +10,7 @@ export function priceState(x) {
   if (lag < 0) return "비교 대상 대비 소외";
   return "소외 불명확";
 }
-function assess(x, cut) {
+export function assess(x, cut) {
   const state = priceState(x);
   const weak = ["weak", "withdrawn", "conflict", "expired"];
   const changed = weak.includes(x.shortState) || weak.includes(x.longState);

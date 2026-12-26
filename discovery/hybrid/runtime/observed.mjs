@@ -2,7 +2,9 @@
 
 import { DatabaseSync } from "node:sqlite";
 import { dashboard } from "../dashboard/view.mjs";
+import { prepareDecision } from "../market/decision.mjs";
 import { enrich, prepareScan } from "../market/discovery.mjs";
+import { augment } from "../market/expand.mjs";
 import { snapshot } from "../market/followers.mjs";
 import { questions } from "../market/questions.mjs";
 import { fromDaily, storeSignals } from "../market/signals.mjs";
@@ -19,6 +21,15 @@ if (lab !== "observed") throw Error("offline only");
 const strategy = profile(localOptions());
 const source = new DatabaseSync(new URL("watch.sqlite", rootURL), { readOnly: true });
 const views = source.prepare("SELECT * FROM market_views ORDER BY cutoff").all();
+const expected = new Map(
+  source
+    .prepare("SELECT body FROM releases")
+    .all()
+    .map((row) => {
+      const r = JSON.parse(row.body);
+      return [r.view, [r.top.map((x) => x.symbol), r.fieldCalls]];
+    }),
+);
 source.close();
 if (!views.length) throw Error("No saved public inputs");
 const db = journal(":memory:");
@@ -31,7 +42,10 @@ try {
     const tape = snapshot(row.cutoff);
     if (id(tape.meta) !== id(input.meta)) throw Error("unexpected input vintage");
     // These augmented questions are diagnosed after the fact, never fed into the saved AI response.
-    const extra = await prepareScan(db, snapshot(row.cutoff), row.cutoff, strategy.plan);
+    if (input.next) augment(tape, row.cutoff);
+    const extra = input.next
+      ? { news: [], past: JSON.parse(raw.prompt.split("\n보조 관측 ").at(-1).split("\n")[0]).past }
+      : await prepareScan(db, snapshot(row.cutoff), row.cutoff, strategy.plan);
     db.run(
       "INSERT INTO market_views VALUES(?,?,?,?,?,?)",
       row.id,
@@ -59,6 +73,7 @@ try {
       for (const e of x.evidence) evidence.set(e.url, e.proof);
     }
     const recomputed = await enrich(view, raw.answer, tape, {
+      groups: input.next?.options?.groupVersion ?? "themes-only",
       verify: async (x) => evidence.get(x.url) ?? { status: "unavailable" },
       finance: async (x) => {
         const f = values.get(x.symbol);
@@ -69,7 +84,16 @@ try {
       id(recomputed.cases.map((c) => [c.symbol, c.price])) !== id(input.cases.map((c) => [c.symbol, c.price]))
     )
       throw Error("price or universe mismatched");
-    const r = commit(db, view, { ...recomputed, received: input.received }, strategy, input.received);
+    const packet = { ...recomputed, received: input.received };
+    // The first isolated run predated the event-date field in edge fingerprints.
+    if (input.next && input.next.options.ecosystem.breadth === undefined)
+      input.next.options.ecosystem.eventDate = false;
+    const ready = input.next
+      ? prepareDecision(db, view, raw.answer, tape, packet, input.next.options)
+      : packet;
+    const r = commit(db, view, ready, strategy, input.received);
+    if (input.next && id([r.top.map((x) => x.symbol), r.fieldCalls]) !== id(expected.get(row.id)))
+      throw Error("replay mismatch");
     const html = dashboard(db, r.committed);
     if (!html.includes("독립 조사") || r.top.some((x) => !html.includes(x.symbol)))
       throw Error("incomplete rendering");
@@ -87,7 +111,7 @@ try {
       priorCompanies: extra.past.length,
       universe: new Set(tape.groups.flatMap((x) => x.members)).size,
       groups: tape.groups.length,
-      automaticHints: JSON.parse(raw.prompt.split("\n보조 관측 ").at(-1)),
+      automaticHints: JSON.parse(raw.prompt.split("\n보조 관측 ").at(-1).split("\n")[0]),
       cases: r.ranked.map((x) => ({
         symbol: x.symbol,
         route: x.route,

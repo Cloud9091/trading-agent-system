@@ -5,16 +5,22 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { KEY_VARS, loadSettings } from "../../../dist/config/index.js";
 import { readSelection } from "./config.mjs";
-import { folder, localDir, workspace } from "./paths.mjs";
+import { folder as base, localDir, workspace } from "./paths.mjs";
 
 process.umask(0o077);
-const mode = process.argv[2]?.slice(2);
+const replica = process.argv[2]?.startsWith("--replica-");
+const next = replica || process.argv[2]?.startsWith("--next-");
+const folder = next ? new URL(replica ? "replica/" : "next/", base) : base;
+const scanOnly = process.argv[2] === "--next-scan";
+const mode = scanOnly ? "online" : process.argv[2]?.slice(replica ? 10 : next ? 7 : 2);
 if (
   process.argv.length !== 3 ||
   !process.argv[2].startsWith("--") ||
   !["online", "observed", "replay", "coverage"].includes(mode)
 )
-  throw Error("lab.mjs --online | --observed | --replay | --coverage");
+  throw Error(
+    "lab.mjs --[next-|replica-]online | --[next-|replica-]observed | --[next-|replica-]replay | --coverage",
+  );
 const cwd = fileURLToPath(workspace);
 localDir(folder);
 const HOME = localDir(new URL("home/", folder)),
@@ -28,6 +34,8 @@ const env = {
   LANG: "en_US.UTF-8",
   PATH: "/opt/homebrew/bin:/usr/bin:/bin",
   DISCOVERY_LAB: mode,
+  ...(scanOnly ? { SCAN_ONLY: "1" } : {}),
+  ...(next ? { DISCOVERY_EXPERIMENT: replica ? "replica" : "next" } : {}),
 };
 const config = join(HOME, "config.json");
 if (existsSync(config) && JSON.parse(readFileSync(config)).discovery?.providers?.codex?.command)

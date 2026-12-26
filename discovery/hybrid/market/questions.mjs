@@ -38,12 +38,15 @@ export function questions(rows, input, cut) {
       return { symbol, relative21: p[21].spy, relative5: p[5].spy };
     });
     const words = key(title);
+    const issuer = Array.from(new Set(row.symbols)).sort().join(",");
+    const day = (row.at ?? row.time ?? "").slice(0, 10);
     // Never merge distinct contracts just because the company and theme coincide.
     const first = !seen.some((v) => {
-      const overlap = [...v].filter((w) => words.has(w)).length;
-      return overlap >= 4 && overlap / Math.max(words.size, v.size) >= 0.7;
+      if (input.panel && (issuer !== v.issuer || day !== v.day)) return false;
+      const overlap = [...v.words].filter((w) => words.has(w)).length;
+      return overlap >= 4 && overlap / Math.max(words.size, v.words.size) >= 0.7;
     });
-    seen.push(words);
+    seen.push({ issuer, day, words });
     const query = cautious
       ? "계약 상한·계획과 확정분 구별"
       : kind === "수주·승인 언급"

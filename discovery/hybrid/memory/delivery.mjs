@@ -1,5 +1,7 @@
 import { hash } from "../store.mjs";
 import { id, registerCase, rememberFact } from "./cases.mjs";
+import { appendRevision, saveObservation } from "./ecosystem.mjs";
+import { recordLead } from "./leads.mjs";
 
 const spans = { rotation: 90, growth: 365 };
 export function releaseFor(db, view) {
@@ -125,6 +127,10 @@ export function commit(db, view, input, strategy, at = new Date().toISOString())
       input.received,
       JSON.stringify(manifest),
     );
+    if (input.next) {
+      for (const e of input.next.graph.updates) appendRevision(db, e, view.id, at);
+      for (const o of input.next.observations) saveObservation(db, o, at);
+    }
     const previous = releaseFor(db, view.prior ?? "")?.top ?? [];
     const sorted = input.cases
       .filter((x) => strategy.plan.enabled.includes(x.route))
@@ -136,7 +142,8 @@ export function commit(db, view, input, strategy, at = new Date().toISOString())
     }
     const result = strategy.decide({
       cases: [...cases.values()],
-      cut: view.cut,
+      ...input.next,
+      cut: input.next?.sealed ?? view.cut,
       previous: previous.map((x) => x.link),
     });
     const key = id([inputs, strategy.plan]);
@@ -150,6 +157,25 @@ export function commit(db, view, input, strategy, at = new Date().toISOString())
       id(result),
       JSON.stringify(result),
     );
+    if (input.next) {
+      for (const x of result.ranked)
+        recordLead(
+          db,
+          view.id,
+          x.rank ? "selected" : "waiting",
+          {
+            symbol: x.symbol,
+            origin: x.origin,
+            theme: x.theme,
+            reason: x.reason,
+            pathVersions: x.pathVersions,
+            verification: x.verification,
+          },
+          at,
+          x.link,
+        );
+      for (const q of result.followups ?? []) db.queue(q.key, "field", "discovery-gap", q, 1);
+    }
     const pending = previous
       .filter((x) => !result.ranked.some((y) => x.link === y.link))
       .map((x) => ({ symbol: x.symbol, next: x.next, due: x.due, link: x.link }));
@@ -157,6 +183,9 @@ export function commit(db, view, input, strategy, at = new Date().toISOString())
       ...out,
       view: view.id,
       cut: view.cut,
+      ...(input.next
+        ? { sealed: input.next.sealed, delays: input.next.propagation, held: input.next.graph.held }
+        : {}),
       findings: input.findings,
       excluded: input.excluded,
       pending,
