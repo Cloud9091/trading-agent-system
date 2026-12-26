@@ -684,3 +684,45 @@ footer {
     flex-direction: column;
   }
 }
+
+.discovery {
+  background: white;
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 28px);
+  margin: 16px 0;
+  border: 1px solid var(--line);
+}
+.discovery :is(p, h2, h3, small) {
+  display: block;
+  margin: 8px 0;
+}
+.discovery .thesis {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 16px;
+}
+.discovery .verdict {
+  color: var(--rust);
+  font-weight: 650;
+}
+.discovery .tableWrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.discovery table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.discovery :is(th, td) {
+  text-align: right;
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.discovery :is(th, td):first-child {
+  text-align: left;
+}
+.discovery .eyebrow {
+  color: var(--accent);
+}

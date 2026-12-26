@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { refreshDashboard } from "./dashboard/view.mjs";
+import { refreshDashboard, dashboard } from "./dashboard/view.mjs";
 import { render } from "./market/brief.mjs";
 import { scan } from "./market/scan.mjs";
 import { activeSignals, fromDaily, routeReviews, storeSignals } from "./market/signals.mjs";
@@ -10,16 +10,33 @@ import { journal } from "./memory/journal.mjs";
 import { hash, publish, root } from "./store.mjs";
 
 process.umask(0o077);
-const args = process.argv.slice(2);
+import { commit, delivered, releaseFor } from "./memory/delivery.mjs";
+import { prepareScan, enrich } from "./market/discovery.mjs";
+import { profile, localOptions } from "./strategies/index.mjs";
+import { lab } from "./runtime/paths.mjs";
+import { snapshot } from "./market/followers.mjs";
+import { read, keep } from "./store.mjs";
+const args = lab ? [lab === "replay" ? "--replay" : "--online"] : process.argv.slice(2);
 if (args.length > 1 || args.some((x) => !["--online", "--replay"].includes(x)))
   throw Error("market.mjs [--online | --replay]");
+const strategy = lab ? profile(localOptions()) : null;
 const db = journal();
 try {
   const cut = new Date().toISOString();
   let view = daily(db);
   let fresh = false;
   if (args.includes("--online") && view?.cut.slice(0, 10) !== cut.slice(0, 10)) {
-    const result = await scan(db, cut, view);
+    let result;
+    if (lab) {
+      const pending = "market/raw-" + cut.slice(0, 10) + ".json";
+      result = read(pending);
+      if (!result) {
+        const input = snapshot(cut);
+        const extra = await prepareScan(db, input, cut, strategy.plan);
+        result = await scan(db, cut, view, undefined, extra);
+        keep(pending, result);
+      }
+    } else result = await scan(db, cut, view);
     if (result.prior !== (view?.id ?? null)) throw Error("market history changed");
     const body = await collect(result, view, true);
     const id = hash(body);
@@ -73,14 +90,54 @@ try {
     "calendar",
     view.calendar.length,
     "sectors",
-    view.market.summary?.sectors.length,
+    view.market.summary?.sectors.length ?? "unavailable",
     "feed",
-    view.headlines?.entries.length,
+    view.headlines?.entries.length ?? "unavailable",
     "macro",
-    view.macro?.rows.length,
+    view.macro?.rows.length ?? "unavailable",
   );
-  console.log(fileURLToPath(url));
-  if (fresh) refreshDashboard(db);
+  if (!lab) console.log(fileURLToPath(url));
+  if (lab) {
+    let r = releaseFor(db, view.id);
+    if (!r) {
+      const result = read("market/raw-" + view.cut.slice(0, 10) + ".json");
+      if (!result || hash(result.prompt) !== view.promptHash) throw Error("Missing public scan");
+      const name = "market/evidence-" + view.id + ".json";
+      let input = read(name);
+      if (!input) {
+        if (lab !== "online") throw Error("No stored evidence for replay");
+        input = await enrich(view, result.answer);
+        keep(name, input);
+      }
+      r = commit(db, view, input, strategy);
+    }
+    const expected = dashboard(db, r.committed);
+    const oldFile = new URL("dashboard.html", root);
+    if (
+      !existsSync(oldFile) ||
+      readFileSync(oldFile, "utf8") !== expected ||
+      !db.get("SELECT 1 FROM deliveries WHERE release=? AND status='ok' AND digest=?", r.id, hash(expected))
+    ) {
+      const preview = expected;
+      try {
+        if (!preview.includes("독립 조사")) throw Error("missing decision body");
+        publish("dashboard.html", preview);
+      } catch (e) {
+        delivered(db, r, "", "failed");
+        throw e;
+      }
+      delivered(db, r, preview);
+    }
+    console.log(fileURLToPath(oldFile));
+    console.log(
+      "independent",
+      r.id,
+      "selected",
+      r.top.map((x) => x.symbol),
+      "questions",
+      r.questions,
+    );
+  } else if (fresh) refreshDashboard(db);
 } finally {
   db.close();
 }

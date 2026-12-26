@@ -27,7 +27,7 @@ function clean(row) {
   const time = instant(row.time) ? row.time : "";
   return { ...row, symbols: unique(row.symbols).slice(0, 2), time };
 }
-export function filterNews(rows, cut) {
+export function filterNews(rows, cut, limit = 6) {
   const seen = new Set();
   return rows
     .map(clean)
@@ -38,13 +38,13 @@ export function filterNews(rows, cut) {
         (x.time && Date.parse(x.time) > Date.parse(cut))
       )
         return false;
-      const k = `${x.url.split("#")[0]}|${x.eventKey}`;
+      const k = `${x.url.split("#")[0]}|${x.eventKey}|${x.revision ?? "new"}|${x.replacesUrl ?? ""}`;
       if (!/^https:\/\//i.test(x.url)) return false;
       if (!k || seen.has(k)) return false;
       seen.add(k);
       return true;
     })
-    .slice(0, 6);
+    .slice(0, limit);
 }
 export function actions(view) {
   const out = [];
@@ -54,7 +54,7 @@ export function actions(view) {
     const input = incident.safeParse({
       id: `market-${hash(x.url).slice(0, 16)}`,
       event: [x.headline, x.fact].join(" ").slice(0, 700),
-      url: x.url,
+      url: x.url.split("#")[0],
       day: x.date,
     });
     const payload = {

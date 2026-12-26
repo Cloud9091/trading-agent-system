@@ -70,3 +70,24 @@ export async function askJson(system, text, schema) {
     },
   };
 }
+
+// A direct quotation supports only that sentence. A model's own objections
+// are separate from a completed independent counter-review.
+export function companyReview(x, critic = null) {
+  const evidence = (x.evidence ?? []).map(({ url, proof }) => ({
+    url,
+    status: proof?.status ?? "unavailable",
+  }));
+  return {
+    symbol: x.symbol,
+    product: x.product,
+    scope: x.chain,
+    independent: !!critic,
+    objection: critic?.counter || x.counter,
+    invalid: x.invalid,
+    next: critic?.next || x.next,
+    missing: critic?.missing || x.question || "",
+    verified: evidence.filter((e) => e.status === "match"),
+    unresolved: evidence.filter((e) => e.status !== "match"),
+  };
+}

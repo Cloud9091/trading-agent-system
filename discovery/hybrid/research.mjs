@@ -1,8 +1,17 @@
 import { verify } from "./documents.mjs";
 import { candidates, checkCompany, checkSection } from "./finance.mjs";
-import { critique } from "./review.mjs";
+import { critique, companyReview } from "./review.mjs";
 import { search } from "./search.mjs";
 
+// First-pass discovery shares one market research result. No per-company model calls.
+export function discoveredFirms(rows) {
+  const unique = new Map();
+  for (const row of rows)
+    for (const firm of candidates([row])) {
+      if (!unique.has(firm.symbol)) unique.set(firm.symbol, firm);
+    }
+  return [...unique.values()];
+}
 export async function research(
   event,
   cut,
@@ -81,5 +90,23 @@ export async function research(
       gaps.push("독립 반론 응답 없음");
     }
   }
+  const first = rounds[0]?.answer;
+  if (first)
+    data.companies = firms.map((f) => {
+      const c = {
+        symbol: f.symbol,
+        product: f.keyword,
+        role: f.role,
+        chain: first.mechanism,
+        rotation: first.rotation,
+        growth: first.growth,
+        question: first.question,
+        counter: first.competing,
+        invalid: first.invalid,
+        next: data.critic?.answer.next,
+        evidence: claims.map(({ url, proof, observation }) => ({ url, proof, fact: observation })),
+      };
+      return { ...c, review: companyReview(c, data.critic?.answer) };
+    });
   return data;
 }

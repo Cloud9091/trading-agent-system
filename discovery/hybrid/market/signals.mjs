@@ -229,7 +229,18 @@ export function activeSignals(db) {
     .all("SELECT * FROM latest_signals ORDER BY observed DESC")
     .map((row) => ({ ...JSON.parse(row.body), id: row.id, observed: row.observed }));
   // Preserve the original observation and past briefings when triage changes.
+  const paths = db.all("SELECT * FROM paths");
   for (const x of active) {
+    if (!x.closed && !x.unconfirmed) {
+      const linked = new Set((x.links ?? []).map((l) => l.path));
+      x.links = [
+        ...(x.links ?? []),
+        ...paths
+          .filter((p) => !linked.has(p.id))
+          .map((p) => exposure(x, p))
+          .filter(Boolean),
+      ];
+    }
     if (x.source === "feed" && x.risk === 2 && surprise.test(x.title) && !urgent(x.title)) {
       x.risk = 1;
       x.note = "단독 수식어 · 관찰로 하향";
@@ -279,7 +290,7 @@ export function selectLeads(rows) {
     .filter((x) => x.incident && x.source !== "daily")
     .sort((a, b) => preferred(b) - preferred(a));
   for (const x of ranked) {
-    if (leads.some((y) => y.topic === x.topic || similar(x.title, y.title))) continue;
+    if (leads.some((y) => (y.topic === x.topic && !!topicOf(x.title)) || similar(x.title, y.title))) continue;
     leads.push(x);
   }
   return leads;

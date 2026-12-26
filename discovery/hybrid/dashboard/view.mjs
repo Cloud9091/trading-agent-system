@@ -11,6 +11,8 @@ import { card, esc as e, link } from "../report.mjs";
 import { hash, publish, read, root } from "../store.mjs";
 import { publicSections } from "./public.mjs";
 
+import { releaseFor } from "../memory/delivery.mjs";
+import { opportunities } from "./opportunities.mjs";
 const asset = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const css = asset("style.css");
 const script = asset("controls.js");
@@ -181,6 +183,7 @@ export function dashboard(
       : null;
   const lead = fresh?.answer.paths.find((x) => !["기각", "약화"].includes(x.change));
   const o = m?.opportunity;
+  const independent = !publicPage && m?.id ? releaseFor(db, m.id) : null;
   const quote = p ? p.market : m?.market.summary;
   const stale = quote && (quote.stale || quote.date !== et(now).slice(0, 10));
   const [alert, risk] = riskOverview(urgent[0], m, other);
@@ -202,8 +205,9 @@ export function dashboard(
  <section class="hero"><div class="heroGrid"><div><div class="eyebrow">${fresh ? "AI 종합 판단" : "AI 핵심 판단"} <time>${kst(fresh?.issued ?? m?.cut)} KST</time></div>
  <h2>${e(fresh?.answer.thesis || m?.thesis || "일일 시장 분석을 기다리고 있습니다.")}</h2>${go(fresh ? "expert" : "market", "판단 근거")}</div>${breadth(quote)}</div>
  ${tape(quote)}${quote ? `<small>시세 ${e(quote.date)} 거래일 · 전일 대비 · ${kst(quote.seen ?? p?.cut)} KST 수집${stale ? " · 시차 주의" : ""}</small>` : ""}</section>
+ ${independent ? opportunities(independent) : ""}
  <div class="highlights">
- <section class="callout"><div class="eyebrow">${icon("idea")} 투자 기회 <time>${o?.lead ? "AI 가설" : "탐색 후보"}</time></div>
+ <section class="callout"><div class="eyebrow">${icon("idea")} ${independent ? "산업 관찰" : "투자 기회"} <time>${o?.lead ? "AI 가설" : "탐색 후보"}</time></div>
  <h2>${e(lead?.sector || o?.lead || (leads[0] && subject(leads[0])) || "신규 후보 대기")}</h2>
  <p>${e(lead?.chain || o?.chain || leads[0]?.question || "확인된 신규 기회가 없습니다.")}</p>
  ${go(lead ? "expert" : "idea", "수혜 조건과 산업 조사")}</section>

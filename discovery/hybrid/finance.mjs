@@ -9,14 +9,16 @@ export function candidates(firms) {
   }
   return [...unique.values()].slice(0, 2);
 }
-export async function checkCompany(f, cut, online) {
+export async function checkCompany(f, cut, online, asOf) {
   const symbol = f.symbol;
   if (!/^[A-Z]{1,5}(?:[.-][A-Z])?$/.test(symbol)) throw Error("invalid ticker");
   try {
-    const data = await memo(["statements", symbol, cut], online, async () => {
+    const data = await memo(["statements", symbol, cut, ...(asOf ? [asOf] : [])], online, async () => {
       const config = await loadSettings(process.env, { paths: resolvePaths() });
       if (!config.tauricKey) throw Error("missing key");
-      const known_at = new Date(Math.min(Date.now(), Date.parse(`${cut}T23:59:59Z`))).toISOString();
+      const known_at = new Date(
+        Math.min(Date.now(), asOf ? Date.parse(asOf) : Infinity, Date.parse(`${cut}T23:59:59Z`)),
+      ).toISOString();
       const client = new TauricClient({ apiKey: config.tauricKey });
       const r = await client.statement(
         symbol,
@@ -48,7 +50,13 @@ export async function checkCompany(f, cut, online) {
       return { known_at, at: new Date().toISOString(), rows };
     });
     const values = numbers(data.rows, data.known_at);
-    return { ...f, values, at: data.at, status: values ? "ok" : "not-comparable" };
+    return {
+      ...f,
+      values,
+      ...(asOf ? { knownAt: data.known_at } : {}),
+      at: data.at,
+      status: values ? "ok" : "not-comparable",
+    };
   } catch (e) {
     return { ...f, values: null, status: e.kind ?? "unavailable" };
   }
