@@ -1,0 +1,66 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>스윙 전략 · 시장과 기회</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#192e3d;font:15px/1.55 system-ui,-apple-system,sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}main{max-width:1100px;margin:auto;padding:32px 24px}h1{font-size:clamp(26px,4vw,37px);letter-spacing:-1.5px;margin:7px 0}h2{font-size:19px;margin:0 0 10px}small,.note{color:#536578;font-size:13px}.eyebrow{color:#106c69;font-size:13px;letter-spacing:1px;font-weight:800}p{margin:5px 0}header,.flex,nav,.picker{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}article{background:#fff;padding:20px 22px;border:1px solid #dfe6ed;border-radius:14px;margin:15px 0}.cards,.pair{display:grid;gap:12px;grid-template-columns:repeat(5,1fr);margin:18px 0}.cards div{padding:12px 16px;background:#edf4f6;border-radius:9px}.cards b{font-size:23px;display:block;letter-spacing:-.6px}.pair{grid-template-columns:1fr 1fr;margin:12px 0}.pair article{margin:0}select,button{max-width:100%;background:#fff;border:1px solid #c5d1dc;padding:7px 11px;font:inherit;color:inherit;border-radius:8px;cursor:pointer}button:hover,button:focus-visible{background:#eff6f8}input[type=range]{width:100%;margin:8px 0;accent-color:#066e75;cursor:pointer}.legend{display:flex;gap:5px 13px;flex-wrap:wrap;font-size:13px;margin:8px 0}.tag:before{content:"";display:inline-block;background:var(--c);height:10px;width:10px;border-radius:2px;margin-right:5px}#chart{display:block;width:100%;height:245px;cursor:crosshair}b#stamp{font-size:19px}.picker{justify-content:start;margin-top:12px;gap:6px}.picker button{font-size:13px}details{padding:14px 0 0;margin-top:12px;border-top:1px solid #e3eaf1}summary{cursor:pointer;font-weight:600}a{color:#0a626b}span.pill{padding:3px 8px;background:#eef4f6;display:inline-block;border-radius:5px;margin:3px 4px 2px 0}footer{margin:14px 0}strong{color:#006d69}#factor,#after{margin:10px 0}#details{padding-top:4px}#factors{font-size:14px}#value{font-weight:650}#signal{margin:8px 0}
+@media(max-width:760px){main{padding:18px 12px}article{padding:16px 14px}.cards{grid-template-columns:1fr 1fr;gap:7px}.cards div{padding:8px 11px}.cards div:last-child{grid-column:1/-1}.cards b{font-size:20px}.pair{grid-template-columns:1fr}#chart{height:210px}.cards small{font-size:12px}select{font-size:14px}}
+</style><main><header><div class="eyebrow">미국 주식  /  스윙 전략 재시험</div><small>2024.12.25 – 2026.12.24 · 501거래일</small></header>
+<h1>언제 줄이고, 무엇을 놓쳤나</h1>
+<p>기존 후속주 10개를 5거래일마다 새로 골라 12개 묶음으로 운용했다. 아래에서 위험 대응만 바꿔 같은 시기를 비교할 수 있다.</p>
+<article><div class="flex"><h2>2년간의 기회와 손실</h2><select id="rule" aria-label="비중 조정 방법">
+<option value="hard">방어 때만 축소</option><option value="hold">시장 대응 없이 보유</option><option value="hardFixed">방어안과 평균 비중을 맞춘 현금 혼합</option><option value="market">주의부터 단계별 조정</option><option value="trend">50일선 기준 조정</option><option value="probe">방어 중 반등 시 일부 복귀</option><option value="hardLocal">방어와 반도체 별도 대응</option><option value="event">AI 사건으로 전체 조정</option><option value="combined">시장·AI 사건 중 더 낮은 한도</option></select></div>
+<div class="cards" id="stats"></div>
+<p id="note" class="note"></p>
+<details><summary>상승 기회와 하락 위험을 어떻게 셌나</summary><p>시점별로 다음 시가부터 21거래일을 본다. SPY가 3% 이상 오르고 중간에 3% 이상 밀리지 않은 115개 구간과, 종가가 한 번이라도 5% 이상 밀린 86개 구간에서 각 계좌의 평균 수익을 따로 냈다. 구간끼리 겹친다. 장중 저가는 반영하지 않았다. 직전 최고점 대비 5% 이상 조정은 전고점 회복까지 한 사건으로 묶어 4회다.</p></details>
+</article>
+<article><div class="flex"><h2>시장 국면과 계좌 추이</h2><small>처음 100 기준 · 아래 띠는 그날 장 마감 후 판단</small></div>
+<div id="lines" class="legend"></div><canvas id="chart" role="img" aria-label="선택한 계좌, 상시 보유, SPY의 누적 지수와 시장 국면, 선택 날짜"></canvas>
+<div class="legend" id="phases"></div>
+<input type="range" min="0" max="500" id="slider" aria-label="거래일 선택">
+<nav><div><button id="prev" aria-label="전날">←</button> <b id="stamp"></b> <button id="next" aria-label="다음 날">→</button></div><div id="value"></div></nav>
+<div class="picker"><small>시점 이동</small><button data-d="2025-01-27">딥시크 충격</button><button data-d="2025-02-19">첫 고점</button><button data-d="2025-04-08">4월 저점</button><button data-d="2025-05-05">5월 복귀</button><button data-d="2025-12-26">후속주 사례</button><button data-d="2026-03-30">3월 저점</button><button data-d="2026-12-15">12월 저점</button></div>
+</article>
+<section class="pair"><article><h2 id="phase"></h2><p id="factors"></p><p id="factor"></p><p id="signal"></p><p id="partial" class="note"></p></article>
+<article><h2 id="selected"></h2><div id="sectors"></div><p id="names"></p><small>종목 후보는 별도 선별했다. 두 섹터에 속할 필요는 없다. 괄호는 직전 21일 순위다.</small></article></section>
+<article><details id="details" style="margin:0;border:0"><summary>사후 결과 펼치기 · 판단에 사용하지 않은 이후 21거래일</summary><div id="after"></div></details></article>
+<footer class="note">편도 비용 0.2%, 다음 개장 시가 체결, 현금 이자 0%. 시장 상태는 종가 기준이고 주말 소식은 개장 전까지 달라질 수 있다. 과거 자료를 이용한 규칙 실험이다. <a href="report.md">분석 보고서</a> · <a href="candidates.csv">종목 기록</a> · <a href="episodes.csv">하락 사건</a></footer></main>
+<script>
+const {nav,a,stats,weeks}=/*DATA*/;
+const $=s=>document.getElementById(s),pct=(n,s=1)=>((s&&n>0)?'+':'')+(n*100).toFixed(2)+'%',wt=n=>Math.round(n*100)+'%';
+const phases={bull:['확산 상승','#178578'],heat:['상승·과열','#d69830'],mixed:['혼조','#a7b3bf'],fragile:['주의','#cc7147'],defense:['방어','#ab445d'],recover:['회복','#6674b5']};
+const sectors={XLK:'정보기술',XLU:'유틸리티',XLC:'통신',XLE:'에너지',XLY:'경기소비재',XLP:'필수소비재',XLB:'소재',XLI:'산업재',XLRE:'부동산',XLV:'헬스케어',XLF:'금융'};
+const guide={hard:'방어에 들어가면 20%로, 해제되면 100%로 조정한다. 첫 실험 뒤 추가한 비교안이다.',hold:'비중은 그대로 두고 보유 만기가 된 묶음만 교체한다. 첫 12개 묶음을 채우는 기간이 포함된다.',hardFixed:'평균 투자비중이 같아지도록 시작 자금을 사후에 현금과 상시 보유 계좌로 나눴다. 실제 신호로 쓸 수 없다.',market:'확산 상승과 상승·과열은 100%, 혼조 85%, 주의 55%, 방어 20%, 회복 70%로 조정한다.',trend:'SPY가 50일 평균을 넘으면 100%, 나머지는 20%로 조정한다.',probe:'방어 중 지수·시장 확산·변동성이 3일 전보다 개선되면 60%로 복귀한다. 충격이 재발하면 다시 줄인다.',hardLocal:'시장 방어 중에는 20%로 줄이고 AI 사건 경보가 완전히 풀리기 전에는 반도체 관련 보유분만 현금으로 둔다.',event:'이전 연구의 AI 사건 경보에 따라 전체 기업의 비중을 바꾼다.',combined:'시장 단계별 비중과 AI 사건 한도 중 더 낮은 비중을 모든 종목에 적용한다.'};
+let k='hard',i=0;const tag=([t,c])=>'<span class="tag" style="--c:'+c+'">'+t+'</span>';
+$('phases').innerHTML=Object.values(phases).map(tag).join('');
+$('lines').innerHTML=[['선택 계좌','#006e76'],['상시 보유','#798ba0'],['SPY 가격지수','#a58551']].map(tag).join('');
+function paint(){
+ const el=$('chart'),W=el.clientWidth,H=el.clientHeight,r=window.devicePixelRatio||1;el.width=W*r;el.height=H*r;
+ const c=el.getContext('2d');c.scale(r,r);
+ const curves=[a.map(z=>100*z.p/a[0].p),nav.hold.map(b=>b[0]),nav[k].map(b=>b[0])],arr=curves.flat(),lo=Math.floor(Math.min(...arr)/10)*10,hi=Math.ceil(Math.max(...arr)/10)*10;
+ const x=j=>34+(W-44)*j/500,y=v=>12+(H-65)*(hi-v)/(hi-lo);
+ c.font='11px system-ui';c.fillStyle='#5d7181';c.textAlign='right';
+ for(let v=lo;v<=hi;v+=20){c.fillText(v,28,y(v)+4);c.fillStyle='#e6edf0';c.fillRect(34,y(v),W-44,1);c.fillStyle='#5d7181'}
+ for(let j=0;j<=500;j++){c.fillStyle=phases[a[j].s][1];c.fillRect(x(j),H-41,(W-44)/500+.6,13)}
+ for(let j of [0,125,250,375,500]){c.fillStyle='#536578';c.textAlign=j===0?'left':j===500?'right':'center';c.fillText(a[j].d.slice(2,7).replace('-','.'),x(j),H-9)}
+ curves.forEach((arr,l)=>{c.strokeStyle=['#a58551','#798ba0','#006e76'][l];c.lineWidth=l==2?2.4:1.4;c.beginPath();arr.forEach((v,j)=>c.lineTo(x(j),y(v)));c.stroke()});
+ c.strokeStyle='#24384c';c.lineWidth=1;c.beginPath();c.moveTo(x(i),4);c.lineTo(x(i),H-25);c.stroke();c.beginPath();c.fillStyle='#006e76';c.arc(x(i),y(curves[2][i]),4,0,7);c.fill()
+}
+function show(j){
+ i=Math.max(0,Math.min(500,j));$('slider').value=i;
+ let v=a[i],w=weeks[v.w],b=nav[k][i];
+ $('stamp').textContent=v.d;$('value').textContent='계좌 '+b[0].toFixed(1)+'  ·  주식 '+wt(b[1])+'  ·  SPY '+(v.p*100/a[0].p).toFixed(1);
+ $('phase').textContent='시장 판단  ·  '+phases[v.s][0];
+ $('factors').textContent='SPY 50일선 대비 '+pct(v.ma)+'  ·  VIX '+v.v.toFixed(2)+'  ·  보조 지수 '+v.n+'/3개가 50일선 위';
+ $('factor').textContent=v.f.join(' · ')||'추가 경고 신호 없음';
+ $('signal').textContent=k==='hardFixed'?'사후 비교용 현금 혼합':'다음 시가 기준 목표 '+wt(v.t[k])+(k==='hardLocal'&&v.e<1?'에서 반도체 제외':'');
+ $('partial').textContent='실제 비중은 묶음 편입 시점과 주가 변화에 따라 달라진다. 마지막 날 신호는 미체결이다.';
+ $('selected').textContent='후보 선정  ·  '+w.day;
+ $('sectors').innerHTML=w.s.map(([s,r])=>'<span class="pill">'+sectors[s]+' ('+r+'위)</span>').join('');
+ $('names').textContent=w.lst.join(' · ');
+ $('after').textContent=(v.tail?v.d+' 다음 시가부터 SPY 수익 '+pct(v.tail[0])+', 최저 종가 기준 '+pct(v.tail[1])+' (시가 대비). ':'이 날짜 이후 시장 관측이 21거래일 미만이다. ')+(w.res?w.day+' 후보를 '+w.until+'까지 채점했다. '+w.res.map(([s,h,n])=>sectors[s]+' '+pct(n)+' · '+(h?'확산 충족':'미충족')).join(' / ')+'. 기존 상위 20% 밖에서 새로 강해진 종목은 '+(w.winners.join(', ')||'없음')+'.':'후보 채점 기간이 끝나지 않았다.');
+ paint()
+}
+function refresh(){k=$('rule').value;$('stats').innerHTML=stats[k].map((v,j)=>'<div><small>'+['평균 투자비중','상승 기회 평균','하락 위험 평균','최대낙폭','누적 수익'][j]+'</small><b>'+pct(v,j>0)+'</b></div>').join('');$('note').textContent=guide[k];show(i)}
+$('slider').oninput=e=>show(+e.target.value);$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);
+$('rule').onchange=refresh;document.querySelectorAll('[data-d]').forEach(el=>el.onclick=()=>show(a.findIndex(z=>z.d===el.dataset.d)));
+$('chart').onclick=e=>show(Math.round(500*(e.offsetX-34)/($('chart').clientWidth-44)));
+window.addEventListener('resize',paint);i=a.findIndex(v=>v.d==='2025-04-08');refresh()
+</script></html>
