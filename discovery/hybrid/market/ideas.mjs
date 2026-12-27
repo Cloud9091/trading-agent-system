@@ -29,10 +29,23 @@ export function classifyIdeas(rows, docs = [], cutoff, comparisons = []) {
       product: raw.product.trim(),
       refs: raw.refs ?? [],
     };
+    // Financing and supply-overhang catalysts may be issuer-wide, with no product.
+    // Do not invent a search keyword or allow an unassigned order to qualify.
+    x.basis = x.product ? "product" : "issuer";
+    const issuerCase =
+      !x.product &&
+      ["event", "company"].includes(x.scope) &&
+      !!x.trigger?.trim() &&
+      !!x.invalid?.trim() &&
+      !!x.reason?.trim();
     x.id = identity(x);
     if (
       x.role === "candidate" &&
-      (!ticker(x.symbol) || !x.product || !x.capture.trim() || !x.surprise.trim() || !x.eventId)
+      (!ticker(x.symbol) ||
+        (!x.product && !issuerCase) ||
+        !x.capture.trim() ||
+        !x.surprise.trim() ||
+        !x.eventId)
     ) {
       x.role = "lead";
       x.reason = "기업·제품·변화 연결 확인 대기";
@@ -133,7 +146,7 @@ export function representative(packet) {
   const x = packet.primary;
   if (!x) return null;
   return {
-    lead: x.symbol + " · " + x.product,
+    lead: x.symbol + " · " + (x.product || "기업 전체"),
     chain: x.capture,
     rotation: x.trigger,
     growth:

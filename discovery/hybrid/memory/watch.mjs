@@ -53,6 +53,8 @@ export function seed(db, run, key) {
               verdict: item.reason,
             }
           : common;
+        // Issuer-wide theses remain in idea_choices and idea_outcomes. This legacy
+        // product-only monitor must never run a filing search for an empty keyword.
         if (!f.keyword.trim()) continue;
         const issuer = f.values?.current.cik ?? f.symbol;
         const id = hash([c.event.url, issuer, normalize(f.keyword)]);

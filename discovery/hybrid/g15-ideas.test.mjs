@@ -288,3 +288,24 @@ test("headline-only market decisions stay unverified and escape user-visible str
   assert.doesNotMatch(ideaSummary(result), /<script>/);
   assert.throws(() => evaluatePublic({ ...payload, receipt: { at: "2001-01-01" } }));
 });
+test("issuer catalysts survive without a product name, but generic events and unnamed orders do not", () => {
+  for (const scope of ["company", "event"]) {
+    const x = make(
+      item("ZZZ", { scope, product: "", trigger: "follow next release", invalid: "deal reopens" }),
+    );
+    assert.equal(x.primary.basis, "issuer");
+    assert.equal(x.primary.product, "");
+    assert.match(representative(x).lead, /기업 전체/);
+    assert.equal(make(item("ZZZ", { scope, product: "", invalid: "" })).primary, null);
+  }
+  for (const scope of ["product", "transaction", "industry"])
+    assert.equal(make(item("ZZZ", { scope, product: "" })).primary, null);
+});
+test("issuer-level and product-level catalysts retain independent ledger identities", () => {
+  const p = make(item("CCC", { scope: "company", product: "" }), item("CCC"));
+  const db = journal(":memory:", 7);
+  saveDecision(db, p, { source: "research", cut, recorded: later, input: "issuer-case" });
+  assert.equal(db.get("select count(*) n from idea_choices where role='candidate'").n, 2);
+  assert.equal(db.get("select count(*) n from idea_outcomes").n, 10);
+  db.close();
+});

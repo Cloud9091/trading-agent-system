@@ -106,7 +106,7 @@ export function ideaSummary(packet) {
   if (!packet) return "";
   const item = (
     x,
-  ) => `<li><b>${esc(x.symbol || "미정")} · ${esc(x.product)}</b>　${esc(x.capture || x.reason)}
+  ) => `<li><b>${esc(x.symbol || "미정")} · ${esc(x.product || "기업 전체")}</b>　${esc(x.capture || x.reason)}
  <p>${esc(x.before)} → ${esc(x.surprise)}　${esc(x.remaining)}</p>
  <small>확인　${esc(x.trigger)} ${esc(x.due)} · 반증　${esc(x.invalid)}</small>
  <small>근거　${esc({ transaction: "거래 확인", attributed: "기업 연결 대조", eventOnly: "사건 문구만 확인", unverified: "미확인 가설" }[x.verification.status])}

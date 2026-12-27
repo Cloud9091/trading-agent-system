@@ -8,7 +8,7 @@ export function assessEvidence(idea, documents, cutoff) {
     if (doc.knownAt && !(Date.parse(doc.knownAt) <= Date.parse(cutoff))) continue;
     const scoped =
       doc.subject === idea.symbol && doc.product === idea.product && doc.horizon === idea.horizon;
-    if (doc.subject && !scoped) continue;
+    if (doc.subject && (!scoped || (!idea.product && doc.scope !== "company"))) continue;
     const match = doc.proof?.status === "match";
     evidence.push({
       url: doc.url,

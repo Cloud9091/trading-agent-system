@@ -223,4 +223,4 @@ for (const version of ["G1.3", "G1.4", "비교만", "G1.5"]) {
   }
 }
 console.table(summary);
-writeFileSync(dir + "scores.json", JSON.stringify({ summary, runs, diag, checks }, null, 2));
+writeFileSync(dir + "post-fix.json", JSON.stringify({ summary, runs, diag, checks }, null, 2));
