@@ -56,8 +56,8 @@ function recordPulse(db, now) {
     gaps: p.gaps,
     session: p.market?.date,
     priceFresh:
-      priorSessionQuote(p.sessions?.US, p.market, now) ||
-      (!!p.market?.indices.length && !p.market.stale && p.market.date === et(now).slice(0, 10)),
+      priorSessionQuote(p.sessions?.US, p.market, p.cut) ||
+      (!!p.market?.indices.length && !p.market.stale && p.market.date === et(p.cut).slice(0, 10)),
     leads: p.leads.map((x) => x.id),
     reviews: p.jobs,
     waiting: p.calendar.filter((x) => x.status === "발표 확인 대기").map((x) => x.key),

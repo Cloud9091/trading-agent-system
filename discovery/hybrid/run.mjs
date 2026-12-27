@@ -1,4 +1,5 @@
-import {execution,isolate} from "./runtime/execution.mjs";
+import { saveResearch, markDelivery } from "./memory/ideas.mjs";
+import { execution, isolate } from "./runtime/execution.mjs";
 isolate();
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -49,6 +50,7 @@ async function main() {
         (c) =>
           c.cut === cut &&
           hash(c.event) === hash(x) &&
+          !!c.selection === execution.roles &&
           c.critic &&
           sameExperiment(c.critic.receipt) &&
           c.rounds.every((r) => sameExperiment(r.receipt)),
@@ -69,20 +71,27 @@ async function main() {
         result.gaps,
       );
     }
-    if (previous && hash(previous.cases) === hash(cases)) {
+    if (previous && hash(previous.cases) === hash(cases) && !execution.roles) {
       console.log("unchanged", fileURLToPath(new URL("report.html", root)));
       return;
     }
-    run = { created: new Date().toISOString(), cases };
+    run =
+      previous && hash(previous.cases) === hash(cases)
+        ? previous
+        : { created: new Date().toISOString(), cases };
     key = hash(run);
-    keep(`runs/${key}.json`, run);
+    if (run !== previous) keep(`runs/${key}.json`, run);
   }
 
+  const decisions = online
+    ? run.cases.filter((c) => c.selection).map((c) => saveResearch(db, c, run.created))
+    : [];
   const html = render(run, key);
   publish(`runs/${key}.html`, html);
   const good = run.cases.some((c) => c.rounds.length);
   if (good && (online || replay)) {
     publish("report.html", html);
+    for (const id of decisions) markDelivery(db, id, "local-research", new Date().toISOString(), html);
     if (!replay) {
       seed(db, run, key);
       publish("CURRENT", key);

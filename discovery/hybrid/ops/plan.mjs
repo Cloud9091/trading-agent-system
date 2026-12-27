@@ -88,6 +88,15 @@ export function optionalBudget(db, now, { estimate, reserve = 0 }) {
     return "예상 사용량 없음";
   return state.total + estimate + reserve > cap ? "운영 예산 우선" : "";
 }
+export function optionalEstimate(db, now, kind, reserve) {
+  const history = db.all(
+    "SELECT usage FROM calls WHERE kind=? AND status='ok' AND day<=? ORDER BY started DESC LIMIT 5",
+    kind,
+    now.slice(0, 10),
+  );
+  const estimate = Math.max(0, ...history.map((r) => JSON.parse(r.usage)?.tokens ?? 0));
+  return { estimate, reserve, hold: optionalBudget(db, now, { estimate, reserve }) };
+}
 export function budget(db, now) {
   const rows = db.all("SELECT kind,status,usage FROM calls WHERE day=?", now.slice(0, 10));
   const total = rows.reduce((s, x) => s + (JSON.parse(x.usage)?.tokens ?? 0), 0);

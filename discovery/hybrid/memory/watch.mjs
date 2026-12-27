@@ -27,10 +27,32 @@ export function seed(db, run, key) {
   let count = 0;
   db.tx(() => {
     for (const c of run.cases) {
-      const a = c.rounds[0]?.answer,
-        r = c.critic?.answer;
-      if (!a || !r) continue;
+      const first = c.rounds[0]?.answer,
+        common = c.critic?.answer;
+      if (!first || (!c.selection && !common)) continue;
       for (const f of c.firms) {
+        const item = c.selection?.candidates.find(
+          (x) => x.id === f.ideaId && x.symbol === f.symbol && x.product === f.keyword,
+        );
+        if (c.selection && !item) continue;
+        const a = item
+          ? {
+              thesis: item.capture,
+              question: item.trigger,
+              rotation: item.remaining,
+              invalid: item.invalid,
+              growth:
+                c.selection.growth.find((x) => x.symbol === f.symbol && x.product === f.keyword)?.capture ??
+                "별도 가설 없음",
+            }
+          : first;
+        const r = item
+          ? {
+              counter: item.review?.counter ?? "기업 반론 미검토",
+              next: item.review?.next || item.trigger,
+              verdict: item.reason,
+            }
+          : common;
         if (!f.keyword.trim()) continue;
         const issuer = f.values?.current.cik ?? f.symbol;
         const id = hash([c.event.url, issuer, normalize(f.keyword)]);

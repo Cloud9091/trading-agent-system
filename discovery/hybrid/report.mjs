@@ -84,6 +84,7 @@ export function card(c, index) {
  <small class="no">${esc(caution)}</small><p>${link(e.url, e.day)}　${esc(e.event)}</p>
  <small>탐색 가설 · 계약 수치와 공급 관계는 원문 대조 항목에서 확인된 범위만 근거로 삼습니다.</small><dl>${line("첫 가설", a?.thesis)}${line("전파 경로", a?.mechanism)}${line("새 질문", a?.question)}${line("질문의 이유", why)}${line("후속 조사", change)}${line("재무 확인", profitable.length ? `${profitable.join(", ")} 전사 분기 순이익이 흑자로 전환됐습니다.` : null)}</dl>
  <aside><dl>${line("반대 설명", r?.counter || a?.competing)}${line("남은 공백", r?.missing)}${line("다음 확인", r?.next)}${line("1~3개월", (b || a)?.rotation.replace(/^1~3개월\s*(내|간)?\s*/, ""))}${line("3~12개월", (b || a)?.growth.replace(/^3~12개월\s*(내|간)?\s*/, ""))}${line("기각 조건", (b || a)?.invalid)}</dl></aside>
+ ${ideaSummary(c.selection)}
  ${firms.length ? `<h3>기업 후보와 전사 실적</h3><small>역할은 조사 가설입니다. 전사 실적만으로 특정 제품의 이익 기여를 알 수 없습니다.</small><ul>${firms.map(company).join("")}</ul>` : ""}
  <h3>원문 대조　${found.length} / ${claims.length}</h3>
  <small>독립 검토자는 같은 자료로 반론을 작성했습니다. 별도 출처를 추가하지 않았습니다.</small>
@@ -99,4 +100,20 @@ export function render(run, key) {
  <p>사건 이후 공개된 자료를 포함한 사후 조사입니다. 추적은 산업 가설에 대한 판단입니다. 주가 반영도와 매매 시점은 평가하지 않았습니다.</p>
  <main>${run.cases.map(card).join("")}</main>
  <footer>원문에서 짧은 인용의 위치만 대조했습니다.　기록 ${esc(key.slice(0, 14))}</footer></html>`;
+}
+
+export function ideaSummary(packet) {
+  if (!packet) return "";
+  const item = (
+    x,
+  ) => `<li><b>${esc(x.symbol || "미정")} · ${esc(x.product)}</b>　${esc(x.capture || x.reason)}
+ <p>${esc(x.before)} → ${esc(x.surprise)}　${esc(x.remaining)}</p>
+ <small>확인　${esc(x.trigger)} ${esc(x.due)} · 반증　${esc(x.invalid)}</small>
+ <small>근거　${esc({ transaction: "거래 확인", attributed: "기업 연결 대조", eventOnly: "사건 문구만 확인", unverified: "미확인 가설" }[x.verification.status])}
+ · 반론　${esc(x.review?.counter || "기업별 미검토")}</small></li>`;
+  const related = packet.ideas.filter((x) => x.role !== "candidate");
+  return `<article><header>기업별 판단</header><h3>단기 후보 ${packet.candidates.length}곳</h3>
+ ${packet.candidates.length ? `<ul>${packet.candidates.map(item).join("")}</ul>` : "<p>추가 근거를 기다립니다.</p>"}
+ ${packet.growth.length ? `<details><summary>장기 가설 ${packet.growth.length}건</summary><ul>${packet.growth.map(item).join("")}</ul></details>` : ""}
+ ${related.length ? `<details><summary>대안과 미선정 이유 ${related.length}건</summary><ul>${related.map((x) => `<li>${esc(x.symbol)} · ${esc({ comparisonOnly: "비교 전용", lead: "추가 조사", rejected: "제외" }[x.role])}　${esc(x.reason)}</li>`).join("")}</ul></details>` : ""}</article>`;
 }

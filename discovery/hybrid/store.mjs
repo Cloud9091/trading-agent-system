@@ -5,7 +5,7 @@ import { selection } from "./runtime/config.mjs";
 import { prepare } from "./runtime/provider.mjs";
 export const hash = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
-import {execution, localPath} from "./runtime/execution.mjs";
+import { execution, localPath } from "./runtime/execution.mjs";
 export const root = execution.root;
 export function read(path) {
   const url = localPath(path);
@@ -44,6 +44,11 @@ export async function memo(key, online, produce) {
     return old;
   }
   if (!online || !execution.allowNetwork) throw Error(`not cached: ${key[0]}`);
+  if (tracked && account.optional) {
+    const { optionalEstimate } = await import("./ops/plan.mjs");
+    const { hold } = optionalEstimate(account.db, new Date().toISOString(), key[0], account.reserve);
+    if (hold) throw Error("optional hold · " + hold);
+  }
   if (billable) await prepare();
   if (tracked) account.db.charge(path, key[0], account.task);
   const result = await produce();

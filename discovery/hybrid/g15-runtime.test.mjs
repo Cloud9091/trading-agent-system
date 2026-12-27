@@ -84,3 +84,10 @@ test("holiday closing quote is valid for the pulse and operating status", () => 
   );
   db.close();
 });
+test("invalid schedule entry points do not access launch agents", async () => {
+  const { spawnSync } = await import("node:child_process");
+  for (const path of ["discovery/hybrid/schedule.py", "radar/schedule.py"]) {
+    const run = spawnSync("python3", ["-B", path, "preview"], { encoding: "utf8" });
+    assert.equal(run.status, 0, run.stderr);
+  }
+});

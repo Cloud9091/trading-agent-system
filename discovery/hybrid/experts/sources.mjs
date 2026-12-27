@@ -283,6 +283,8 @@ export async function collectSources(
   const cut = new Date().toISOString();
   const mode = config.x?.mode ?? "chrome";
   const xSources = activeSources(config).filter((k) => k.startsWith("x:"));
+  if (!process.env.NODE_TEST_CONTEXT && config.sources.length)
+    throw Error("No personal sources in the G1.5 lab");
   const others = onlyX ? [] : config.sources.filter((k) => !k.startsWith("x:"));
   const imports = mode === "file" ? [...others, ...xSources] : others;
   const withX = xSources.length > 0 && mode === "chrome";

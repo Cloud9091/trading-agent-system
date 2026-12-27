@@ -151,7 +151,9 @@ export async function hosted(
   return {
     answer,
     receipt: {
-      model: data.model ?? model, searchLimit:web?maxSearches:0, searchControl:!web?"disabled":isClaude?"provider":"observed",
+      model: data.model ?? model,
+      searchLimit: web ? maxSearches : 0,
+      searchControl: !web ? "disabled" : isClaude ? "provider" : "observed",
       searches,
       usage,
       tools: searched ? ["web_search"] : [],

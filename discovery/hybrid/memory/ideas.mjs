@@ -1,0 +1,81 @@
+import { hash } from "../store.mjs";
+export function saveDecision(db, packet, { source, cut, recorded, input, receipt, strategy = "g15-l1" }) {
+  if (!(Date.parse(recorded) >= Date.parse(cut))) throw Error("invalid decision clock");
+  const inputKey = hash(input),
+    run = hash([source, strategy, inputKey]);
+  const write = () => {
+    const fresh = db.run(
+      "INSERT OR IGNORE INTO idea_runs VALUES(?,?,?,?,?,?,?)",
+      run,
+      source,
+      strategy,
+      inputKey,
+      cut,
+      recorded,
+      JSON.stringify(receipt ?? {}),
+    ).changes;
+    if (!fresh) return run;
+    for (const x of packet.ideas) {
+      db.run(
+        "INSERT INTO idea_choices VALUES(?,?,?,?,?,?,?,?)",
+        run,
+        x.id,
+        x.symbol,
+        x.product,
+        x.horizon,
+        x.role,
+        x.reason,
+        JSON.stringify({ ...x, comparison: packet.comparisons.find((c) => c.id === x.id) }),
+      );
+      for (const e of x.verification.evidence)
+        db.run("INSERT OR IGNORE INTO idea_refs VALUES(?,?,?,?)", run, x.id, hash(e), JSON.stringify(e));
+    }
+    schedule(db, run, "internal", recorded);
+    return run;
+  };
+  return db.tx(write);
+}
+function schedule(db, run, basis, at) {
+  for (const n of [5, 21, 63, 126, 252])
+    db.run(
+      `INSERT OR IGNORE INTO idea_outcomes(run,identity,basis,sessions,start)
+ SELECT run,identity,?,?,? FROM idea_choices WHERE run=? AND role='candidate'`,
+      basis,
+      n,
+      at,
+      run,
+    );
+}
+export function markDelivery(db, run, channel, at, html) {
+  if (!html?.trim()) throw Error("empty delivery");
+  return db.tx(() => {
+    const row = db.get("SELECT recorded FROM idea_runs WHERE id=?", run);
+    if (!row || !(Date.parse(at) >= Date.parse(row.recorded))) throw Error("invalid delivery clock");
+    if (db.run("INSERT OR IGNORE INTO idea_delivery VALUES(?,?,?,?)", run, channel, at, hash(html)).changes)
+      schedule(db, run, channel, at);
+  });
+}
+
+export function saveResearch(db, c, recorded) {
+  return saveDecision(db, c.selection, {
+    source: "research",
+    cut: c.cut,
+    recorded,
+    input: [
+      c.event,
+      c.cut,
+      c.rounds.map((x) => [x.answer, x.receipt.experiment, x.receipt.at]),
+      c.critic?.answer,
+    ],
+    receipt: { rounds: c.rounds.map((r) => r.receipt), review: c.critic?.receipt, gaps: c.gaps },
+  });
+}
+export function saveMarket(db, view) {
+  return saveDecision(db, view.selection, {
+    source: "market",
+    cut: view.cut,
+    recorded: view.recorded,
+    input: view.id,
+    receipt: view.receipt,
+  });
+}

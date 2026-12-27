@@ -1,3 +1,4 @@
+import { ideaSummary } from "../report.mjs";
 import { esc as e, link, serviceName } from "../report.mjs";
 import { et, move } from "./prices.mjs";
 
@@ -118,6 +119,7 @@ export function render(v, live = false) {
  <main><div>
  <article><header>시장 전제 · 검색 기반 해석</header><dl>${row("기대", v.expectation)}${row("우려", v.concern)}${row("다른 설명", v.alternative)}${row("직전 판단", v.previous)}</dl>
  <small>뉴스와 아래 지표는 서로 다른 경로에서 수집했습니다. 발표 시각이나 원문을 확인하지 못한 항목은 조사 단서입니다.</small></article>
+ ${ideaSummary(v.selection)}
  ${o?.lead ? `<article class="idea"><header>다음 수요를 찾는 가설</header><h2>${e(o.lead)}</h2><p>${e(o.chain)}</p><dl>${row("1~3개월", o.rotation)}${row("3~12개월", o.growth)}${row("반증", o.invalid)}</dl>${link(o.sourceUrl, "관련 보도")}<small>사업 가설 · 실제 수주, 주가 선반영, 매매 적격 미판정</small></article>` : ""}
  <article>${releases(v)}</article><article><h2>무엇이 바뀌었나</h2><small>보도와 해석을 구분했습니다. 일봉은 해당 구간의 움직임이며 발표 단독 효과를 뜻하지 않습니다.</small>${v.news.map(eventCard).join("")}</article>
  <article>${headlines(v)}</article></div>

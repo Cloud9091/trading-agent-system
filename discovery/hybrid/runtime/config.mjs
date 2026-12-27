@@ -1,3 +1,4 @@
+import { execution, fixtureBase } from "./execution.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { isAbsolute } from "node:path";
@@ -9,7 +10,9 @@ const hosts = { claude: "anthropic", gemini: "google" };
 // Each scheduled job is a fresh process. Pin one selection for all calls in a comparison.
 let selected;
 export function selection() {
-  selected ??= readSelection();
+  selected ??= readSelection(
+    fixtureBase ? process.env : { ...process.env, TRADINGAGENTS_HOME: execution.home },
+  );
   return selected;
 }
 

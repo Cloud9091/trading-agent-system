@@ -1,3 +1,4 @@
+import { execution } from "./execution.mjs";
 import { loadSettings } from "../../../dist/config/index.js";
 import { invoke as codex } from "./codex.mjs";
 import { selection } from "./config.mjs";
@@ -15,6 +16,7 @@ export async function prepare() {
 }
 
 export async function invoke(prompt, schema, options = {}) {
+  if (!execution.allowNetwork) throw Error("offline shadow");
   const config = selection();
   const { provider, host, model, experiment } = config;
   const result = host

@@ -9,7 +9,9 @@ const profile = fileURLToPath(new URL("experts/x-chrome/", root));
 export const accountMenu =
   '[data-testid="SideNav_AccountSwitcher_Button"], a[data-testid="AppTabBar_Home_Link"]';
 
+import { execution } from "../runtime/execution.mjs";
 export async function openXProfile() {
+  if (!execution.collectPrivate) throw Error("No private profiles in this development copy");
   mkdirSync(profile, { recursive: true, mode: 0o700 });
   return chromium.launchPersistentContext(profile, {
     channel: "chrome",

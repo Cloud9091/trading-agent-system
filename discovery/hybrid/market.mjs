@@ -1,4 +1,5 @@
-import {execution,isolate} from "./runtime/execution.mjs";
+import { saveMarket, markDelivery } from "./memory/ideas.mjs";
+import { execution, isolate } from "./runtime/execution.mjs";
 isolate();
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -55,6 +56,7 @@ try {
     fresh = true;
   }
   if (!view) throw Error("No saved briefing. Run market.mjs --online first.");
+  const decision = view.selection && saveMarket(db, view);
   const html = render(view, existsSync(new URL("pulse.html", root)));
   // Materialize only P1 inputs. Review and risk requests remain private records.
   for (const task of db.all(
@@ -82,6 +84,7 @@ try {
     view.macro?.rows.length,
   );
   console.log(fileURLToPath(url));
+  if (decision) markDelivery(db, decision, "local-market", new Date().toISOString(), html);
   if (fresh) refreshDashboard(db);
 } finally {
   db.close();

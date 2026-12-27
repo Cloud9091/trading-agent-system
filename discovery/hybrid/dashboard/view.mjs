@@ -1,3 +1,4 @@
+import {ideaSummary} from "../report.mjs"
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { priorSessionQuote } from "../../../scripts/toss/calendar.mjs";
@@ -207,6 +208,7 @@ export function dashboard(
  <section class="hero"><div class="heroGrid"><div><div class="eyebrow">${fresh ? "AI 종합 판단" : "AI 핵심 판단"} <time>${kst(fresh?.issued ?? m?.cut)} KST</time></div>
  <h2>${e(fresh?.answer.thesis || m?.thesis || "일일 시장 분석을 기다리고 있습니다.")}</h2>${go(fresh ? "expert" : "market", "판단 근거")}</div>${breadth(quote)}</div>
  ${tape(quote)}${quote ? `<small>시세 ${e(quote.date)} 거래일 · 전일 대비 · ${kst(quote.seen ?? p?.cut)} KST 수집${stale ? " · 시차 주의" : ""}</small>` : ""}</section>
+ ${publicPage ? "" : ideaSummary(m?.selection)}
  <div class="highlights">
  <section class="callout"><div class="eyebrow">${icon("idea")} 투자 기회 <time>${o?.lead ? "AI 가설" : "탐색 후보"}</time></div>
  <h2>${e(lead?.sector || o?.lead || (leads[0] && subject(leads[0])) || "신규 후보 대기")}</h2>

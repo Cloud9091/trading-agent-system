@@ -1,7 +1,8 @@
 import { fileURLToPath } from "node:url";
-import { realpathSync, existsSync } from "node:fs";
+import { realpathSync, existsSync, lstatSync } from "node:fs";
 import { dirname, resolve, relative, isAbsolute } from "node:path";
 
+export const fixtureBase = process.env.NODE_TEST_CONTEXT ? realpathSync(process.env.TMPDIR || "/tmp") : null;
 export function resolveExecution(mode = "compatible") {
   if (!["compatible", "shadow", "test"].includes(mode)) throw Error("Unknown G1.5 mode");
   const root = new URL("../../../evaluation/g15/" + mode + "/", import.meta.url);
@@ -20,6 +21,7 @@ export function resolveExecution(mode = "compatible") {
 }
 export const execution = resolveExecution(process.env.G15_MODE);
 export function isolate() {
+  checkDatabase(execution.home);
   process.env.TRADINGAGENTS_HOME = execution.home;
   if (!execution.allowNetwork && process.argv.includes("--online")) throw Error("Offline comparison only");
   if (process.env.TRADING_PILOT_JOB) throw Error("No system jobs in development");
@@ -27,20 +29,21 @@ export function isolate() {
 export function localPath(name) {
   const out = new URL(name, execution.root);
   if (!out.href.startsWith(execution.root.href)) throw Error("nonlocal state path");
+  checkDatabase(out);
   return out;
 }
 export function checkDatabase(file) {
   if (file === ":memory:") return;
   const path = resolve(file instanceof URL ? fileURLToPath(file) : file);
   let existing = path;
-  while (!existsSync(existing)) existing = dirname(existing);
+  while (!existsSync(existing)) {
+    if (lstatSync(existing, { throwIfNoEntry: false })?.isSymbolicLink()) throw Error("redirected path");
+    existing = dirname(existing);
+  }
   const real = resolve(realpathSync(existing), relative(existing, path));
-  const allowed = [
-    fileURLToPath(new URL("../../../evaluation/g15/", import.meta.url)),
-    realpathSync("/private/tmp"),
-  ];
+  const allowed = [fileURLToPath(new URL("../../../evaluation/g15/", import.meta.url))];
   // Temporary fixture files are allowed by the test runner only.
-  if (process.env.NODE_TEST_CONTEXT) allowed.push(realpathSync(process.env.TMPDIR || "/tmp"));
+  if (fixtureBase) allowed.push(fixtureBase);
   if (
     !allowed.some((base) => {
       const rel = relative(base, real);

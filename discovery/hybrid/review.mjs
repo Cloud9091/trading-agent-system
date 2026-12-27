@@ -1,6 +1,6 @@
 import { loadSettings, resolvePaths } from "../../dist/config/index.js";
 import { providerOf } from "../../dist/models/providers.js";
-import { review } from "./contracts.ts";
+import { review, companyReview } from "./contracts.ts";
 import { selection } from "./runtime/config.mjs";
 import { invoke } from "./runtime/provider.mjs";
 import { memo } from "./store.mjs";
@@ -19,9 +19,23 @@ export function packet({ event, cut, rounds, claims, firms }) {
   };
 }
 export async function critique(data, online) {
-  const text = JSON.stringify(packet(data));
-  return memo(["counter", system, text], online, async () => {
-    return askJson(system, text, review);
+  const input = packet(data);
+  if (data.selection)
+    input.hypotheses = data.selection.ideas.map(({ id, symbol, product, horizon, capture, refs }) => ({
+      id,
+      symbol,
+      product,
+      horizon,
+      capture,
+      refs,
+    }));
+  const text = JSON.stringify(input);
+  const instruction = data.selection
+    ? system +
+      " 추가로 checks 배열을 포함한다. 실제 검토한 가설만 {id, counter, next, evidence:[{url,quote,scope}]}에 적는다. id는 입력의 가설 ID, scope는 company 또는 product 또는 transaction. 발췌문 자체에서 그 기업과 제품 귀속이 확인될 때만 url과 quote를 원문 그대로 넣는다. 그 외 evidence는 빈 배열."
+    : system;
+  return memo(["counter", instruction, text], online, async () => {
+    return askJson(instruction, text, data.selection ? companyReview : review);
   });
 }
 export async function askJson(system, text, schema) {

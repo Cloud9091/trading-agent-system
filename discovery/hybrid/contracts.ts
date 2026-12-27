@@ -58,12 +58,37 @@ export function prompt(x: Event, cut: string, prior?: Findings) {
 }
 
 export const idea = z.strictObject({
-  symbol: line, product: line, sourceUrl: line,
-  horizon: z.enum(["rotation","growth"]),
-  role: z.enum(["candidate","comparisonOnly","lead","rejected"]),
-  before: line, surprise: line, capture: line, remaining: line,
-  trigger: line, due: line, invalid: line, rival: line, reason: line,
-  scope: z.enum(["event","industry","company","product","transaction"]),
+  symbol: line,
+  product: line,
+  sourceUrl: line,
+  horizon: z.enum(["rotation", "growth"]),
+  role: z.enum(["candidate", "comparisonOnly", "lead", "rejected"]),
+  before: line,
+  surprise: line,
+  capture: line,
+  remaining: line,
+  trigger: line,
+  due: line,
+  invalid: line,
+  rival: line,
+  reason: line,
+  scope: z.enum(["event", "industry", "company", "product", "transaction"]),
   refs: z.array(line),
 });
-export const attributed = findings.extend({ideas:z.array(idea)});
+export const attributed = findings.extend({ ideas: z.array(idea) });
+export const companyReview = review.extend({
+  checks: z.array(
+    z.strictObject({
+      id: line,
+      counter: line,
+      next: line,
+      evidence: z.array(
+        z.strictObject({
+          url: line,
+          quote: line,
+          scope: z.enum(["company", "product", "transaction"]),
+        }),
+      ),
+    }),
+  ),
+});

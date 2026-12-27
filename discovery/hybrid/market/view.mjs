@@ -1,3 +1,4 @@
+import { fromScan, representative } from "./ideas.mjs";
 import { z } from "zod";
 import { incident } from "../contracts.ts";
 import { domains, verify } from "../documents.mjs";
@@ -57,13 +58,25 @@ export function actions(view) {
       url: x.url,
       day: x.date,
     });
+    const follow = view.selection?.followups.find((q) =>
+      view.selection.ideas.some((i) => i.id === q.idea && i.sourceUrl === x.url),
+    );
     const payload = {
+      ...(follow ? { followup: follow } : {}),
       eventKey: x.eventKey,
       reason: x.impact,
       source: x.url,
-      symbols: x.symbols,
+      symbols:
+        view.selection && kind === "research"
+          ? [...new Set(view.selection.candidates.filter((c) => c.sourceUrl === x.url).map((c) => c.symbol))]
+          : x.symbols,
       proof: x.proof.status,
-      incident: kind === "research" && input.success ? input.data : null,
+      incident:
+        kind === "research" && input.success
+          ? follow
+            ? { ...input.data, event: input.data.event.slice(0, 470) + " · " + follow.question.slice(0, 220) }
+            : input.data
+          : null,
     };
     out.push({ id: hash([kind, x.url, x.date]), kind, payload });
   }
@@ -97,6 +110,7 @@ export async function collect(result, previous, online) {
   for (const item of news)
     item.moves = item.symbols.map((s) => move(market, s, benchmark, item)).filter(Boolean);
   const recorded = new Date().toISOString();
+  const selection = a.ideas ? fromScan(a, news, recorded) : null;
   const { calendar, reviews, retired } = calendarAt(previous, rows.slice(news.length), news, cut, recorded);
   for (const r of follow) if (!reviews.some((x) => x.key === r.key)) reviews.push({ ...r });
   for (const r of reviews) {
@@ -119,7 +133,12 @@ export async function collect(result, previous, online) {
     concern: a.concern,
     alternative: a.alternative,
     gaps: a.gaps,
-    opportunity: news.some((x) => x.url === a.opportunity.sourceUrl) ? a.opportunity : null,
+    ...(selection ? { selection } : {}),
+    opportunity: selection
+      ? representative(selection)
+      : news.some((x) => x.url === a.opportunity.sourceUrl)
+        ? a.opportunity
+        : null,
     benchmark,
     news,
     calendar,

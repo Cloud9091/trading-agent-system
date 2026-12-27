@@ -1,7 +1,7 @@
 // Replay official articles against the original P1 snapshot, with a clean DB and no network.
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { execution } from "../runtime/execution.mjs";
 import { join } from "node:path";
 import { read } from "../store.mjs";
 import events from "./aaoi.json" with { type: "json" };
@@ -18,7 +18,7 @@ const recorded = history(original, path.id);
 const docs = sources(original, path.id);
 const input = read(`runs/${path.key}.json`);
 original.close();
-const dir = mkdtempSync(join(tmpdir(), "g13-"));
+const dir = mkdtempSync(new URL("fixture-", execution.root));
 try {
   for (const n of events) {
     const db = journal(join(dir, "simulation.sqlite"));

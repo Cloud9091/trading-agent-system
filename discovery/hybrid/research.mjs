@@ -1,3 +1,4 @@
+import { fromResearch, proposed, withReview } from "./market/ideas.mjs";
 import { verify } from "./documents.mjs";
 import { candidates, checkCompany, checkSection } from "./finance.mjs";
 import { critique } from "./review.mjs";
@@ -43,14 +44,23 @@ export async function research(
     }
     const round = rounds[i].answer;
     const documents = round.claims.slice(0, 2).filter((c) => {
-      const id = c.url.split("#")[0];
+      const id = Array.isArray(round.ideas)
+        ? JSON.stringify([c.url, c.locator, c.quote])
+        : c.url.split("#")[0];
       if (seen.has(id)) return false;
       seen.add(id);
       return true;
     });
-    const newFirms = candidates(round.firms).filter((f) => !firms.some((x) => x.symbol === f.symbol));
+    const usesIdeas = Array.isArray(round.ideas);
+    const requestFirms = usesIdeas ? proposed(fromResearch(event, [rounds[i]], claims, cut)) : round.firms;
+    const fresh = (f) => !firms.some((x) => x.symbol === f.symbol);
+    const newFirms = usesIdeas
+      ? candidates(requestFirms.filter(fresh))
+      : candidates(requestFirms).filter(fresh);
     const [companies, proofs] = await Promise.all([
-      Promise.all(newFirms.map((f) => io.checkCompany(f, cut, online))),
+      Promise.all(
+        newFirms.map((f) => io.checkCompany(f, cut, online, usesIdeas ? rounds[i].receipt.at : undefined)),
+      ),
       Promise.all(documents.map((c) => io.verify(c, online, undefined, cut))),
     ]);
     firms.push(...companies);
@@ -60,7 +70,12 @@ export async function research(
         direct.status === "unavailable" && Date.now() + 110000 < deadline
           ? ((await io.checkSection(c, firms, cut, online)) ?? direct)
           : direct;
-      claims.push({ ...c, round: i + 1, proof });
+      claims.push({
+        ...c,
+        round: i + 1,
+        proof,
+        ...(usesIdeas ? { knownAt: rounds[i].receipt.at ?? cut } : {}),
+      });
     }
     if (!documents.length) gaps.push(`${i ? "후속" : "최초"} 조사에서 새 인용 없음`);
     if (i === 0 && round.question.trim()) {
@@ -74,12 +89,25 @@ export async function research(
       }
     }
   }
-  if (rounds.length && (claims.length || firms.length) && Date.now() + 60000 < deadline) {
+  const at = rounds.at(-1)?.receipt?.at ?? cut;
+  if (rounds.some((r) => Array.isArray(r.answer.ideas))) {
+    data.selection = fromResearch(event, rounds, claims, at);
+    data.firms = proposed(data.selection).map((f) => {
+      const checked = firms.find((y) => y.symbol === f.symbol);
+      return { ...(checked ?? { status: "lookup-deferred", values: null }), ...f };
+    });
+  }
+  if (rounds.length && (claims.length || data.firms.length) && Date.now() + 60000 < deadline) {
     try {
       data.critic = await io.critique(data, online);
     } catch {
       gaps.push("독립 반론 응답 없음");
     }
+  }
+  if (data.selection) {
+    data.selection = withReview(data.selection, claims, data.critic?.answer, at);
+    if (data.firms.some((f) => f.status === "lookup-deferred"))
+      gaps.push("조회 한도 · 미조회 기업 가설 보존");
   }
   return data;
 }

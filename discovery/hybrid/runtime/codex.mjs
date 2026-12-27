@@ -87,7 +87,11 @@ export function stream() {
   }
   return { push, finish };
 }
-export async function invoke(prompt, schema, { web = true, timeout = 150000, maxSearches = 3, command = cli, model } = {}) {
+export async function invoke(
+  prompt,
+  schema,
+  { web = true, timeout = 150000, maxSearches = 3, command = cli, model } = {},
+) {
   const dir = mkdtempSync(join(tmpdir(), "ta-g13-"));
   const env = environment(),
     start = Date.now();
@@ -145,7 +149,13 @@ export async function invoke(prompt, schema, { web = true, timeout = 150000, max
       const result = state.finish(schema, web, code);
       return {
         ...result,
-        receipt: { ...result.receipt, searchLimit: web?maxSearches:0, searchControl:web?"observed":"disabled", elapsedMs: Date.now() - start, at: new Date().toISOString() },
+        receipt: {
+          ...result.receipt,
+          searchLimit: web ? maxSearches : 0,
+          searchControl: web ? "observed" : "disabled",
+          elapsedMs: Date.now() - start,
+          at: new Date().toISOString(),
+        },
       };
     } finally {
       clearTimeout(timer);
