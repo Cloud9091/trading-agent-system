@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { root } from "../store.mjs";
 import { closeChrome, closeTab, ownedGroup } from "./chrome-lifecycle.mjs";
-import { clean, iso, posts, put, recall, remember } from "./db.mjs";
+import { activeSources, clean, iso, posts, put, recall, remember } from "./db.mjs";
 import { collectX } from "./x-chrome.mjs";
 import { openXProfile } from "./x-profile.mjs";
 
@@ -236,7 +236,7 @@ async function xapi(name, token) {
 }
 // Local exports are optional. Missing channels never prevent public collection.
 export function imported(config, cut) {
-  const rows = new Map(config.sources.map((k) => [k, []]));
+  const rows = new Map(activeSources(config).map((k) => [k, []]));
   const paths = config.exports
     ? Array.from({ length: 6 }, (_, i) =>
         join(
@@ -282,7 +282,7 @@ export async function collectSources(
 ) {
   const cut = new Date().toISOString();
   const mode = config.x?.mode ?? "chrome";
-  const xSources = config.sources.filter((k) => k.startsWith("x:"));
+  const xSources = activeSources(config).filter((k) => k.startsWith("x:"));
   const others = onlyX ? [] : config.sources.filter((k) => !k.startsWith("x:"));
   const imports = mode === "file" ? [...others, ...xSources] : others;
   const withX = xSources.length > 0 && mode === "chrome";

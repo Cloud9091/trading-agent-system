@@ -1,7 +1,7 @@
 import { daily } from "../market/track.mjs";
 import { budget, end, start } from "../ops/plan.mjs";
 import { analyze } from "./analysis.mjs";
-import { init, latestRound, nextX, recall, remember, settings } from "./db.mjs";
+import { activeSources, init, latestRound, nextX, recall, remember, settings } from "./db.mjs";
 import { refresh } from "./follow.mjs";
 import { markPaper } from "./paper.mjs";
 import { collectSources, recognize } from "./sources.mjs";
@@ -25,7 +25,7 @@ export function dueSources(db, config, now) {
   const x = config.x ?? {};
   const xDue =
     (!x.trialUntil || Date.parse(now) < Date.parse(x.trialUntil)) && Date.parse(now) >= nextX(db, config);
-  return config.sources.filter((source) => (source.startsWith("x:") ? xDue : regular));
+  return activeSources(config).filter((source) => (source.startsWith("x:") ? xDue : regular));
 }
 
 // Use the existing research timer. It is independent of urgent risk delivery and Pages.

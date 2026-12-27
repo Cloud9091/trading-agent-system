@@ -15,6 +15,12 @@ const prices = Object.fromEntries(
 );
 const market = { dates, prices, date: dates.at(-1) };
 const context = { market, universe };
+test("wireless and space use active listings only", () => {
+  assert.equal(universe.find((row) => row.name === "무선 인프라")?.id, "NXTG");
+  assert.ok(symbols.includes("NXTG"));
+  assert.ok(!symbols.includes("IRDM") && !symbols.includes("SIXG"));
+  assert.ok(universe.find((row) => row.id === "UFO").members.includes("RKLB"));
+});
 test("independent profiles and composed allocation", async () => {
   const a = await execute(profile("rotation"), context);
   const b = await execute(profile("combined"), context);

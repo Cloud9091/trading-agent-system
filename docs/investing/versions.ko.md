@@ -29,6 +29,6 @@ git worktree add --detach ../invest-g13-review invest/g1.3
 
 ## 공개 범위
 
-evaluation의 swing-replay-2y, blind-replay, narrative-replay, regime-replay는 순서대로 과거 시장 재생, 시점별 기업 선정, 사건 해석, 시장 국면 평가에 사용한 소스다. 개발 브랜치에는 evaluation/d2/ab의 비교 스크립트도 있다. 일부 스크립트는 별도 보관한 입력, 기준본과 로컬 디렉터리 구조가 필요하다. 원자료와 개인 설정이 필요한 실험은 새로 복제한 저장소만으로 재현할 수 없다.
+이전 시장 재생 실험은 폐기했다. [경험과 새 검증 기준](lessons.ko.md)을 참고한다.
 
 설계 문서에서 evaluation 아래로 연결되는 개인 보고서와 실행 기록은 로컬에서만 열린다. 개인 계정, 브라우저 프로필, 인증 정보, 전문가 원문, 모델 응답, 데이터베이스, 계좌 기록, 첨부 이미지는 저장소에 넣지 않는다.

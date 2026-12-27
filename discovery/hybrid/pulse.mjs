@@ -1,4 +1,5 @@
 import { fileURLToPath } from "node:url";
+import { calendars } from "../../scripts/toss/calendar.mjs";
 import { refreshDashboard } from "./dashboard/view.mjs";
 import { client } from "./market/live.mjs";
 import { renderPulse } from "./market/pulse-brief.mjs";
@@ -15,8 +16,12 @@ try {
   const online = args.includes("--online");
   const cut = new Date().toISOString();
   const report = online
-    ? await track(db, await client().catch(() => null), cut, (rows) =>
-        publish("pulse/risk.json", JSON.stringify({ cut, rows })),
+    ? await track(
+        db,
+        await client().catch(() => null),
+        cut,
+        (rows) => publish("pulse/risk.json", JSON.stringify({ cut, rows })),
+        calendars(cut),
       )
     : latest(db);
   if (!report) throw Error("No saved pulse. Run pulse.mjs --online first.");

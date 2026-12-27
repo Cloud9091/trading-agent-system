@@ -17,10 +17,10 @@ theme|CIBR|사이버보안|CRWD PANW FTNT ZS
 theme|SKYY|클라우드|AMZN MSFT ORCL NET
 theme|IGV|소프트웨어|CRM NOW ADBE INTU
 theme|SOCL|소셜 미디어|META SNAP PINS RDDT
-theme|SIXG|무선 인프라|QCOM AMT ERIC CCI
+theme|NXTG|무선 인프라|QCOM AMT ERIC CCI
 theme|QTUM|양자·차세대 컴퓨팅|IONQ IBM RGTI QBTS
 theme|ITA|항공우주·방산|RTX LMT NOC GE
-theme|UFO|우주산업|RKLB IRDM ASTS LUNR
+theme|UFO|우주산업|RKLB ASTS LUNR
 theme|PAVE|인프라 건설|URI CAT VMC PWR
 theme|GRID|스마트 전력망|ETN PWR GEV HUBB
 theme|URA|우라늄·원전|CCJ UEC LEU OKLO

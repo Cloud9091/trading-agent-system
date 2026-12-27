@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
+import { priorSessionQuote } from "../../../scripts/toss/calendar.mjs";
 import { privateBrief } from "../experts/brief.mjs";
 import { calendar, eventCard, evidence, pct, pulse, releases, sectors } from "../market/brief.mjs";
 import { et } from "../market/prices.mjs";
@@ -182,13 +183,17 @@ export function dashboard(
   const lead = fresh?.answer.paths.find((x) => !["기각", "약화"].includes(x.change));
   const o = m?.opportunity;
   const quote = p ? p.market : m?.market.summary;
-  const stale = quote && (quote.stale || quote.date !== et(now).slice(0, 10));
+  const stale =
+    quote &&
+    !priorSessionQuote(p?.sessions?.US, quote, now) &&
+    (quote.stale || quote.date !== et(now).slice(0, 10));
   const [alert, risk] = riskOverview(urgent[0], m, other);
   const pub = publicPage
     ? publicSections({ m, p, quote, leads, urgent, other, run, cases, next: model.next })
     : null;
   const warnings = publicPage ? (p?.gaps.length ? ["일부 자료 미확인"] : []) : [...(p?.gaps ?? [])];
   if (expert?.urgent) warnings.push(`계정 위험 단서 ${expert.urgent}건 · 검증 전`);
+  if (!publicPage && p?.sessions?.US?.error) warnings.push("미국 거래일 확인 실패 · " + p.sessions.US.error);
   if (!p) warnings.push("속보 수집 대기");
   if (!m) warnings.push("일일 조사 대기");
   if (m && Date.parse(now) - Date.parse(m.cut) > 86400000) warnings.push("일일 판단 24시간 경과");

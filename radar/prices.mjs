@@ -1,13 +1,16 @@
 import { readFileSync } from "node:fs";
 import { yahooProvider } from "../dist/data/yahoo/provider.js";
+// Retired listings must not re-enter live collection through another theme.
+const retired = new Set(["IRDM", "SIXG"]);
 export const universe = readFileSync(new URL("universe.txt", import.meta.url), "utf8")
   .trim()
   .split(/\r?\n/)
   .filter((x) => x && !x.startsWith("#"))
   .map((line) => {
     const [group, id, name, list] = line.split("|");
-    return { group, id, name, members: list.split(/ +/) };
-  });
+    return { group, id, name, members: list.split(/ +/).filter((s) => !retired.has(s.toUpperCase())) };
+  })
+  .filter(({ id }) => !retired.has(id.toUpperCase()));
 export const symbols = [...new Set(["SPY", ...universe.flatMap((x) => [x.id, ...x.members])])];
 export function ny(date = new Date()) {
   return date.toLocaleDateString("sv-SE", { timeZone: "America/New_York" });
