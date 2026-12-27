@@ -1,0 +1,11 @@
+d6c973def985af2464d7461014dddea5e8e68279c1d418df49dca196109f5988  cases.json
+ab2689720f2348a59f0e2378a1f017e5b4cef053a92502d1e3bd26caab3d8d77  key.json
+f32207c3b0f724298fb7db00703d065e35651f70cdb19b3d1545d2abd20a92ab  coverage.mjs
+0db443060faa83e3e644358b9bcb58140b0844423509a7fb3a109db8e2528553  run.mjs
+0955b47194f27c435a79b0044addffdf9bcf3f3abe5dd2dd5d904b9db9010799  protocol.md
+150a7670508e0c43b9f03eb494f1955577591e4f8a419707a6ddcdb91775a5c9  ../../discovery/hybrid/market/policy.mjs
+a23d0ef8c53d294dfe27d62d1392ad911033232a6a051355670760fb9a46ab74  ../../discovery/hybrid/market/ideas.mjs
+ae332431cf4e366d3a95fa40776914c460e0493bd16a974b9fb80f259be37912  ../../discovery/hybrid/market/verification.mjs
+9f80b3f2dec46c4ea59abaf2640a5ef263f8cfbfb6a68cddeacba5d73c4da1f6  ../../discovery/hybrid/contracts.ts
+38e63c0b34384079a83469a0e2ce390981a4d47c8fc1fa6df7cddea61b58566c  ../../discovery/hybrid/prompts/roles.ko.md
+6fc04ca1a6752f7d96b206bcb33f497f8848833c10ce75292c3e574ccc4020ef  ../../discovery/hybrid/runtime/codex.mjs
