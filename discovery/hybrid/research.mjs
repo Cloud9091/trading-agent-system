@@ -4,25 +4,28 @@ import { candidates, checkCompany, checkSection } from "./finance.mjs";
 import { critique } from "./review.mjs";
 import { search } from "./search.mjs";
 
-export async function research(
-  event,
-  cut,
-  online,
-  io = { search, checkCompany, checkSection, verify, critique },
-) {
+export const researchIO = { search, checkCompany, checkSection, verify, critique };
+export async function research(event, cut, online, io = researchIO, expansion = null) {
   const rounds = [],
     claims = [],
     firms = [],
     gaps = [];
   const data = { event, cut, rounds, claims, firms, gaps, critic: null };
+  if (expansion) data.expansion = { id: expansion.id, digest: expansion.digest };
+  let extra = expansion?.task;
+  let more = extra && (extra.questions.length || extra.pending.length);
   const deadline = Date.now() + 600000;
   if (event.day > cut) throw Error("future event");
   const seen = new Set();
   for (let i = 0; i < 2; i++) {
     const prior = rounds[0]?.answer;
-    if (prior && !prior.question.trim()) break;
+    if (prior && !prior.question.trim() && !more) break;
+    if (prior && more && !prior.question.trim() && io.allowAdditional && !io.allowAdditional()) {
+      gaps.push("추가 질문 예산 보류");
+      break;
+    }
     try {
-      rounds.push(await io.search(event, cut, online, prior));
+      rounds.push(await io.search(event, cut, online, prior, prior ? extra : undefined));
     } catch (e) {
       if (e.message === "Codex cancelled") throw e;
       const reason =
@@ -78,7 +81,20 @@ export async function research(
       });
     }
     if (!documents.length) gaps.push(`${i ? "후속" : "최초"} 조사에서 새 인용 없음`);
-    if (i === 0 && round.question.trim()) {
+    if (i === 0 && io.expand && rounds[0].receipt.usage) {
+      try {
+        const plan = await io.expand(event, round);
+        if (plan) {
+          extra = plan.task;
+          more = extra.questions.length || extra.pending.length;
+          data.expansion = { id: plan.id, digest: plan.digest };
+          if (plan.gaps.length) gaps.push("일부 기업 명부 미확인");
+        }
+      } catch {
+        gaps.push("기업 명부 조회 보류");
+      }
+    }
+    if (i === 0 && (round.question.trim() || more)) {
       if (!rounds[0].receipt.usage) {
         gaps.push("사용량 미집계로 후속 검색 생략");
         break;

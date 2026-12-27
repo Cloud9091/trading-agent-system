@@ -24,6 +24,7 @@ function execute(file, args) {
         ...(file === "pulse.mjs" ? {} : workerSettings()),
         TRADING_PILOT_CHILD: "1",
         G15_MODE: execution.mode,
+        G15_DISCOVERY: execution.discovery,
         TRADINGAGENTS_HOME: execution.home,
       },
       encoding: "utf8",

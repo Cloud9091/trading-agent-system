@@ -25,3 +25,14 @@ export function batchReader() {
   }
   return (...args) => readToss(args, cached);
 }
+
+// Dedicated one-shot replay capability. No credentials, refresh, or account routes.
+export function cachedMarketReader(accessor = vault, send = fetch) {
+  let token;
+  const cached = (action) => {
+    if (action !== "token") throw new TossError("market data only");
+    token ??= accessor("token");
+    return token;
+  };
+  return (...args) => readToss(args, cached, send, Date.now, true);
+}

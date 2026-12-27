@@ -1,3 +1,4 @@
+import { reviewLocal } from "./discovery.mjs";
 import { hash } from "../store.mjs";
 export function saveDecision(db, packet, { source, cut, recorded, input, receipt, strategy = "g15-l1" }) {
   if (!(Date.parse(recorded) >= Date.parse(cut))) throw Error("invalid decision clock");
@@ -57,11 +58,13 @@ export function markDelivery(db, run, channel, at, html) {
 }
 
 export function saveResearch(db, c, recorded) {
-  return saveDecision(db, c.selection, {
+  const run = saveDecision(db, c.selection, {
+    ...(c.expansion ? { strategy: "g15-l2" } : {}),
     source: "research",
     cut: c.cut,
     recorded,
     input: [
+      ...(c.expansion ? [c.expansion.digest] : []),
       c.event,
       c.cut,
       c.rounds.map((x) => [x.answer, x.receipt.experiment, x.receipt.at]),
@@ -69,6 +72,18 @@ export function saveResearch(db, c, recorded) {
     ],
     receipt: { rounds: c.rounds.map((r) => r.receipt), review: c.critic?.receipt, gaps: c.gaps },
   });
+  if (c.expansion?.id) {
+    db.run("INSERT OR IGNORE INTO discovery_links VALUES(?,?)", run, c.expansion.id);
+    const review = reviewLocal(db, c.expansion.id, c.selection, recorded);
+    db.run(
+      "INSERT OR IGNORE INTO discovery_reviews VALUES(?,?,?,?)",
+      run,
+      c.expansion.id,
+      hash(review),
+      JSON.stringify(review),
+    );
+  }
+  return run;
 }
 export function saveMarket(db, view) {
   return saveDecision(db, view.selection, {

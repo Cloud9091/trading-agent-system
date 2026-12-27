@@ -1,5 +1,5 @@
 import { saveMarket, markDelivery } from "./memory/ideas.mjs";
-import { execution, isolate } from "./runtime/execution.mjs";
+import { isolate } from "./runtime/execution.mjs";
 isolate();
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -63,7 +63,8 @@ try {
     "SELECT id,payload FROM market_actions WHERE view_id=? AND kind='research' AND status='ready'",
     view.id,
   )) {
-    const incident = JSON.parse(task.payload).incident;
+    // Local questions and broker lineage remain in the isolated journal.
+    const { incident } = JSON.parse(task.payload);
     const path = `market/requests/${task.id}.json`;
     if (incident && !existsSync(new URL(path, root))) publish(path, JSON.stringify(incident, null, 2));
   }

@@ -11,13 +11,15 @@ export const day = () => new Date().toISOString().slice(0, 10);
 
 import { checkDatabase, execution } from "../runtime/execution.mjs";
 export function journal(file = new URL("watch.sqlite", execution.root), target = execution.schema) {
-  if (![4, 5, 6, 7].includes(target)) throw Error("Unsupported storage version");
+  if (![4, 5, 6, 7, 8].includes(target)) throw Error("Unsupported storage version");
   checkDatabase(file);
   if (file instanceof URL) mkdirSync(new URL(".", file), { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(file);
   try {
     db.exec("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;");
     const version = () => db.prepare("PRAGMA user_version").get().user_version;
+    if (target === 8 && version() !== 0 && version() < 8)
+      throw Error("v8 requires a fresh development database");
     if (version() > target) throw Error("Store newer than requested version");
     for (let i = version() + 1; i <= target; i++) {
       db.exec(readFileSync(new URL("./00" + i + ".sql", import.meta.url), "utf8"));

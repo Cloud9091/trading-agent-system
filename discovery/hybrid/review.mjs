@@ -18,7 +18,7 @@ export function packet({ event, cut, rounds, claims, firms }) {
     companies: firms.map(({ symbol, values }) => ({ symbol, consolidatedUSD: values })),
   };
 }
-export async function critique(data, online) {
+export function reviewArgs(data) {
   const input = packet(data);
   if (data.selection)
     input.hypotheses = data.selection.ideas.map(({ id, symbol, product, horizon, capture, refs }) => ({
@@ -34,8 +34,12 @@ export async function critique(data, online) {
     ? system +
       " 추가로 checks 배열을 포함한다. 실제 검토한 가설만 {id, counter, next, evidence:[{url,quote,scope}]}에 적는다. id는 입력의 가설 ID, scope는 company 또는 product 또는 transaction. 발췌문 자체에서 그 기업과 제품 귀속이 확인될 때만 url과 quote를 원문 그대로 넣는다. 그 외 evidence는 빈 배열."
     : system;
+  return [instruction, text, data.selection ? companyReview : review];
+}
+export async function critique(data, online) {
+  const [instruction, text, shape] = reviewArgs(data);
   return memo(["counter", instruction, text], online, async () => {
-    return askJson(instruction, text, data.selection ? companyReview : review);
+    return askJson(instruction, text, shape);
   });
 }
 export async function askJson(system, text, schema) {

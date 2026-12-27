@@ -92,3 +92,20 @@ export const companyReview = review.extend({
     }),
   ),
 });
+
+// Public research plans are produced before the broker catalog is opened.
+export const ecosystem = z.strictObject({
+  branches: z.array(
+    z.strictObject({
+      field: line,
+      aliases: z.array(line),
+      horizon: z.enum(["rotation", "growth"]),
+      buyer: line,
+      change: line,
+      constraint: line,
+      alternative: line,
+      question: line,
+      companies: z.array(z.strictObject({ symbol: line, product: line, question: line })),
+    }),
+  ),
+});

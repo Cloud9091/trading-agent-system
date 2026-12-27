@@ -8,7 +8,10 @@ import { refreshDashboard } from "./dashboard/view.mjs";
 import { context, journal } from "./memory/journal.mjs";
 import { seed } from "./memory/watch.mjs";
 import { render } from "./report.mjs";
-import { research } from "./research.mjs";
+import { optionalEstimate } from "./ops/plan.mjs";
+import { prepareExpansion, requestContext } from "./market/discovery.mjs";
+import { loadPlan } from "./memory/discovery.mjs";
+import { research, researchIO } from "./research.mjs";
 import { sameExperiment } from "./runtime/config.mjs";
 import { input } from "./search.mjs";
 import { keep, publish, read, root } from "./store.mjs";
@@ -45,10 +48,15 @@ async function main() {
       seed(db, previous, priorKey);
     }
     for (const x of requested) {
-      const task = hash(["discover", x.url, x.day, cut]);
+      const expand = online && execution.catalog;
+      const payload = expand ? requestContext(db, x) : null;
+      const priorPlan = expand ? loadPlan(db, x, new Date().toISOString()) : null;
+      const revision = expand ? hash([payload.followups, payload.branches, priorPlan?.digest]) : null;
+      const task = hash(["discover", x.url, x.day, cut, ...(expand ? [revision] : [])]);
       const saved = previous?.cases.find(
         (c) =>
           c.cut === cut &&
+          (!expand || (c.expansion?.digest === priorPlan?.digest && c.discoveryInput === revision)) &&
           hash(c.event) === hash(x) &&
           !!c.selection === execution.roles &&
           c.critic &&
@@ -58,9 +66,26 @@ async function main() {
       const result =
         saved ??
         (online
-          ? await context.run({ db, task }, () => research(x, cut, true))
+          ? await context.run({ db, task }, () =>
+              research(
+                x,
+                cut,
+                true,
+                expand
+                  ? {
+                      ...researchIO,
+                      allowAdditional: () =>
+                        !optionalEstimate(db, new Date().toISOString(), "search", 0).hold,
+                      expand: (event, first) => prepareExpansion(db, event, first, { payload }),
+                    }
+                  : researchIO,
+                priorPlan,
+              ),
+            )
           : await research(x, cut, false));
 
+      if (expand && !saved)
+        result.discoveryInput = hash([payload.followups, payload.branches, result.expansion?.digest]);
       cases.push(result);
       console.log(
         x.id,

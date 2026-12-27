@@ -1,3 +1,4 @@
+import { discoveryRoute } from "./discovery.mjs";
 import { withTokenLock } from "./lock.mjs";
 
 const base = "https://openapi.tossinvest.com";
@@ -6,12 +7,14 @@ const check = (condition, message = "토스증권 응답 형식을 확인하세�
   if (!condition) throw new TossError(message);
 };
 
-export async function readToss(args, vault, send = fetch, now = Date.now) {
+export async function readToss(args, vault, send = fetch, now = Date.now, cachedOnly = false) {
   const [command, ...rest] = args;
   const symbols = rest.join(",").toUpperCase().split(",");
   const quotes = command === "prices" || command === "stocks";
   const calendar = command === "calendar";
   const daily = command === "daily";
+  const route = discoveryRoute(command, rest, check);
+  if (cachedOnly) check(route);
   if (calendar) {
     check(
       rest.length === 2 && ["US", "KR"].includes(rest[0]) && /^\d{4}-\d{2}-\d{2}$/.test(rest[1]),
@@ -24,7 +27,7 @@ export async function readToss(args, vault, send = fetch, now = Date.now) {
       symbols.length <= 200 && symbols.every((s) => /^[A-Z0-9][A-Z0-9.-]*$/.test(s)),
       "종목 코드를 1~200개 입력하세요.",
     );
-  } else {
+  } else if (!route) {
     check(
       ["connect", "accounts", "holdings"].includes(command) &&
         (command === "holdings" ? rest.length === 1 && /^\d+$/.test(rest[0]) : !rest.length),
@@ -78,26 +81,30 @@ export async function readToss(args, vault, send = fetch, now = Date.now) {
       vault("save-token", fresh);
       return fresh;
     });
-  const path = calendar
-    ? `market-calendar/${rest[0]}?date=${rest[1]}`
-    : daily
-      ? `candles?symbol=${rest[0]}&interval=1d&count=2&adjusted=false`
-      : command === "connect"
-        ? "stocks?symbols=005930,AAPL"
-        : quotes
-          ? `${command}?symbols=${symbols.join(",")}`
-          : command;
+  const path = route
+    ? route[0]
+    : calendar
+      ? `market-calendar/${rest[0]}?date=${rest[1]}`
+      : daily
+        ? `candles?symbol=${rest[0]}&interval=1d&count=2&adjusted=false`
+        : command === "connect"
+          ? "stocks?symbols=005930,AAPL"
+          : quotes
+            ? `${command}?symbols=${symbols.join(",")}`
+            : command;
   const get = (access) => {
     const headers = { Authorization: `Bearer ${access}` };
     if (command === "holdings") headers["X-Tossinvest-Account"] = rest[0];
     return request(`/api/v1/${path}`, { method: "GET", headers });
   };
   let token = vault("token");
+  if (cachedOnly || route) check(valid(token), "유효한 캐시 토큰 없음");
   if (!valid(token)) token = await renew();
   const data = await get(token.access).catch(async (error) => {
-    if (error.status !== 401) throw error;
+    if (route || error.status !== 401) throw error;
     return get((await renew(token.access)).access);
   });
+  if (route) return route[1](data);
   if (calendar) return data?.result;
   if (daily) {
     check(Array.isArray(data?.result?.candles));

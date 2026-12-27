@@ -58,10 +58,15 @@ export function actions(view) {
       url: x.url,
       day: x.date,
     });
-    const follow = view.selection?.followups.find((q) =>
+    const followups = view.selection?.followups.filter((q) =>
       view.selection.ideas.some((i) => i.id === q.idea && i.sourceUrl === x.url),
     );
+    const follow = followups?.[0];
     const payload = {
+      ...(view.paths && followups?.length && kind === "research" ? { followups } : {}),
+      ...(view.paths && kind === "research"
+        ? { branches: view.paths.find((p) => p.sourceUrl === x.url)?.branches ?? [], revision: x.revision }
+        : {}),
       ...(follow ? { followup: follow } : {}),
       eventKey: x.eventKey,
       reason: x.impact,
@@ -78,7 +83,9 @@ export function actions(view) {
             : input.data
           : null,
     };
-    out.push({ id: hash([kind, x.url, x.date]), kind, payload });
+    const revision =
+      view.paths && kind === "research" ? [payload.incident, payload.followups, payload.branches] : [];
+    out.push({ id: hash([kind, x.url, x.date, ...revision]), kind, payload });
   }
   return out;
 }
@@ -128,6 +135,13 @@ export async function collect(result, previous, online) {
     previous: previous?.thesis ?? "",
     receipt,
     promptHash: hash(result.prompt),
+    ...(a.paths
+      ? {
+          paths: a.paths.filter((p) =>
+            news.some((n) => n.url === p.sourceUrl && n.route === "discovery" && n.revision === "new"),
+          ),
+        }
+      : {}),
     thesis: a.thesis,
     expectation: a.expectation,
     concern: a.concern,
