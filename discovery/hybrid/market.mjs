@@ -1,3 +1,5 @@
+import {execution,isolate} from "./runtime/execution.mjs";
+isolate();
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { refreshDashboard } from "./dashboard/view.mjs";

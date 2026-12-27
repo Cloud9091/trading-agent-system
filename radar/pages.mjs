@@ -1,3 +1,4 @@
+const development = true;
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -32,9 +33,11 @@ export function checkSnapshot(html) {
   return data.date;
 }
 export function deploy(html) {
+  if (development) throw Error("Development deployment disabled");
   return pushPage("sector-radar.html", html, checkSnapshot(html));
 }
 export function deployBriefing(html, secrets) {
+  if (development) throw Error("Development deployment disabled");
   return pushPage("dashboard.html", html, checkBriefing(html, secrets));
 }
 export function checkBriefing(html, secrets = []) {

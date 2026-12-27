@@ -1,3 +1,4 @@
+import { execution } from "../runtime/execution.mjs";
 import { nextQuestion } from "../experts/deep.mjs";
 import profile from "../memory/research.json" with { type: "json" };
 
@@ -78,6 +79,14 @@ export function claim(db, lane, now, slots) {
     }
     return run;
   });
+}
+// Estimate before optional work. An accepted response can exceed the forecast.
+export function optionalBudget(db, now, { estimate, reserve = 0 }) {
+  const state = budget(db, now);
+  if (state.hold) return state.hold;
+  if (!Number.isSafeInteger(estimate) || estimate <= 0 || !Number.isSafeInteger(reserve) || reserve < 0)
+    return "예상 사용량 없음";
+  return state.total + estimate + reserve > cap ? "운영 예산 우선" : "";
 }
 export function budget(db, now) {
   const rows = db.all("SELECT kind,status,usage FROM calls WHERE day=?", now.slice(0, 10));
@@ -163,7 +172,7 @@ export function decide(db, slot, now, pulse, market) {
   if (pick && !(p2 && (p2.priority >= 90 || index % 3 === 2))) {
     return {
       file: "run.mjs",
-      args: [`evaluation/g13/${pick.folder}/requests/${pick.id}.json`, "--online"],
+      args: [`evaluation/g15/${execution.mode}/${pick.folder}/requests/${pick.id}.json`, "--online"],
       type: "신규 발굴",
       ranking: { score: pick.score, factors: pick.factors, waiting: waiting.map((x) => [x.id, x.score]) },
       source: pick.incident.url,

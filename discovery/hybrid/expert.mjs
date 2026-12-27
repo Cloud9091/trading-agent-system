@@ -1,3 +1,6 @@
+import {execution,isolate} from "./runtime/execution.mjs";
+isolate();
+if(!execution.collectPrivate)throw Error("Private collection disabled in development");
 import { refreshDashboard } from "./dashboard/view.mjs";
 import { init, recall, settings } from "./experts/db.mjs";
 import { deepen, nextQuestion } from "./experts/deep.mjs";

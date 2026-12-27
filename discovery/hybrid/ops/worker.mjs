@@ -1,3 +1,5 @@
+import { execution } from "../runtime/execution.mjs";
+import { priorSessionQuote } from "../../../scripts/toss/calendar.mjs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { et } from "../market/prices.mjs";
@@ -17,7 +19,13 @@ function execute(file, args) {
     ],
     {
       cwd: fileURLToPath(new URL("../../../", import.meta.url)),
-      env: { ...environment(), ...(file === "pulse.mjs" ? {} : workerSettings()), TRADING_PILOT_CHILD: "1" },
+      env: {
+        ...environment(),
+        ...(file === "pulse.mjs" ? {} : workerSettings()),
+        TRADING_PILOT_CHILD: "1",
+        G15_MODE: execution.mode,
+        TRADINGAGENTS_HOME: execution.home,
+      },
       encoding: "utf8",
       timeout: file === "pulse.mjs" ? 160000 : 900000,
       killSignal: "SIGKILL",
@@ -47,7 +55,9 @@ function recordPulse(db, now) {
     signals,
     gaps: p.gaps,
     session: p.market?.date,
-    priceFresh: !!p.market?.indices.length && !p.market.stale && p.market.date === et(now).slice(0, 10),
+    priceFresh:
+      priorSessionQuote(p.sessions?.US, p.market, now) ||
+      (!!p.market?.indices.length && !p.market.stale && p.market.date === et(now).slice(0, 10)),
     leads: p.leads.map((x) => x.id),
     reviews: p.jobs,
     waiting: p.calendar.filter((x) => x.status === "발표 확인 대기").map((x) => x.key),

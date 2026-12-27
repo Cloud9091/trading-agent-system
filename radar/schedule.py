@@ -11,6 +11,8 @@ label = "local.tradingagents.radar"
 domain = f"gui/{os.getuid()}"
 path = Path.home() / "Library" / "LaunchAgents" / f"{label}.plist"
 mode = sys.argv[1] if len(sys.argv) == 2 else ""
+if mode != "preview":
+    sys.exit("Development preview only")
 if mode not in {"daily", "daily-pages", "weekly-ai", "off", "preview"}:
     sys.exit("daily | daily-pages | weekly-ai | off | preview")
 node = shutil.which("node")

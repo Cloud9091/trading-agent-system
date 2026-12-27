@@ -17,7 +17,7 @@ func prompt(_ name: String) -> String {
 func item(_ name: String) -> [String: Any] {
     [kSecClass as String: kSecClassGenericPassword,
      kSecAttrAccount as String: "local",
-     kSecAttrService as String: "TradingAgents.Toss.ReadOnly." + name]
+     kSecAttrService as String: "TradingAgents.DevG15.Toss.ReadOnly." + name]
 }
 func save(_ name: String, _ data: Data) {
     let attributes = [kSecValueData as String: data]

@@ -3,7 +3,7 @@ import { vault } from "./vault.mjs";
 
 const args = process.argv.slice(2);
 try {
-  if (args.length === 1 && args[0] === "setup") vault("setup");
+  if (args.length === 1 && args[0] === "setup") throw Error("Setup disabled in development");
   else console.table(await readToss(args, vault));
 } catch (error) {
   console.error(

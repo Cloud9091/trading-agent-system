@@ -4,6 +4,7 @@ import { privateNames, settings } from "../experts/db.mjs";
 import { dashboard } from "./view.mjs";
 
 export async function publishPages(db, stamp, model, preview = false) {
+  if (!preview) throw Error("Development deployment disabled");
   if (!model.m && !model.p) throw Error("No saved market observation");
   const html = dashboard(db, stamp, { model, publicPage: true });
   if (privateNames(settings()).some((s) => html.toLowerCase().includes(s.toLowerCase())))

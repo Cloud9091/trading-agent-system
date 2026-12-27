@@ -9,18 +9,24 @@ boot([profile], ["research@v2"]);
 export const context = new AsyncLocalStorage();
 export const day = () => new Date().toISOString().slice(0, 10);
 
-export function journal(file = new URL("../../../evaluation/g13/watch.sqlite", import.meta.url)) {
+import { checkDatabase, execution } from "../runtime/execution.mjs";
+export function journal(file = new URL("watch.sqlite", execution.root), target = execution.schema) {
+  if (![4, 5, 6, 7].includes(target)) throw Error("Unsupported storage version");
+  checkDatabase(file);
   if (file instanceof URL) mkdirSync(new URL(".", file), { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(file);
-  db.exec("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;");
-  if (!db.prepare("PRAGMA user_version").get().user_version)
-    db.exec(readFileSync(new URL("./001.sql", import.meta.url), "utf8"));
-  if (db.prepare("PRAGMA user_version").get().user_version === 1)
-    db.exec(readFileSync(new URL("./002.sql", import.meta.url), "utf8"));
-  if (db.prepare("PRAGMA user_version").get().user_version === 2)
-    db.exec(readFileSync(new URL("./003.sql", import.meta.url), "utf8"));
-  if (db.prepare("PRAGMA user_version").get().user_version === 3)
-    db.exec(readFileSync(new URL("./004.sql", import.meta.url), "utf8"));
+  try {
+    db.exec("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;");
+    const version = () => db.prepare("PRAGMA user_version").get().user_version;
+    if (version() > target) throw Error("Store newer than requested version");
+    for (let i = version() + 1; i <= target; i++) {
+      db.exec(readFileSync(new URL("./00" + i + ".sql", import.meta.url), "utf8"));
+      if (version() !== i) throw Error("Migration failed");
+    }
+  } catch (e) {
+    db.close();
+    throw e;
+  }
   const get = (s, ...args) => db.prepare(s).get(...args);
   const all = (s, ...args) => db.prepare(s).all(...args);
   const run = (s, ...args) => db.prepare(s).run(...args);
@@ -103,11 +109,30 @@ export function journal(file = new URL("../../../evaluation/g13/watch.sqlite", i
     });
   }
   function settle(id, result) {
-    const { usage: u, provider, model, experiment } = result.receipt ?? {};
+    const {
+      usage: u,
+      provider,
+      model,
+      experiment,
+      searches,
+      elapsedMs,
+      searchControl,
+      searchLimit,
+    } = result.receipt ?? {};
     const tokens = (u?.input_tokens ?? u?.input) + (u?.output_tokens ?? u?.output);
     run(
       "UPDATE calls SET usage=?,status=? WHERE id=? AND status='pending'",
-      JSON.stringify({ tokens, ...u, provider, model, experiment }),
+      JSON.stringify({
+        tokens,
+        ...u,
+        provider,
+        model,
+        experiment,
+        searches,
+        elapsedMs,
+        searchControl,
+        searchLimit,
+      }),
       Number.isSafeInteger(tokens) && tokens > 0 ? "ok" : "unknown",
       id,
     );

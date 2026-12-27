@@ -31,6 +31,7 @@ export function operations(db, now) {
     .sort((a, b) => a - b);
   const day = sessions.filter((x) => x <= et(now).slice(0, 10)).length;
   const metrics = [
+    ["실행 환경", "G1.5 개발 · 예약과 게시 꺼짐"],
     ["피드 응답", `${collected.filter((x) => x.state !== "수집 장애").length}회`],
     ["누락·장애", `${missed}회`],
     ["긴급 분류 누계", `${alerts.length}건`],

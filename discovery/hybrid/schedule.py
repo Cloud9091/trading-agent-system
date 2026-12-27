@@ -9,11 +9,13 @@ import sys
 
 base = Path(__file__).resolve().parent
 project = base.parent.parent
-state = project / "evaluation" / "g13"
+state = project / "evaluation" / "g15" / "compatible"
 home = Path.home() / "Library" / "LaunchAgents"
 domain = f"gui/{os.getuid()}"
 node = shutil.which("node")
 mode = sys.argv[1] if len(sys.argv) == 2 else None
+if mode != "preview":
+    sys.exit("Development preview only")
 if mode not in ("preview", "start", "status", "stop"):
     sys.exit("preview | start | status | stop")
 if not node and mode == "start":

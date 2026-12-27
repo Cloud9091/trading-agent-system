@@ -1,3 +1,5 @@
+import {execution,isolate} from "./runtime/execution.mjs";
+isolate();
 import { readFileSync } from "node:fs";
 import { hash } from "../domain.ts";
 import { refreshDashboard } from "./dashboard/view.mjs";
