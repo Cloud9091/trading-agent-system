@@ -1,6 +1,6 @@
 # G1.5 개발 복제본 · L0와 L1
 
-[신규 16문항 결과](results.ko.md) · [기준 및 문항별 숫자](results.csv) · [사전 시험 규약](../../../specs/g15/protocol.md)
+[최초 성적과 수정 후 확인](follow-up.ko.md) · [신규 16문항 결과](results.ko.md) · [기준 및 문항별 숫자](results.csv) · [사전 시험 규약](../../../specs/g15/protocol.md)
 
 이 저장소는 정기 실행을 설치하지 않는 개발판이다. dev/g15-l1 브랜치와 독자적인 Git 이력, node_modules, dist 및 evaluation을 가진다. 원격 연결이 없다. 루트의 다른 작업 트리를 체크아웃하거나 운영 DB를 열 필요가 없다. G1.3과 G1.4 원본은 비교 시험 시 소스 참조에만 쓴다.
 
