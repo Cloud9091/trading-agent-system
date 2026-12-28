@@ -1,0 +1,31 @@
+﻿ID,기존 요구사항,단계,결정,담당 경로 또는 신규 모듈,확인할 동작
+R01,전문가가 사라져도 혼자 찾는가,L1·L2·L4,수정,"market/scan, experts/analysis",종목·사건·전문가 없는 날의 신규 발굴과 기권
+R02,시장 전반에서 지금 주목받는 것과 다음 주제는 무엇인가,L2·L3,수정,"market/leads, attention, strategies/rotation",선두 제외 확산과 다음 분야 구분
+R03,FOMC·정책·대선·기자회견·실적·기술 행사를 시기에 맞게 골라보는가,L0·L2,유지·수정,"ops/plan, market/scan",예정 행사 변경·취소와 발표 전후의 예상 차이
+R04,돌발 뉴스·매크로·센티먼트를 빨리 읽는가,L2·L3,유지·수정,"pulse, market/signals",돌발 보도·정정·위험 전파와 지연 표기
+R05,사건이 어느 고객과 기업으로 번지는가,L2,수정,"market/ecosystem, expand",사용 급증과 단위비용 하락이 상쇄되는 경우
+R06,대장주 다음의 2·3위와 공급망 기업은 누구인가,L1·L3,수정,"market/followers, strategies/compare",2·3위와 독립 수혜 및 동일 조달 경쟁 구분
+R07,소형·적자·생소한 종목과 흑자전환 가능성을 놓치지 않는가,L1,수정,"finance, market/ideas",적자·신규 상장과 흑자전환 단서 보존
+R08,락업·일시 수급과 경쟁력 훼손을 구분하는가,L1,수정,"research, review",같은 가격 하락에서 락업과 사업 훼손 구별
+R09,오른 뒤 숨고르기·재점화·새 주도주를 찾는가,L2·L3,수정,"memory/recheck, strategies/assessment",추가 촉매 없는 반복과 새로운 주기 구분
+R10,빠른 순환과 긴 성장 전망을 함께 보는가,L3,수정,"memory/cases, strategies/rotation",단기 약화·장기 강화가 동시에 보임
+R11,기존 가설을 기억하고 왜 바꿨는지 설명하는가,L3,수정,"memory/cases, ecosystem",별도 제품·과거 시각·반증 철회 및 개정
+R12,무엇이 아직 덜 반영됐고 언제 틀렸다고 보나,L1·L3,수정,"market/verification, gaps",사건 원문만 일치하면 제품 질문 유지
+R13,이미 많이 오르면 언제 다음 기회를 보나,L3·L4,수정,"strategies/swing-next, dashboard/opportunities",과열·재점화·교체 대안·부분 익절의 근거 구분
+R14,지정 전문가를 우선 반영하되 독자적 실력도 보나,L1·L4,유지·수정,"experts/analysis, follow",독립 선기록 및 동일 입력 비교와 개인 종합 분리
+R15,X·블로그·Threads·인용·이미지·커뮤니티를 구별하는가,L0·L4,유지,"experts/sources, db, brief",본문·인용·이미지·정정·수동 입력 출처 분리
+R16,무료 수집 방식을 안정적으로 이어가는가,L0,유지,"experts/operation, sources",X 1시간·계정 30초·글 8초·제외 목록·탭 재사용·제한 시 주기 중단 후 재개
+R17,매일 적은 수의 설득력 있는 투자 글을 읽을 수 있나,L4,수정,"dashboard/view, opportunities",상단 0~3개와 이견·반증·다음 확인일
+R18,공개 링크가 빈 화면이 되거나 개인 기록이 공개되지 않나,L0·L4,유지·수정,"dashboard/public, pages",개인 원문·계정·키 차단 및 빈 출력 시 직전 정상본 유지
+R19,기존 지도와 운영 상태도 볼 수 있나,L0·L4,유지,"radar/maps, operations, ops/brief",지도·운영 기록·갱신 시각과 휴장 표시
+R20,상승장 종료·과열과 조정을 어떻게 감시하나,L3,유지·수정,"pulse, market/attention",시장 과열·대장 약화·참여 감소를 참고 신호로 표시
+R21,딥시크형 충격과 회복을 어떻게 구별하나,L3,수정,"market/signals, memory/recheck",단순 반등과 원인 완화·재악화 구별
+R22,내가 실제로 채택한 판단과 시스템 자체 성과는 어떤가,L1·L4,수정,"memory/delivery, outcomes, experts/paper",전달·사용자 관심·채택·미응답·실제 성과 분리
+R23,다음 날이 아니라 일주일 안에 주도하면 맞은 건가,L4,유지·수정,"specs/investing/policy.ts, memory/outcomes",5일 진입 뒤 6일 유지와 미성숙·기존 주도 구분
+R24,미래를 가리고 2년 동안 시간순으로 검증하는가,L1·L4,폐기·대체,"specs/investing/swing-ability, memory/outcomes",2년 재생 종료. 새 통제 문항과 이후 실제 관찰로만 확인
+R25,Codex·Claude·Gemini를 설정으로 바꿀 수 있나,L0,유지,"runtime/codex, hosted",설정 교체·모델별 캐시 분리와 유료 자동 전환 차단
+R26,"에이전트 교체, 펀드형·혼합 전략을 붙일 수 있나",L3,수정,"strategies/index, specs/investing/contracts.ts",두 전략의 기권·실패·비교·명시적 조합 확인
+R27,IAS에 의존하지 않고 필요할 때만 조사하나,L0·L2,유지,"experts/sources, market/leads",IAS 없이 실행하며 중복 조회를 피함
+R28,비용·메모리·저장공간·수면과 재시작에 견디나,L0·L4,유지·수정,"ops/worker, schedule.py, memory/journal",한 번씩 실행·예산 보류·수면 후 중복 방지·메모리와 디스크 변화
+R29,제대로 설계하고 장기간 실제로 검증할 수 있나,L1·L4,수정,"memory/delivery, outcomes",사전 고정 문항과 신규 판단·미선정·기권의 만기별 비교
+R30,기존 성과와 운영을 잃지 않나,L0·L4,유지,"runtime/paths, store, dashboard/pages",비교 경로 중단 시 기존 DB·일정·화면·원장 보존

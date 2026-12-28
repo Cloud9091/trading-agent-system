@@ -1,0 +1,692 @@
+﻿경로,차이,판단,단계,적용방침,운영행수,개발행수,운영변경,개발변경,변경선언과시작행,차이구간_운영행_개발행,운영SHA256,개발SHA256
+.github/ISSUE_TEMPLATE/bug-report.yml,동일,유지,공통,동일 기준 유지,81,81,,,,,f4cd9d00a8158ee474d84522953806caf9b8c9f8d9cf6d31ab2dd029924370c1,f4cd9d00a8158ee474d84522953806caf9b8c9f8d9cf6d31ab2dd029924370c1
+.github/ISSUE_TEMPLATE/config.yml,동일,유지,공통,동일 기준 유지,10,10,,,,,eff231cbee622d4ab4570838ccd5273f4ce341df5402c598883c0a6dd4413cc3,eff231cbee622d4ab4570838ccd5273f4ce341df5402c598883c0a6dd4413cc3
+.github/ISSUE_TEMPLATE/data-issue.yml,동일,유지,공통,동일 기준 유지,34,34,,,,,a79dcf69379fe26b140175089a0ac01f3f07a35da68cf370c60c70164473b69c,a79dcf69379fe26b140175089a0ac01f3f07a35da68cf370c60c70164473b69c
+.github/ISSUE_TEMPLATE/feature-request.yml,동일,유지,공통,동일 기준 유지,24,24,,,,,6ad17064c008b82dd49d09ebf5f90ad3e0975808905d7c0d620f0bcd35180f9a,6ad17064c008b82dd49d09ebf5f90ad3e0975808905d7c0d620f0bcd35180f9a
+.github/dependabot.yml,동일,유지,공통,동일 기준 유지,31,31,,,,,982f95b6cce38c6e2009922669d38804766fd17f200608a8e52602b67a379814,982f95b6cce38c6e2009922669d38804766fd17f200608a8e52602b67a379814
+.github/site/build.py,동일,유지,공통,동일 기준 유지,136,136,,,,,b6e1ffa38b3cd5d0cb0c305e54d0cccee54a8af2273eab58ae31d7a79d0df39f,b6e1ffa38b3cd5d0cb0c305e54d0cccee54a8af2273eab58ae31d7a79d0df39f
+.github/site/translate.prompt.yml,동일,유지,공통,동일 기준 유지,15,15,,,,,b62eee30bec8820b7c8cf61cbb067dd68db94d0f5a722cc8deb79c8bf3381739,b62eee30bec8820b7c8cf61cbb067dd68db94d0f5a722cc8deb79c8bf3381739
+.github/workflows/build.yml,동일,유지,공통,동일 기준 유지,39,39,,,,,a95303db6c976866df710221649ef1e479cde1b2231823ef36fabe0ba5c5c9f6,a95303db6c976866df710221649ef1e479cde1b2231823ef36fabe0ba5c5c9f6
+.github/workflows/npm.yml,동일,유지,공통,동일 기준 유지,83,83,,,,,1ca5d98e88bfdfdef819cb325a920dca842297c42cfa4995f753ae3014416d34,1ca5d98e88bfdfdef819cb325a920dca842297c42cfa4995f753ae3014416d34
+.github/workflows/pages.yml,동일,유지,공통,동일 기준 유지,97,97,,,,,c7925d00b253ca48799d471b228bb61f665c2bf68ae74b292c413ded3f0431d0,c7925d00b253ca48799d471b228bb61f665c2bf68ae74b292c413ded3f0431d0
+.github/workflows/release.yml,동일,유지,공통,동일 기준 유지,171,171,,,,,4213fb71624af29114d599b27de3b80adc5ed1853692e6d663498291b8859103,4213fb71624af29114d599b27de3b80adc5ed1853692e6d663498291b8859103
+.gitignore,동일,유지,공통,동일 기준 유지,45,45,,,,,21bc11421c9272b6c348ea4313189fdb8d1eaee4a4a911bf3a7492c668965e0f,21bc11421c9272b6c348ea4313189fdb8d1eaee4a4a911bf3a7492c668965e0f
+CHANGELOG.md,동일,유지,공통,동일 기준 유지,73,73,,,,,96e9c627378c513fc0208e3c4350be4e332797e3194a427aca185f415c604487,96e9c627378c513fc0208e3c4350be4e332797e3194a427aca185f415c604487
+CONTRIBUTING.md,동일,유지,공통,동일 기준 유지,23,23,,,,,f6c75752183364be848f1049b0333ef0d05e68b2a9ac3352b9dc0f8d23ff4a85,f6c75752183364be848f1049b0333ef0d05e68b2a9ac3352b9dc0f8d23ff4a85
+LICENSE,동일,유지,공통,동일 기준 유지,201,201,,,,,c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4,c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+README.md,동일,유지,공통,동일 기준 유지,143,143,,,,,1ae11b5eaeae71acf7d6420c9df265daacaeb450a2ebad843adc033e05582554,1ae11b5eaeae71acf7d6420c9df265daacaeb450a2ebad843adc033e05582554
+SECURITY.md,동일,유지,공통,동일 기준 유지,10,10,,,,,2eb1a6c4fe2ac351cdf0b7aae67b179dcb2fe2f4932a8892cd209a60589f129e,2eb1a6c4fe2ac351cdf0b7aae67b179dcb2fe2f4932a8892cd209a60589f129e
+assets/demo.gif,동일,유지,공통,동일 기준 유지,37540,37540,,,,,51e145f91f025e379e25c451c9fcaf8168c5fbd79cb35e8038322636a2302296,51e145f91f025e379e25c451c9fcaf8168c5fbd79cb35e8038322636a2302296
+assets/tauric-logo-dark.svg,동일,유지,공통,동일 기준 유지,67,67,,,,,ef389d100e4ac9294c7fa7c32be3b7f91f036aa75a37a161b92451ee74cbd1aa,ef389d100e4ac9294c7fa7c32be3b7f91f036aa75a37a161b92451ee74cbd1aa
+assets/tauric-logo.svg,동일,유지,공통,동일 기준 유지,67,67,,,,,e61742b6ce770d0b61f49d2e26649961a17c3ff0256c83385de8e728da1cd3b7,e61742b6ce770d0b61f49d2e26649961a17c3ff0256c83385de8e728da1cd3b7
+assets/taxonomy.svg,동일,유지,공통,동일 기준 유지,245,245,,,,,ee44885489c9d24f8616cdf1b2a1fa54504d01d219c269f52b4d61f01e067bee,ee44885489c9d24f8616cdf1b2a1fa54504d01d219c269f52b4d61f01e067bee
+biome.json,동일,유지,공통,동일 기준 유지,31,31,,,,,8e2be824e429a8b8dbf8fbd9033abd4103e022a708191a313b09b4fa4bc36895,8e2be824e429a8b8dbf8fbd9033abd4103e022a708191a313b09b4fa4bc36895
+dashboard.html,동일,유지,공통,동일 기준 유지,743,743,,,,,35166fdf46506568c1212f0daa9ded81e6c80cdc4dba314fc60f368dcbfdf27b,35166fdf46506568c1212f0daa9ded81e6c80cdc4dba314fc60f368dcbfdf27b
+discovery/README.md,동일,유지,공통,동일 기준 유지,55,55,,,,,99cc56d9e672e760e145cc476c6c68180b45c7832695040ab7f55b911562681e,99cc56d9e672e760e145cc476c6c68180b45c7832695040ab7f55b911562681e
+discovery/analyst.mjs,동일,유지,공통,동일 기준 유지,186,186,,,,,217847bab61d3b0ae6eacecfbad47b2f108cb5408eeade9506dca1d34bd7fcad,217847bab61d3b0ae6eacecfbad47b2f108cb5408eeade9506dca1d34bd7fcad
+discovery/assessment.ts,동일,유지,공통,동일 기준 유지,34,34,,,,,496c89d3b00954bbeeaef55431d5e9183de6cc4215f75008bdcdfe9c6e16d775,496c89d3b00954bbeeaef55431d5e9183de6cc4215f75008bdcdfe9c6e16d775
+discovery/audit.py,동일,유지,공통,동일 기준 유지,32,32,,,,,9e5126766b0149ce8960ca35b55252af33dd384121dec01954c352f3b330f9e0,9e5126766b0149ce8960ca35b55252af33dd384121dec01954c352f3b330f9e0
+discovery/collect.py,동일,유지,공통,동일 기준 유지,103,103,,,,,2e789a0986c890230e79b846507125c40b33b83f71b613e182eeb10771a8cede,2e789a0986c890230e79b846507125c40b33b83f71b613e182eeb10771a8cede
+discovery/corroborate.mjs,동일,유지,공통,동일 기준 유지,56,56,,,,,882e3354cc3814a48415a022c8a1cfb251bfd082bd2e4e749343269b8cdc1cbc,882e3354cc3814a48415a022c8a1cfb251bfd082bd2e4e749343269b8cdc1cbc
+discovery/domain.ts,양쪽 상이,유지,L0,초기 G1 기준 명부와 현행 레이더 명부 분리 유지,266,266,변경,,,20-20/20-20,7e1e37c4b6df6a3dd060e6512a68690b4cb24223778985607e6ec0fccf8d2853,03d2143b70ad923e395d8bc490321a4119f33e5d8d85448287ed6704e6468e7e
+discovery/engine.ts,동일,유지,공통,동일 기준 유지,155,155,,,,,765a4d2c5d21a2b76bb74af6c19a1b66dc9165e00405b9401fe3a60bd8d0d6d1,765a4d2c5d21a2b76bb74af6c19a1b66dc9165e00405b9401fe3a60bd8d0d6d1
+discovery/evaluate.ts,동일,유지,공통,동일 기준 유지,124,124,,,,,855e03df85e4c0f381d39384ba17e7a49b942d2cfb700df54478e67068187a2f,855e03df85e4c0f381d39384ba17e7a49b942d2cfb700df54478e67068187a2f
+discovery/freeze.ts,동일,유지,공통,동일 기준 유지,67,67,,,,,220f095c1cf6df5b16b7c6c417803b119a79df820277c8b07b3b7ef3111eb88b,220f095c1cf6df5b16b7c6c417803b119a79df820277c8b07b3b7ef3111eb88b
+discovery/g1-themes.txt,운영만,유지,L0,초기 G1 기준 명부와 현행 레이더 명부 분리 유지,32,0,변경,,,,5fe5fb0ce48f33b158be5d6c2da2551b5818b091324e0cef7afa46664a9636a8,
+discovery/g1.test.ts,동일,유지,공통,동일 기준 유지,215,215,,,,,85ceef36839165c70c954bc63201ad913c52db17f013b44d26c9ca4c436f703e,85ceef36839165c70c954bc63201ad913c52db17f013b44d26c9ca4c436f703e
+discovery/hybrid/D2.ko.md,개발만,수정,L0,수동 명령과 운영 경로 및 새 검증 기준을 분리해 안내,0,32,,변경,,,,bfdd064d9daeb0a8d3727cecf269ee5be724e1e2e27c9716abdb49ea3b015e66
+discovery/hybrid/README.md,동일,유지,공통,동일 기준 유지,217,217,,,,,07da20e7916ca926a99e579bf3c39ce3cdf293679d1c4d13603618a9f093f6f7,07da20e7916ca926a99e579bf3c39ce3cdf293679d1c4d13603618a9f093f6f7
+discovery/hybrid/contracts.ts,동일,수정,L1,공통 조사 경계에 가설·대안·후속 기업 구분 추가,58,58,,,,,9b410e6f15991737293a835e17852e6e20a0f382dfe8514fae7d01b5a89d6903,9b410e6f15991737293a835e17852e6e20a0f382dfe8514fae7d01b5a89d6903
+discovery/hybrid/d2.test.mjs,개발만,유지,L0,새 계약과 달라지는 기대값만 별도 이관 시험,0,404,,,"buy(-→86), dbFor(-→23), make(-→47), round(-→149)",,,f4231a383486b661db0f4a128a38235fb450290d23e17d73e85c2228197eb2e1
+discovery/hybrid/dashboard.test.mjs,동일,유지,공통,동일 기준 유지,88,88,,,,,78c85e4cbcd29ae8a940bb5cfda4ba73e4f2dbb7a683c41529f0b30f6489c7a6,78c85e4cbcd29ae8a940bb5cfda4ba73e4f2dbb7a683c41529f0b30f6489c7a6
+discovery/hybrid/dashboard/controls.js,동일,유지,공통,동일 기준 유지,30,30,,,,,2c9a97bb65c86ecda4274328565cf08f90e2847dc1ea0d40e0e9b32eba5a0a15,2c9a97bb65c86ecda4274328565cf08f90e2847dc1ea0d40e0e9b32eba5a0a15
+discovery/hybrid/dashboard/opportunities.mjs,개발만,수정,L4,후보 역할·두 기간·검증 공백·개인 기여 표시,0,122,,,"card(-→9), number(-→4), opportunities(-→103), outlook(-→47), proof(-→7), row(-→6)",,,edf05193cffd48347e8c8782b01c1b32bbfafbf86300738d96f6cc41c67020df
+discovery/hybrid/dashboard/pages.mjs,양쪽 상이,유지,L4,개발 환경 배포 차단과 공개 전용 출력 유지,20,22,,,publishPages(6→7),∅/4-4 ∅/8-8,03a8b32ab29b44b8b97eadfcce3b3bc16ffd5b316e0896b8ec9aed8976f801b6,2583cd9b499f63b04a7ca629d8e530265b6d7179aab3f426d0ebb18be54cdf8e
+discovery/hybrid/dashboard/public.mjs,동일,수정,L4,개인 정보 경계를 유지하며 독립 판단·기여·성과 표기,75,75,,,,,f73241d5dc7531b2014c171f2827aada02e515cfc28370383818994f6217cc3e,f73241d5dc7531b2014c171f2827aada02e515cfc28370383818994f6217cc3e
+discovery/hybrid/dashboard/style.css,양쪽 상이,수정,L4,후보 역할·두 기간·검증 공백·개인 기여 표시,686,728,,,,∅/687-728,06c80cd2969871a5acd7f0938a834ff8ef85c8fdf367dcae031aa0d10779eeb4,5e9fd2e4bdf842d46a1d87473a62d1b40afdf9c6780388620a5af7846ec4cf52
+discovery/hybrid/dashboard/view.mjs,양쪽 상이,수정,L4,"운영 휴장 보정과 개발 기회 카드 수동 병합, 공개 명시 허용",245,244,변경,,dashboard(154→155),3-3/∅ ∅/8-8 ∅/13-13 ∅/186-186 186-189/188-188 196-196/∅ ∅/208-208 211-211/210-210,68a4cbe53555e9a4138693fa83c486da1e77e6ed8765f3f9b96df956eba34a6a,efccca620a9d4e1b1c9ba130bfca26dfc4c17e7e69ecfd24a66ff342928b8975
+discovery/hybrid/documents.mjs,동일,유지,공통,동일 기준 유지,103,103,,,,,b5f4bf59d4c86d602f8444fc2e5a51af43b026544165072bc473b1b4fea10b55,b5f4bf59d4c86d602f8444fc2e5a51af43b026544165072bc473b1b4fea10b55
+discovery/hybrid/ecosystem.test.mjs,개발만,유지,L0,새 계약과 달라지는 기대값만 별도 이관 시험,0,332,,,"answer(-→100), calc(-→203), dbFor(-→19), edge(-→84), graph(-→116), make(-→43), run(-→128), series(-→186), trace(-→225)",,,5f49f1b8e0b39d5dcac4dccf142206c4bd30b60afb80973f33527688daf749aa
+discovery/hybrid/expert.mjs,동일,유지,공통,동일 기준 유지,35,35,,,,,c66b9b1a82bdf2a33705bb74ba0f13e973c83596652ef9508e673a0dfe1c2004,c66b9b1a82bdf2a33705bb74ba0f13e973c83596652ef9508e673a0dfe1c2004
+discovery/hybrid/experts.test.mjs,양쪽 상이,유지,L0,운영판 우선. 수집 제외 목록과 공개 정보 차단 유지,377,349,변경,,,9-9/∅ 11-11/10-10 351-377/∅,d82343cbb02373aa634a12f5aa6fea9db371d97b0db0fa2d27b933985a27e3f4,1fd53b204739ccb784df417c747d23002c515b5d4567c39fc1f3560b71a72d68
+discovery/hybrid/experts/analysis.mjs,동일,수정,L4,개인 정보 경계를 유지하며 독립 판단·기여·성과 표기,329,329,,,,,9716987d1c93f8d350069bd10abe118880f34ae1f2715b25de477acda98e2604,9716987d1c93f8d350069bd10abe118880f34ae1f2715b25de477acda98e2604
+discovery/hybrid/experts/brief.mjs,동일,수정,L4,개인 정보 경계를 유지하며 독립 판단·기여·성과 표기,224,224,,,,,af2e8f584ddfe385626575514bbad23b964d0352309f4442ee83d3dd76e19fc0,af2e8f584ddfe385626575514bbad23b964d0352309f4442ee83d3dd76e19fc0
+discovery/hybrid/experts/chrome-lifecycle.mjs,동일,유지,공통,동일 기준 유지,127,127,,,,,a01f4955158ed85b170245d6de469b59ca50ebd82c52fca65a95229ba09a81b7,a01f4955158ed85b170245d6de469b59ca50ebd82c52fca65a95229ba09a81b7
+discovery/hybrid/experts/db.mjs,양쪽 상이,유지,L0,운영판 우선. 수집 제외 목록과 공개 정보 차단 유지,203,191,변경,,"activeSources(5→-), activeSources.normalize(6→-), privateNames(21→11), settings(15→5)",5-14/∅ 19-19/9-9 24-28/14-16,242dde46454e9a7c9e3a563698d7fdc1838aeaeb3d2de21d4d4f15d60490db22,069a309158ea57f1a0567ce3ae0fd543af79c6a7f1caefd8cfccdbee6b6805a3
+discovery/hybrid/experts/deep.mjs,동일,유지,공통,동일 기준 유지,51,51,,,,,3ddc08869e3c0c18b4010a022c6271a60013c7e39e1437c9f66fec72618210de,3ddc08869e3c0c18b4010a022c6271a60013c7e39e1437c9f66fec72618210de
+discovery/hybrid/experts/follow.mjs,양쪽 상이,수정,L4,전문가 버전 기록과 독립·동일입력·종합 비교의 시각을 분리,239,248,,,"radar(109→118), register(11→12), registerRound(-→15)",∅/8-9 10-10/∅ ∅/13-15 26-27/30-30 33-33/36-41 ∅/61-61 113-113/122-122,a17a9a34f6e7d4294de8d6313684eb83faaed1584c8d0e1c1858114b360164e8,d5c0efaa181bc7c050ba1cd661a98e72b36fb9af9e4a3609be226ce0d0dd9ce1
+discovery/hybrid/experts/operation.mjs,양쪽 상이,유지,L0,운영판 우선. 수집 제외 목록과 공개 정보 차단 유지,83,83,변경,,dueSources(22→22),4-4/4-4 28-28/28-28,c1ee579b58b66f6ffe757f99895d1187dd8eb4b96a53f0b4a5b04c21485fd1e9,939ef6008d7e1bb55770d4094af70fa3a01bf3f3cfaaf6c44098d74972c6584f
+discovery/hybrid/experts/paper.mjs,동일,수정,L4,개인 정보 경계를 유지하며 독립 판단·기여·성과 표기,135,135,,,,,2ab0dec1755d761d9ab30ac98586d1aa2c0cea168be161c0fb7fe7cf1c54d323,2ab0dec1755d761d9ab30ac98586d1aa2c0cea168be161c0fb7fe7cf1c54d323
+discovery/hybrid/experts/recognize.swift,동일,유지,공통,동일 기준 유지,19,19,,,,,0d2c99e4e363100454ba82db8061966169312a24671433e7cdf46da9b5234ff1,0d2c99e4e363100454ba82db8061966169312a24671433e7cdf46da9b5234ff1
+discovery/hybrid/experts/sources.mjs,양쪽 상이,유지,L0,운영판 우선. 수집 제외 목록과 공개 정보 차단 유지,514,514,변경,,"collectSources(278→278), imported(238→238)",10-10/10-10 239-239/239-239 285-285/285-285,6e61afd3fe3c587fd656a60d6ca6224a806332b9c84f6c009d1384bd24523c7a,0ec18488b1f3de0f49fe51e2d2c08ca8a59b2515cdbdb3198f1831d805c7e388
+discovery/hybrid/experts/x-chrome.mjs,동일,유지,공통,동일 기준 유지,404,404,,,,,81cab76176e77d140a21688a667789f008c52e70ce69ed1fa4330ce53fc65241,81cab76176e77d140a21688a667789f008c52e70ce69ed1fa4330ce53fc65241
+discovery/hybrid/experts/x-profile.mjs,동일,유지,공통,동일 기준 유지,43,43,,,,,d53dfb758812437c66df5b670668972df0353f123231a8d91457b52945fe5094,d53dfb758812437c66df5b670668972df0353f123231a8d91457b52945fe5094
+discovery/hybrid/finance.mjs,양쪽 상이,수정,L1,"asOf와 knownAt 유지, 제품별 후보와 회사 단위 조회 분리",119,127,,,checkCompany(12→12),12-12/12-12 16-16/16-16 19-19/19-21 51-51/53-59,65b0300787ad2800250ad111ada9a295212d01a71aefa9e50cdfb4b552d32f6d,ed6d5915d6aaac98532e4dd27143f836a64f584fb27ae51bf5f413acc956b5c0
+discovery/hybrid/hybrid.test.mjs,동일,유지,공통,동일 기준 유지,164,164,,,,,5f3fc6b864b812ef5f3bf849faba2b28de0e68822a4d40ee24ea05590130675a,5f3fc6b864b812ef5f3bf849faba2b28de0e68822a4d40ee24ea05590130675a
+discovery/hybrid/market.mjs,양쪽 상이,수정,L0,경로·권한·전략과 호출 예산을 분리. 기본 동작 G1.3,86,166,,,,3-3/3-3 13-13/13-25 ∅/28-28 22-22/35-57 76-76/111-111 78-78/113-113 80-80/115-115 82-83/117-163,c4e861837131785995d3eb0245152f9ab0e79c0fe10f6b5a801786ec59d5a598,8d372db590b287d63737eb2e8df722a196ec2c1c469a6c860cb793424f475da9
+discovery/hybrid/market.test.mjs,동일,유지,공통,동일 기준 유지,123,123,,,,,7076ee084720fd9340b9389c5e7e3901c811e615fb65a1c849139e788d3274c2,7076ee084720fd9340b9389c5e7e3901c811e615fb65a1c849139e788d3274c2
+discovery/hybrid/market/attention.mjs,개발만,수정,L3,보도·참여·상대강도와 관측 공백을 분리하고 출처·바스켓 고정,0,214,,,"avg(-→4), clean(-→9), mapToField(-→16), median(-→5), observeAll(-→160), observeField(-→64), observeField.counts(-→96), observeField.participation(-→86), observeField.ret(-→69), panelFor(-→25), tracePropagation(-→178), tracePropagation.first(-→180), transition(-→143)",,,5e6fb063a459f7d087d30fcb1ac2ac96ee98b41f14e3af041329dd77284fee90
+discovery/hybrid/market/brief.mjs,동일,유지,공통,동일 기준 유지,129,129,,,,,0bca5286abe52d161de146b12bbf5ea1f210186f4f7d73fe44b58313c094b7ab,0bca5286abe52d161de146b12bbf5ea1f210186f4f7d73fe44b58313c094b7ab
+discovery/hybrid/market/calendar.mjs,동일,유지,공통,동일 기준 유지,161,161,,,,,70054acadff175abdba1638c90874a574da379e4f9816570d0c1f561bcb6697d,70054acadff175abdba1638c90874a574da379e4f9816570d0c1f561bcb6697d
+discovery/hybrid/market/decision.mjs,개발만,수정,L2,"공개 판단 입력 동결, 근거 범위와 수집 시간을 일치",0,43,,,"prepareDecision(-→7), prepareDecision.safe(-→27)",,,055d129a7d02863a9dbfd99b5102ab563237be09bfb6c120b38034050773feba
+discovery/hybrid/market/discovery.mjs,개발만,수정,L1,"후보 추출 전 역할 구분, 증거 부족은 단서로 보존. 제목 필터는 선택 입력",0,231,,,"articleEvidence(-→127), basePrice(-→111), clear(-→15), comparison(-→116), enrich(-→132), enrich.delta(-→192), enrich.inspect(-→140), https(-→16), prepareScan(-→79), scanContext(-→54), screening(-→24), selectCompanies(-→83)",,,eb2f130826c13250de3d1c90d35a0b9056f86f5bd7df1e0167b55209b56353cc
+discovery/hybrid/market/ecosystem.mjs,개발만,수정,L2,새 근거의 방향과 기간을 검증. 대기 경로를 만기와 변화에 따라 이어 조사,0,166,,,"affectedPaths(-→5), keyOf(-→4), livePaths(-→156), normalizeRelations(-→31), normalizeRelations.revise(-→44), pathsFrom(-→9)",,,96345cf9345fd7299bc1b656dbdb4077170dd1ec01530bbd0bcc632b664e101d
+discovery/hybrid/market/expand.mjs,개발만,수정,L2,새 근거의 방향과 기간을 검증. 대기 경로를 만기와 변화에 따라 이어 조사,0,66,,,"augment(-→7), expandContext(-→55), planExpansion(-→19)",,,5bd2c4e3ae3cf52ed3fe439732e38f5027676dc5f0796c47d9e1d32a3842b208
+discovery/hybrid/market/feed.mjs,동일,유지,공통,동일 기준 유지,62,62,,,,,362b41efe23c6bc38642e6e93fa7743d0bf0a81c609f578936ff2ebf4304746a,362b41efe23c6bc38642e6e93fa7743d0bf0a81c609f578936ff2ebf4304746a
+discovery/hybrid/market/followers.mjs,개발만,수정,L2,고정 입력은 테스트 전용. 실시간 명부와 조정 시세를 구분,0,128,,,"avg(-→12), change(-→11), expandPrices(-→88), followers(-→40), relative(-→14), relative.compare(-→25), relative.get(-→23), rounded(-→13), snapshot(-→62), snapshot.read(-→63)",,,a8b573b9187c40745ea13cb03de7041ce4d74e134e331342246c3754d59fa1e9
+discovery/hybrid/market/gaps.mjs,개발만,수정,L3,"개별 실행기 대신 기존 재조사 일정에 질문 합류, 무한 재시도 차단",0,76,,,researchGap(-→16),,,0e9155751df3391accbf9e43ecc2d92aa6838b4376da224147cce54be6474e21
+discovery/hybrid/market/leads.mjs,개발만,유지,L2,"티커 없는 단서, 비교군·공개 사건·재확인 교차 제공 유지",0,54,,,"alternate(-→27), collectLeads(-→3), selectHints(-→42), selectHints.allowed(-→43)",,,61fa24dc779405a5cef327d07cfd12a135d311f3f6a5d59bf148f860fdc49363
+discovery/hybrid/market/live.mjs,동일,유지,공통,동일 기준 유지,141,141,,,,,effa0bc86f3d6aacbcc6fb94c13532310b15c6d04ae82ff52677bafa1a4d4dd0,effa0bc86f3d6aacbcc6fb94c13532310b15c6d04ae82ff52677bafa1a4d4dd0
+discovery/hybrid/market/prices.mjs,동일,유지,공통,동일 기준 유지,115,115,,,,,87cbe8f24ae07ebe48d3c424be362c816ba88bb4a8b590697010f77aad2908e8,87cbe8f24ae07ebe48d3c424be362c816ba88bb4a8b590697010f77aad2908e8
+discovery/hybrid/market/pulse-brief.mjs,동일,유지,공통,동일 기준 유지,55,55,,,,,14d4a6b5975f9f5e047d2ca8ec06aafdfbcaf7a7760b8078716a65772f30d67c,14d4a6b5975f9f5e047d2ca8ec06aafdfbcaf7a7760b8078716a65772f30d67c
+discovery/hybrid/market/questions.mjs,개발만,폐기,L2,정규식 큐의 운영 선별권 제거. 진단용 제목 태그만 유지,0,84,,,"inspectCoverage(-→66), orderQuestions(-→64), questions(-→11), questions.key(-→14), turn(-→63)",,,8034fcc9f3945eaf3e2d57d78b6523746d2539673b15ab68e2dca4420da5f8b9
+discovery/hybrid/market/scan.mjs,양쪽 상이,수정,L2,시장·일정·위험과 산업 조사 분리. 단일 대형 프롬프트 기본 사용 중단,86,206,,,scan(56→145),∅/48-136 56-57/145-146 66-66/155-155 78-78/167-188 82-83/192-203,894f70d9c161b31fd5fae6d69ee52c97eeb56ecb1e06cf1c3207c201deb265bd,41e8b9589084b39efd43f34e0508ca8e2750ceaa5f3aa107c86459835d14e8f2
+discovery/hybrid/market/signals.mjs,양쪽 상이,수정,L2,정정·철회와 기존 가설 연결 보존. 사건별 ID와 원천별 개정 통일,286,297,,,"activeSignals(227→227), selectLeads(275→286)",∅/232-232 ∅/234-243 282-282/293-293,08ed65880e886db89f169b9195af0fbfcc2b8f4f763a3c327f8d1798edaae93f,08bdce25552615ad62fa1b80ff437122d3051aab9e64792dd41303bd97ae74b4
+discovery/hybrid/market/track.mjs,양쪽 상이,유지,L0,"운영판 우선. 거래일과 직전 종가 판정, 별도 위험 전송 보존",128,122,변경,,track(41→40),1-1/∅ 41-41/40-40 72-76/71-71 92-92/∅,94a4d73aacb9d52ff2b326e7301f76c5ffa820eeac804175b72a6d5c0e80150e,a02a6e34eec4356fe890bcfeca7c1c6eef52ab3b7c1a8c82488e17f16c78c3d4
+discovery/hybrid/market/universe.mjs,개발만,수정,L2,고정 입력은 테스트 전용. 실시간 명부와 조정 시세를 구분,0,29,,,"industryGroups(-→8), peerCandidates(-→22), universeAt(-→2)",,,32f81622ed09bc9622739717fb044832048269b30a6e996dd898e49fbb07c0c2
+discovery/hybrid/market/verification.mjs,개발만,수정,L1,원문 문구 일치와 기업 귀속을 분리. 후속 질문 누락 교정,0,72,,,"assessEvidence(-→3), chooseFollowup(-→41)",,,50819529807584ce530813edd52bfe5bf7eec11dd5a35858604c87f5c66cef87
+discovery/hybrid/market/view.mjs,양쪽 상이,수정,L2,정정·철회와 기존 가설 연결 보존. 사건별 ID와 원천별 개정 통일,133,133,,,"actions(49→49), filterNews(30→30)",30-30/30-30 41-41/41-41 47-47/47-47 57-57/57-57,372db0705b1967e2673160ae435e62d50190d824ff63329dbbdb0ce574101e70,785bf952a297f815eebdafe23a2dab508ec427f31f16595fe0529a8cc7244a6f
+discovery/hybrid/memory.test.mjs,동일,유지,공통,동일 기준 유지,163,163,,,,,85aeb779ffd2b050e3f080899e6c35045ce013bd03a50c12e7016a63fe537de4,85aeb779ffd2b050e3f080899e6c35045ce013bd03a50c12e7016a63fe537de4
+discovery/hybrid/memory/001.sql,동일,유지,공통,동일 기준 유지,23,23,,,,,a7943d3b6480192e20d8612af5f66aa635c1440b4c6d21448daef5448b5c2e8a,a7943d3b6480192e20d8612af5f66aa635c1440b4c6d21448daef5448b5c2e8a
+discovery/hybrid/memory/002.sql,동일,유지,공통,동일 기준 유지,11,11,,,,,0caea260903007ddd38ee2dfceea5aa38f1c5d24403835225338d63acea2fc9a,0caea260903007ddd38ee2dfceea5aa38f1c5d24403835225338d63acea2fc9a
+discovery/hybrid/memory/003.sql,동일,유지,공통,동일 기준 유지,12,12,,,,,812e8f39322437b9a1624128da61ec6fdec6f333117b3c56d3ce77cdc1018921,812e8f39322437b9a1624128da61ec6fdec6f333117b3c56d3ce77cdc1018921
+discovery/hybrid/memory/004.sql,동일,유지,공통,동일 기준 유지,8,8,,,,,e4b8370a352aee36beef5eae2b7cb2109f6c365f00b13202e61f7f2ea5adb7c5,e4b8370a352aee36beef5eae2b7cb2109f6c365f00b13202e61f7f2ea5adb7c5
+discovery/hybrid/memory/005.sql,개발만,유지,L0,"기존 스키마 불변, 파일 DB에 순서대로 이행. 확장은 차기 마이그레이션",0,30,,,,,,3e75f899038d7bc3013eb218d216592d8336421e2bee09fe2c653721fdf73939
+discovery/hybrid/memory/006.sql,개발만,유지,L0,"기존 스키마 불변, 파일 DB에 순서대로 이행. 확장은 차기 마이그레이션",0,39,,,,,,475daee1ba07158cafbdb0c618efc05b20f16b359df2d47bacce9c0a9199927f
+discovery/hybrid/memory/aaoi.json,동일,유지,공통,동일 기준 유지,17,17,,,,,eb3aa71983e3a5cdb0e6aadda1b8e984bca5d57a3d4bfc067fe1d7451343df36,eb3aa71983e3a5cdb0e6aadda1b8e984bca5d57a3d4bfc067fe1d7451343df36
+discovery/hybrid/memory/brief.mjs,동일,유지,공통,동일 기준 유지,107,107,,,,,3c3766a1fe9ea17a14e385b6fd199f05a004b80971696ed4faa823e87b98c1e1,3c3766a1fe9ea17a14e385b6fd199f05a004b80971696ed4faa823e87b98c1e1
+discovery/hybrid/memory/cases.mjs,개발만,수정,L3,회사·제품·사건·기간 키를 대조하고 신규 가설과 입증 상태 분리,0,189,,,"asOf(-→44), canonical(-→9), clean(-→3), expertVersion(-→136), expertVersion.h(-→141), id(-→19), importLegacy(-→167), importLegacy.mark(-→170), registerCase(-→56), rememberFact(-→24), utc(-→23), watchVersion(-→107), watchVersion.one(-→108)",,,d646a856a94db1ae2b3f7463fa7e8d3e1f674c1e83f93f701566d148803d5a2c
+discovery/hybrid/memory/delivery.mjs,개발만,수정,L4,판단·상단·채널 노출·결과의 키 분리와 중복 방지,0,220,,,"commit(-→111), delivered(-→206), evidence(-→29), evidence.h(-→65), releaseFor(-→7), schedule(-→17)",,,3ab4666f7f07cfa69340e43e2ee02fde6eb1f26cdfc31addf24fef6c73571912
+discovery/hybrid/memory/ecosystem.mjs,개발만,수정,L3,근거 개정과 재조회 상태 누적. 최근 6건 외에도 대상별 조회,0,80,,,"appendRevision(-→47), graphAt(-→2), graphAt.rows(-→3), node(-→35), saveObservation(-→67)",,,b8b824a987df83a44f60eb99f1c02be53ee7acbac6e5901e2f591cc663737dce
+discovery/hybrid/memory/journal.mjs,양쪽 상이,수정,L0,파일/메모리 이행 경로 일치. 실험별 무제한 예산 분기 제거,116,127,,,"journal(12→14), journal.charge(78→84)",∅/6-6 12-12/13-14 ∅/26-29 100-100/106-106 115-115/121-126,3ec03c6155e17da46ef7eb21372d3f0495f4fee1e5cd7aa4e016982413e631df,1703bca00ecfda9337a2b82fc1aeb37103398de24fa2ff8898c5dfaa29a3f92d
+discovery/hybrid/memory/leads.mjs,개발만,수정,L3,근거 개정과 재조회 상태 누적. 최근 6건 외에도 대상별 조회,0,42,,,"recordHints(-→36), recordLead(-→3), recordProposals(-→22)",,,b5c3bf3fc4f50eb2e1056b161fc2900ba3ff5d318b86dad15eb70c36c521a853
+discovery/hybrid/memory/market.mjs,동일,유지,공통,동일 기준 유지,101,101,,,,,61fe4f5ce3a1339b8f37830d5d0f9132515aa6efdd466671a0ea7c564a5e4b5b,61fe4f5ce3a1339b8f37830d5d0f9132515aa6efdd466671a0ea7c564a5e4b5b
+discovery/hybrid/memory/recheck.mjs,양쪽 상이,수정,L3,제품 매출 밖의 사용량·권리·재점화·반증 질문도 허용,82,83,,,recheck(11→11),25-27/25-26 40-40/39-39 49-50/48-51,3892712db1f1a73c31450cec1895ad8a0bded9a302fbd872718dc35069a5de9b,7055f73eb24c1a6b018216edb87c99828dc8a53cb000d14381baabae9d6cef7a
+discovery/hybrid/memory/replay.mjs,동일,유지,공통,동일 기준 유지,59,59,,,,,fdce3c8a60bdbc6feca62df254bfdde6dda4addc0a52d71feeccab4c29d2fdea,fdce3c8a60bdbc6feca62df254bfdde6dda4addc0a52d71feeccab4c29d2fdea
+discovery/hybrid/memory/research.json,동일,유지,공통,동일 기준 유지,11,11,,,,,12e10c22bf3601a4828527573af27bbdaaa656346fa5d3d0121f24e5f5c273e2,12e10c22bf3601a4828527573af27bbdaaa656346fa5d3d0121f24e5f5c273e2
+discovery/hybrid/memory/watch.mjs,양쪽 상이,수정,L3,회사·제품·사건·기간 키를 대조하고 신규 가설과 입증 상태 분리,251,265,,,"seed(26→27), update(146→153)",∅/26-26 ∅/47-47 ∅/81-85 ∅/159-160 ∅/215-219,3fe1fa0d337d959daf6ca765aaa96eeb79a93ca4faca2de3f68ac42164183374,c3a8469a24eea6b18917b530fcc6db2518131c84aeeb3baa900fad4df10c75db
+discovery/hybrid/ops/brief.mjs,동일,수정,L0,시계·예산·실제 적용 가능한 사용량 정보를 명시,91,91,,,,,eafe9d455e4a252f2afa7851c3cf24d2d89cf0e8c12ba4f7ed22dc60a99dd11e,eafe9d455e4a252f2afa7851c3cf24d2d89cf0e8c12ba4f7ed22dc60a99dd11e
+discovery/hybrid/ops/plan.mjs,동일,수정,L0,시계·예산·실제 적용 가능한 사용량 정보를 명시,174,174,,,,,1f8a79893d1d91a72bb08afbce82102bde129975997738b96890db80e4f68e20,1f8a79893d1d91a72bb08afbce82102bde129975997738b96890db80e4f68e20
+discovery/hybrid/ops/worker.mjs,양쪽 상이,수정,L0,경로·권한·전략과 호출 예산을 분리. 기본 동작 G1.3,114,116,,,execute(9→10),∅/7-7 ∅/11-11,b4ecfca41b23dbd7bc72ca951b14d38d1c656a94a20ae8d88b16f1877c2e4ac3,83fa4544dbfa7d4862169f5047959ccdf85afe20c118c253e8e687f06662ddfb
+discovery/hybrid/pages.mjs,동일,유지,공통,동일 기준 유지,12,12,,,,,42d68749b85c3411ca64bbae75d090cac2e695088c88c843f4f71c353aedfd10,42d68749b85c3411ca64bbae75d090cac2e695088c88c843f4f71c353aedfd10
+discovery/hybrid/pages.test.mjs,동일,유지,공통,동일 기준 유지,60,60,,,,,aa39f1f4d10f1942960d0432e561c84f8d07646702d4d1ee81da8769758adb01,aa39f1f4d10f1942960d0432e561c84f8d07646702d4d1ee81da8769758adb01
+discovery/hybrid/probe.mjs,동일,유지,공통,동일 기준 유지,38,38,,,,,0db21af161c3f3c2ad8d3bd674aef57e8f3868dde09956f96d6cfe96d942add8,0db21af161c3f3c2ad8d3bd674aef57e8f3868dde09956f96d6cfe96d942add8
+discovery/hybrid/prompts/companies-next.ko.md,개발만,수정,L1,같은 지출·독립적 병목·기대 변화·비교 전용 회사 구분,0,4,,,,,,a46d89ff04dbad82c61769bc0a8257567c602b9490e00a7350d61a4f13662851
+discovery/hybrid/prompts/companies.ko.md,개발만,수정,L1,같은 지출·독립적 병목·기대 변화·비교 전용 회사 구분,0,7,,,,,,4b4b0219c516e726bc503c3940e286a6241f2773fea056944703cd34209e0da2
+discovery/hybrid/prompts/market.ko.md,동일,수정,L1,공통 조사 경계에 가설·대안·후속 기업 구분 추가,13,13,,,,,1f46a2de102d1c202943667206725dbebf7505ea1a9abcab5e526b1d4c0734b0,1f46a2de102d1c202943667206725dbebf7505ea1a9abcab5e526b1d4c0734b0
+discovery/hybrid/provider.test.mjs,동일,유지,공통,동일 기준 유지,189,189,,,,,33c466112a40f34cc727e8864c3253402bd732ffa3dd9fd0f0795ffa9b92f869,33c466112a40f34cc727e8864c3253402bd732ffa3dd9fd0f0795ffa9b92f869
+discovery/hybrid/pulse.mjs,양쪽 상이,유지,L0,"운영판 우선. 거래일과 직전 종가 판정, 별도 위험 전송 보존",54,49,변경,,,2-2/∅ 19-24/18-19,f1a20da8738cbbfb5835bd5ba7af91ec4d03e78f43fa6a1a58471ae3d6559794,dd7fdbd114b88fb323c50ce344a7da091570baeb7bbcee2fc0e5be0d90160e57
+discovery/hybrid/pulse.test.mjs,동일,유지,공통,동일 기준 유지,244,244,,,,,83638109469b5e91415b611314a6e0ecc1e869698b0eb5d7225c1e98ff50cc08,83638109469b5e91415b611314a6e0ecc1e869698b0eb5d7225c1e98ff50cc08
+discovery/hybrid/report.mjs,동일,수정,L1,공통 조사 경계에 가설·대안·후속 기업 구분 추가,102,102,,,,,096e03ca8c55bf80a62b5aac5fbe8f02509451c36ee4888351c2777b019834da,096e03ca8c55bf80a62b5aac5fbe8f02509451c36ee4888351c2777b019834da
+discovery/hybrid/research.mjs,양쪽 상이,수정,L1,공통 사건 반론과 기업 고유 주장 분리. 회사별 모델 호출 추가 없음,85,112,,,"discoveredFirms(-→7), research(6→15)",3-3/3-3 ∅/6-14 ∅/93-110,6239b9971912e32eb37dba8a2421028a2c1bc186a4bf2eb6b0e9378fecafe313,4bfade289c60e78105ed0184e01cd69129e311821e7e5f8df5ef59f29ca686e2
+discovery/hybrid/review.mjs,양쪽 상이,수정,L1,공통 사건 반론과 기업 고유 주장 분리. 회사별 모델 호출 추가 없음,72,93,,,companyReview(-→76),∅/73-93,416cbb629b89ad622fb77cab0c535a95b8c607c3c74aeb84d4e03426306f02c5,261bc2ede707d5a2512c9fe591ad76763c38124e86a83064e29ea737198e2e20
+discovery/hybrid/run.mjs,동일,수정,L1,공통 조사 경계에 가설·대안·후속 기업 구분 추가,97,97,,,,,01787743b9b716924b059421a0727e8b6f1d4d83be8cccf17bdd39666c9f9efb,01787743b9b716924b059421a0727e8b6f1d4d83be8cccf17bdd39666c9f9efb
+discovery/hybrid/runtime/capture.py,개발만,유지,L0,개발 전용 격리·단위 진단. 정기운영에 배치하지 않음,0,36,,,,,,9b5dd6ff9d32c8c845f15789b631d0fd155fb88260ae66c71b579b3226b16b9e
+discovery/hybrid/runtime/codex.mjs,양쪽 상이,수정,L0,"실험 실행과 모델 설정 분리, 기기별 경로·검색 상한 적용 여부 표기",158,165,,,"environment(21→21), invoke(90→93)",∅/24-26 99-104/102-111,98c8183f8c77be5d02b1cb83cd7b3dc2478c2c9325159a8a00e0a00d56365470,d04a749aefc8de3824c4d04069b762ec3cec22554902abf93beb01d7f631d790
+discovery/hybrid/runtime/config.mjs,동일,유지,공통,동일 기준 유지,64,64,,,,,6061f084f1179c04d42b4725f735fcd26fcebb8ebe0810e256415d95ac50e87d,6061f084f1179c04d42b4725f735fcd26fcebb8ebe0810e256415d95ac50e87d
+discovery/hybrid/runtime/coverage.mjs,개발만,유지,L0,개발 전용 격리·단위 진단. 정기운영에 배치하지 않음,0,26,,,,,,3dc277d1afa8ed606651dcf4d67ccfbb888071b667fddbb497c33adf607dc8a5
+discovery/hybrid/runtime/document.py,동일,유지,공통,동일 기준 유지,59,59,,,,,f50229ea77bb05305888ef8048a6e2c3eb3199987e1a60c00cb4a500aef21cd8,f50229ea77bb05305888ef8048a6e2c3eb3199987e1a60c00cb4a500aef21cd8
+discovery/hybrid/runtime/hosted.mjs,동일,수정,L0,시계·예산·실제 적용 가능한 사용량 정보를 명시,162,162,,,,,13d3ff1f82e58c797a1dfdd276097d2fe542972836038fde3e21cd89f6d7b9b3,13d3ff1f82e58c797a1dfdd276097d2fe542972836038fde3e21cd89f6d7b9b3
+discovery/hybrid/runtime/isolated.mjs,개발만,유지,L0,개발 전용 격리·단위 진단. 정기운영에 배치하지 않음,0,13,,,offline(-→7),,,00b141089964f19037ba246edecb274d9c8ddb4f413f2b2be173be612ea70c03
+discovery/hybrid/runtime/lab.mjs,개발만,수정,L0,"실험 실행과 모델 설정 분리, 기기별 경로·검색 상한 적용 여부 표기",0,77,,,,,,a04862810f7e0de45863199f7a98eff489361779f07f5dd4e4c05dfd280996e2
+discovery/hybrid/runtime/observed.mjs,개발만,유지,L0,개발 전용 격리·단위 진단. 정기운영에 배치하지 않음,0,147,,,,,,6e6c84d7d73e7ecba0bef91b9fae454bfd1698d4a48e5a47e33810e8db92cb5a
+discovery/hybrid/runtime/paths.mjs,개발만,수정,L0,경로·권한·전략과 호출 예산을 분리. 기본 동작 G1.3,0,22,,,"denyLive(-→20), localDir(-→14)",,,a5c32c4c9ffe0fbd1dba65a82edac15f320efff74616433d49666efcf0720b32
+discovery/hybrid/runtime/pdf.swift,동일,유지,공통,동일 기준 유지,9,9,,,,,e0873e63d7931a2d34a719711dd15c794c03788c66bca55622eff09800ee03c9,e0873e63d7931a2d34a719711dd15c794c03788c66bca55622eff09800ee03c9
+discovery/hybrid/runtime/provider.mjs,동일,유지,공통,동일 기준 유지,27,27,,,,,89c442c4a0f40a90c26b25f277b220e58f48faeea78be9fa9d029c796aaf028b,89c442c4a0f40a90c26b25f277b220e58f48faeea78be9fa9d029c796aaf028b
+discovery/hybrid/runtime/universe.mjs,개발만,수정,L2,고정 입력은 테스트 전용. 실시간 명부와 조정 시세를 구분,0,49,,,"loadPanel(-→5), refreshUniverse(-→41)",,,d2d955f530e492f716837f86b4fc10ef40c3af8dd904330f7e90505676a166be
+discovery/hybrid/schedule.py,동일,수정,L0,시계·예산·실제 적용 가능한 사용량 정보를 명시,82,82,,,,,2f17825e30d22bb3394c4c37802c865b45340494755d74f857f44a586effa289,2f17825e30d22bb3394c4c37802c865b45340494755d74f857f44a586effa289
+discovery/hybrid/search.mjs,동일,수정,L1,공통 조사 경계에 가설·대안·후속 기업 구분 추가,16,16,,,,,fcbcdd1d231e661b33f72ec20f68f4eff093d08b417566f1f4be5f077c398612,fcbcdd1d231e661b33f72ec20f68f4eff093d08b417566f1f4be5f077c398612
+discovery/hybrid/store.mjs,양쪽 상이,수정,L0,경로·권한·전략과 호출 예산을 분리. 기본 동작 G1.3,52,53,,,,8-8/8-9,5f32241566f9d862364a911dca1f5aa3444807596bc90b5f3cdfb1a0f5e7f0c1,089cf83a477cad3a82ce49906b000174b40c4bde6dff6a0125f4b1c18ca23dfe
+discovery/hybrid/strategies/compare.mjs,개발만,수정,L3,제품별 독립 근거·기간 판정 우선. 중복과 순위 근거 추적,0,50,,,"clean(-→3), compareEvent(-→16), demandKey(-→8)",,,255c89af393e760a5b455b3ddc66d11cd12904377ed97142e4c83057f1f061b8
+discovery/hybrid/strategies/index.mjs,개발만,수정,L3,첫 성공 반환을 기본+비교 실행으로 명시. 복합 전략은 명시적으로만 병합,0,111,,,"discoveryPlan(-→10), discoveryPlan.limit(-→11), freeze(-→49), localOptions(-→41), profile(-→56), profile.decide(-→93), role(-→30)",,,f7ce4e8aea01a96c2348b42a1a0aa48043a8d2e88b621b4e72c86d02fb80278f
+discovery/hybrid/strategies/rotation.mjs,개발만,수정,L3,제품별 독립 근거·기간 판정 우선. 중복과 순위 근거 추적,0,82,,,"order(-→2), rankFields(-→7)",,,801c9ee2e98da00f5d3a516ddc534542800f31d059c917af73e77533e9dc8fdb
+discovery/hybrid/strategies/swing-next.mjs,개발만,수정,L3,제품별 독립 근거·기간 판정 우선. 중복과 순위 근거 추적,0,95,,,"swingNext(-→5), swingNext.clash(-→51)",,,479768d17d60367f4ca480877d6858dab8cf0039a23e84123ecc3e4a1bac536a
+discovery/hybrid/strategies/swing.mjs,개발만,폐기,L3,기존판 비교 함수로 한시 보존. 공통 assess 이전 후 이중 순위 정책 종료,0,121,,,"assess(-→13), gap(-→79), known(-→2), priceState(-→4), swing(-→83), swing.overlap(-→92)",,,2279a3d2ebe0a614d372b97e56e53f735a1bab04d034085e2f933b30384b3e2c
+discovery/hybrid/tauric-compat.test.mjs,운영만,유지,L0,운영 버전 호환성 회귀 시험 보존,118,0,변경,,client(24→-),,18ae67968e2cd2d79735e6a0036d4f37872925a500ff662ce5eb136d30ce413b,
+discovery/hybrid/trial.mjs,양쪽 상이,수정,L0,경로·권한·전략과 호출 예산을 분리. 기본 동작 G1.3,63,73,,,,∅/11-13 12-43/15-53 ∅/56-67 47-58/69-72 60-63/∅,77b4e0ba6df37b8f13932fea7f122c7c84db396c476b251c5b490282a561f60f,f4295bd4b85a13d7ef1c7fe74f6b841710060617a2970cd6f8c19ed573406ec1
+discovery/hybrid/trial.test.mjs,동일,유지,공통,동일 기준 유지,135,135,,,,,2b6984aa5d5d1d716f2ed8242f52ec08c71a2826ef2f19c19b9d03a7969f1d03,2b6984aa5d5d1d716f2ed8242f52ec08c71a2826ef2f19c19b9d03a7969f1d03
+discovery/hybrid/tsconfig.json,동일,유지,공통,동일 기준 유지,1,1,,,,,22f262c30b9cba55f798bf9bd4220b5bf9282aee50d11a9f1629357fccffaa9d,22f262c30b9cba55f798bf9bd4220b5bf9282aee50d11a9f1629357fccffaa9d
+discovery/hybrid/watch.mjs,동일,유지,공통,동일 기준 유지,42,42,,,,,4b3ac1642b55073d916282f99fd9684e934680b6cc2d3efaaf7ee14f83c248ec,4b3ac1642b55073d916282f99fd9684e934680b6cc2d3efaaf7ee14f83c248ec
+discovery/hybrid/x-chrome.test.mjs,동일,유지,공통,동일 기준 유지,482,482,,,,,cf43a3fa35695b08b8356ddb15739d8fcbc2133e80b4f1cdf2b77115f0234508,cf43a3fa35695b08b8356ddb15739d8fcbc2133e80b4f1cdf2b77115f0234508
+discovery/market.ts,동일,유지,공통,동일 기준 유지,49,49,,,,,284f8b4137745b55a5fc2f7bdf770efc24270b6f6291961fb8ca83d02581be15,284f8b4137745b55a5fc2f7bdf770efc24270b6f6291961fb8ca83d02581be15
+discovery/read.ts,동일,유지,공통,동일 기준 유지,30,30,,,,,c4526dc114e355b2267a90748324905fce3fab0896e5dded576e66c4d9488bf9,c4526dc114e355b2267a90748324905fce3fab0896e5dded576e66c4d9488bf9
+discovery/replay-check.ts,동일,유지,공통,동일 기준 유지,80,80,,,,,1460c834e3b94fdd9cabc40705a5145f9a1b3a3c6f14fcdb639e76fbf37db7d2,1460c834e3b94fdd9cabc40705a5145f9a1b3a3c6f14fcdb639e76fbf37db7d2
+discovery/report.ts,양쪽 상이,유지,L0,초기 G1 기준 명부와 현행 레이더 명부 분리 유지,281,281,변경,,,96-96/96-96,79bd6c102337a360af603d014e982150262af69d86116f99524a12007f42b602,f703e192c4efcbba3f0e422de36256d16bd53c580ad4a0dc42ab4958e5ca14b4
+discovery/store.ts,동일,유지,공통,동일 기준 유지,445,445,,,,,2f9228d91539936843f3877f9487e83b835a43dfb2454b87530148f5da67772c,2f9228d91539936843f3877f9487e83b835a43dfb2454b87530148f5da67772c
+discovery/tsconfig.json,동일,유지,공통,동일 기준 유지,1,1,,,,,ebe497cb72552d2b844c0d764d7e08e84e7113d042c47d9b4de7b6a4061065cc,ebe497cb72552d2b844c0d764d7e08e84e7113d042c47d9b4de7b6a4061065cc
+discovery/v11/README.md,동일,유지,공통,동일 기준 유지,74,74,,,,,67fb7d1171c794b52c01d1d7f1a186b8193b0b6646dbf9748d550d4505faa8b7,67fb7d1171c794b52c01d1d7f1a186b8193b0b6646dbf9748d550d4505faa8b7
+discovery/v11/collect.mjs,동일,유지,공통,동일 기준 유지,74,74,,,,,2135c80dc752563409753e7539b9f19dfcc1f255169738abecadbfc222cc6c47,2135c80dc752563409753e7539b9f19dfcc1f255169738abecadbfc222cc6c47
+discovery/v11/examples.ts,동일,유지,공통,동일 기준 유지,72,72,,,,,0b053acec9f156ccfe3fe8f3763b74516624431db29b8be6cc2f18a2e4eeff79,0b053acec9f156ccfe3fe8f3763b74516624431db29b8be6cc2f18a2e4eeff79
+discovery/v11/followup.ts,동일,유지,공통,동일 기준 유지,73,73,,,,,ae408a1e6d034a2469a26d65654203242a2a3d667d5672dd129edede31f8e27b,ae408a1e6d034a2469a26d65654203242a2a3d667d5672dd129edede31f8e27b
+discovery/v11/freeze.mjs,동일,유지,공통,동일 기준 유지,27,27,,,,,e24cea070f7c7d5dc8355b06746e6a031778ea3824511672bcf8f66c4187e482,e24cea070f7c7d5dc8355b06746e6a031778ea3824511672bcf8f66c4187e482
+discovery/v11/g11.test.ts,동일,유지,공통,동일 기준 유지,236,236,,,,,b034e2543b901e1e553cf5c9282d4560287273695f7c92e996823197ad7f43b5,b034e2543b901e1e553cf5c9282d4560287273695f7c92e996823197ad7f43b5
+discovery/v11/inputs.ts,동일,유지,공통,동일 기준 유지,274,274,,,,,cc9a42378968a46228056aec9efd4cab2b0316ff136560e6644333ea9e683669,cc9a42378968a46228056aec9efd4cab2b0316ff136560e6644333ea9e683669
+discovery/v11/io.ts,동일,유지,공통,동일 기준 유지,29,29,,,,,47ad8afc4dbaa52bd9ee38f5d7f3515111e0b814b330fe17691ec36028c32389,47ad8afc4dbaa52bd9ee38f5d7f3515111e0b814b330fe17691ec36028c32389
+discovery/v11/ledger.ts,동일,유지,공통,동일 기준 유지,66,66,,,,,b539b2503baa695933b9fbdda4f914bd0720290aaa0765f6bc89a7aaa795a264,b539b2503baa695933b9fbdda4f914bd0720290aaa0765f6bc89a7aaa795a264
+discovery/v11/logic.ts,동일,유지,공통,동일 기준 유지,274,274,,,,,6ee9b6bda580f8022787146d0edeec1e6fd28e1e3de6429f93b064e81937102e,6ee9b6bda580f8022787146d0edeec1e6fd28e1e3de6429f93b064e81937102e
+discovery/v11/manifest.ts,동일,유지,공통,동일 기준 유지,148,148,,,,,a07d2d96b42032ad948f427b3e4ab6329619b535608b67727b9968e57f13621e,a07d2d96b42032ad948f427b3e4ab6329619b535608b67727b9968e57f13621e
+discovery/v11/measure.ts,동일,유지,공통,동일 기준 유지,136,136,,,,,6bfbe72a9c5b8fe9165a804c1c776d56709e5aa76972a99bd536e9043c43d579,6bfbe72a9c5b8fe9165a804c1c776d56709e5aa76972a99bd536e9043c43d579
+discovery/v11/production.py,동일,유지,공통,동일 기준 유지,72,72,,,,,8b2b4d483aaf22445adbcf4b5737c6083f3354219640f9058c6392243c381a30,8b2b4d483aaf22445adbcf4b5737c6083f3354219640f9058c6392243c381a30
+discovery/v11/report.ts,동일,유지,공통,동일 기준 유지,110,110,,,,,d8842c1d807a3fb9b3a5db192a10c3fc68f01902a2c04fbbe1818519a6d84a2e,d8842c1d807a3fb9b3a5db192a10c3fc68f01902a2c04fbbe1818519a6d84a2e
+discovery/v11/research.mjs,동일,유지,공통,동일 기준 유지,122,122,,,,,7f9278f202bbbbcad5a5cff775fcf68407d4c7375d33d8a51f9a2b8eb778fca1,7f9278f202bbbbcad5a5cff775fcf68407d4c7375d33d8a51f9a2b8eb778fca1
+discovery/v11/result.ts,동일,유지,공통,동일 기준 유지,66,66,,,,,e4a9e2fb8bc0e8481bd5e14e43844105f0e4e07949f9f3b7589dad55c87101a5,e4a9e2fb8bc0e8481bd5e14e43844105f0e4e07949f9f3b7589dad55c87101a5
+discovery/v11/shadow.ts,동일,유지,공통,동일 기준 유지,102,102,,,,,828a3926f770d1aeeb0dc4ff63101b10c6836b0e5838c5da386644ab7f5893b6,828a3926f770d1aeeb0dc4ff63101b10c6836b0e5838c5da386644ab7f5893b6
+discovery/v11/tsconfig.json,동일,유지,공통,동일 기준 유지,1,1,,,,,739495074049ae1b5de6808e5a85466c51fb1c6f0b746cac46dfd6668e3ae514,739495074049ae1b5de6808e5a85466c51fb1c6f0b746cac46dfd6668e3ae514
+discovery/v11/types.ts,동일,유지,공통,동일 기준 유지,113,113,,,,,d5d701a204dadd6a42c1e26b4a8874b0970ec1f50c75bc1fb7b1d81ed3d78076,d5d701a204dadd6a42c1e26b4a8874b0970ec1f50c75bc1fb7b1d81ed3d78076
+discovery/v12/README.md,동일,유지,공통,동일 기준 유지,57,57,,,,,628ed0d675929940132b2205396a64c3384a564c4adfe0f637b3587e86b738e8,628ed0d675929940132b2205396a64c3384a564c4adfe0f637b3587e86b738e8
+discovery/v12/alternatives.mjs,동일,유지,공통,동일 기준 유지,21,21,,,,,9ed40f00c677a6a072132fdeaf1088acabee5751bdb769743a24e80271489097,9ed40f00c677a6a072132fdeaf1088acabee5751bdb769743a24e80271489097
+discovery/v12/batch.mjs,동일,유지,공통,동일 기준 유지,35,35,,,,,8fb0e1b207fb08840f78c02de195d95e861ec32531174106908c27f04b45b249,8fb0e1b207fb08840f78c02de195d95e861ec32531174106908c27f04b45b249
+discovery/v12/collect.mjs,동일,유지,공통,동일 기준 유지,50,50,,,,,cd13c6860c31809fe32fbc006034aa3488aa45ee8f2d805487de10a06e3dcf2a,cd13c6860c31809fe32fbc006034aa3488aa45ee8f2d805487de10a06e3dcf2a
+discovery/v12/edition.mjs,동일,유지,공통,동일 기준 유지,18,18,,,,,eb4a66e9e7d2e40079fa0fbd4e6ee7f2c2eaffe315789cac52fd537743121b77,eb4a66e9e7d2e40079fa0fbd4e6ee7f2c2eaffe315789cac52fd537743121b77
+discovery/v12/evidence.ts,동일,유지,공통,동일 기준 유지,295,295,,,,,ea946ea0c7239f8c8d117f66b2de8fc84ba01aa3e944b53bf6d24e14896fa0e3,ea946ea0c7239f8c8d117f66b2de8fc84ba01aa3e944b53bf6d24e14896fa0e3
+discovery/v12/freeze.mjs,동일,유지,공통,동일 기준 유지,140,140,,,,,b4ad63096ac3b332e91c4fd0ea1687bf781064ab4dffb4e9d966d142c6a429e1,b4ad63096ac3b332e91c4fd0ea1687bf781064ab4dffb4e9d966d142c6a429e1
+discovery/v12/g12.test.ts,동일,유지,공통,동일 기준 유지,190,190,,,,,7d67bdd56224996c09aba55e66bbe063358d05b8c536831a4ed2d2f5976a5147,7d67bdd56224996c09aba55e66bbe063358d05b8c536831a4ed2d2f5976a5147
+discovery/v12/ideas.mjs,동일,유지,공통,동일 기준 유지,25,25,,,,,ac216151543ba864b37221d21b5b1252e9e7da0c66bd3a8e2e871eedefd5fe83,ac216151543ba864b37221d21b5b1252e9e7da0c66bd3a8e2e871eedefd5fe83
+discovery/v12/investigate.mjs,동일,유지,공통,동일 기준 유지,133,133,,,,,a4bd2b1abc3384963c70253fc71113d9ff058e9290c87e5540186590f2ac2739,a4bd2b1abc3384963c70253fc71113d9ff058e9290c87e5540186590f2ac2739
+discovery/v12/library.ts,동일,유지,공통,동일 기준 유지,35,35,,,,,0dd08f350e1fed192c73f03b8b3e3168eb2fd4474c61a2ca63c6e27be9fffa1b,0dd08f350e1fed192c73f03b8b3e3168eb2fd4474c61a2ca63c6e27be9fffa1b
+discovery/v12/model.mjs,동일,유지,공통,동일 기준 유지,76,76,,,,,50ee34a57af395c6af5991c5f38724079ea24015919ca512c19b88d041dea546,50ee34a57af395c6af5991c5f38724079ea24015919ca512c19b88d041dea546
+discovery/v12/monitor.ts,동일,유지,공통,동일 기준 유지,31,31,,,,,19b0ef4ee97913ee5622c461127bde26ede6374c18298d314dfee3ea0f3b1688,19b0ef4ee97913ee5622c461127bde26ede6374c18298d314dfee3ea0f3b1688
+discovery/v12/ports.ts,동일,유지,공통,동일 기준 유지,137,137,,,,,c28f201fa217432b6f629720517acdcbacba3d497d8dc4173956e093da7e46f3,c28f201fa217432b6f629720517acdcbacba3d497d8dc4173956e093da7e46f3
+discovery/v12/recheck.mjs,동일,유지,공통,동일 기준 유지,31,31,,,,,388df5193267ca7d4d405d1e4057462a1c83607455cf94edf589f495438a3d72,388df5193267ca7d4d405d1e4057462a1c83607455cf94edf589f495438a3d72
+discovery/v12/report.mjs,동일,유지,공통,동일 기준 유지,99,99,,,,,c0705dda23d1839e63a8e8ef35f4f0953b0e0fdbdbf23553d79b4eeb14e9700f,c0705dda23d1839e63a8e8ef35f4f0953b0e0fdbdbf23553d79b4eeb14e9700f
+discovery/v12/research.ts,동일,유지,공통,동일 기준 유지,141,141,,,,,296dfa0b0ecb3788d8d512abb0193736a095cfcb99a424e21f90742fc09d8e6b,296dfa0b0ecb3788d8d512abb0193736a095cfcb99a424e21f90742fc09d8e6b
+discovery/v12/review.ts,동일,유지,공통,동일 기준 유지,28,28,,,,,863c922ede9bcb75af0559891f988c1842c1478a6da0f61255687ab8c624c9e3,863c922ede9bcb75af0559891f988c1842c1478a6da0f61255687ab8c624c9e3
+discovery/v12/run.mjs,동일,유지,공통,동일 기준 유지,29,29,,,,,712490d0eee15ac3df8bcee92a606c6ee6d31d0ed93f917a61c0395d5eb77fe1,712490d0eee15ac3df8bcee92a606c6ee6d31d0ed93f917a61c0395d5eb77fe1
+discovery/v12/settings.ts,동일,유지,공통,동일 기준 유지,29,29,,,,,1ade3dc4f6d58f046cf055968d8339f7b993af5af57eb58c62208abec3addabe,1ade3dc4f6d58f046cf055968d8339f7b993af5af57eb58c62208abec3addabe
+discovery/v12/source.mjs,동일,유지,공통,동일 기준 유지,132,132,,,,,a4538c9d5d264804979893143c5795293f47163d44680eac56691b37699ba733,a4538c9d5d264804979893143c5795293f47163d44680eac56691b37699ba733
+discovery/v12/store.ts,동일,유지,공통,동일 기준 유지,31,31,,,,,843d04a248bc24ee4bd1bea6e1a7d5e51ca1af52002a0ebaae9ddbf746c235ad,843d04a248bc24ee4bd1bea6e1a7d5e51ca1af52002a0ebaae9ddbf746c235ad
+discovery/v12/tsconfig.json,동일,유지,공통,동일 기준 유지,1,1,,,,,739495074049ae1b5de6808e5a85466c51fb1c6f0b746cac46dfd6668e3ae514,739495074049ae1b5de6808e5a85466c51fb1c6f0b746cac46dfd6668e3ae514
+discovery/verification.ts,동일,유지,공통,동일 기준 유지,72,72,,,,,21efa420191f641fc4f919046838a8d295bb25b2b95fbad60b8c101f04147a9a,21efa420191f641fc4f919046838a8d295bb25b2b95fbad60b8c101f04147a9a
+dist/agents/agent-file.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,81,81,,,,,8cf255f1d38710f3764c15f026bd35ed3883191a498d0930ebc4efb659d18752,8cf255f1d38710f3764c15f026bd35ed3883191a498d0930ebc4efb659d18752
+dist/agents/budget.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,93,93,,,,,67a722ee3ed4ada1198eb157fec4737af727e9c2de60542655d239eedf8db482,67a722ee3ed4ada1198eb157fec4737af727e9c2de60542655d239eedf8db482
+dist/agents/builtin.generated.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,242,242,,,,,fc756ef1a38e4da446ea3be83c214605dedea05849ca9affe59288f766a52575,fc756ef1a38e4da446ea3be83c214605dedea05849ca9affe59288f766a52575
+dist/agents/catalog.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,148,148,,,,,aa25ab767e6bcb7804afca969ccd18a7c4d837ff582e7e90145232aeea909993,aa25ab767e6bcb7804afca969ccd18a7c4d837ff582e7e90145232aeea909993
+dist/agents/index.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,4,4,,,,,93a9b58810daeb4e959d24a0092a8afe9e947adfe18697862839a5cebc31c537,93a9b58810daeb4e959d24a0092a8afe9e947adfe18697862839a5cebc31c537
+dist/agents/loop.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,463,463,,,,,e336d7f407a8d3a296448d47188df8f2220e84786636008ac99dba6dd6f2c29c,e336d7f407a8d3a296448d47188df8f2220e84786636008ac99dba6dd6f2c29c
+dist/agents/prompts.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,118,118,,,,,c9f175cc1006779550963d51fd52a162521ff49023cfadc1d01b4910e0f5516a,c9f175cc1006779550963d51fd52a162521ff49023cfadc1d01b4910e0f5516a
+dist/agents/recovery.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,127,127,,,,,6168ead0bcf8a981926e6a3d3e98533dfc13e006417aff1e683a3dba8990492e,6168ead0bcf8a981926e6a3d3e98533dfc13e006417aff1e683a3dba8990492e
+dist/agents/skill-dir.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,92,92,,,,,fe1ceea66a46acf90bc2bccfb6a60ab1eab4a6017619012c293bfbed1f57aa03,fe1ceea66a46acf90bc2bccfb6a60ab1eab4a6017619012c293bfbed1f57aa03
+dist/agents/skill-file.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,145,145,,,,,ba43f1c8dc083066b694e22acd07bc04435da6bd62a4dfade3f1e95c932c3b82,ba43f1c8dc083066b694e22acd07bc04435da6bd62a4dfade3f1e95c932c3b82
+dist/cli/ChatApp.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,848,848,,,,,6b057cfc96ff0eb9d7e82b8e441bb2c3e945cc4633244445f281633990b75de9,6b057cfc96ff0eb9d7e82b8e441bb2c3e945cc4633244445f281633990b75de9
+dist/cli/ChoiceList.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,44,44,,,,,e9bf8f6acdf2442a07e9dfab8c70fe30ce4330f7cee7dfff9dcf59e1948fda48,e9bf8f6acdf2442a07e9dfab8c70fe30ce4330f7cee7dfff9dcf59e1948fda48
+dist/cli/CommandMenu.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,37,37,,,,,3a28baa80244b4734d49738329f3d2bc084c7a56adf929a85cbbd2caae7051f9,3a28baa80244b4734d49738329f3d2bc084c7a56adf929a85cbbd2caae7051f9
+dist/cli/Composer.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,55,55,,,,,eaddd1fe3c1158cfc84a5bb498964c27914670c5443a1089b9b67a20df12fda7,eaddd1fe3c1158cfc84a5bb498964c27914670c5443a1089b9b67a20df12fda7
+dist/cli/Footer.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,66,66,,,,,b763a446d4edd47417783b144e53ec30f62fcf0160f837dc30525c0373b6686e,b763a446d4edd47417783b144e53ec30f62fcf0160f837dc30525c0373b6686e
+dist/cli/Status.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,60,60,,,,,894cabe5c8bd02bd3f9ee6dafc05d747fd1af209d2c0158ebff224af2b46e990,894cabe5c8bd02bd3f9ee6dafc05d747fd1af209d2c0158ebff224af2b46e990
+dist/cli/Transcript.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,668,668,,,,,6d042df8dec699958782b51be9e3ab7f3eea39fe67233237b40c09af76fc93c2,6d042df8dec699958782b51be9e3ab7f3eea39fe67233237b40c09af76fc93c2
+dist/cli/Welcome.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,62,62,,,,,21b77237d27192ad801578f2d36a935f158813a73805cebf69b4de5b92c9050d,21b77237d27192ad801578f2d36a935f158813a73805cebf69b4de5b92c9050d
+dist/cli/args.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,69,69,,,,,1df1efb5e8dd8d2396f1c17a65602aad569e35a014b0e626503b9f778d6b932b,1df1efb5e8dd8d2396f1c17a65602aad569e35a014b0e626503b9f778d6b932b
+dist/cli/changelog.generated.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,109,109,,,,,8471ad1bc166c46228eb17883565da0741b610b49e7b21cf3855597f5ae08121,8471ad1bc166c46228eb17883565da0741b610b49e7b21cf3855597f5ae08121
+dist/cli/clipboard.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,73,73,,,,,3e73a21ed565207c93cefa020e74d811e6cf93d04464bef579b97977ffd86fe8,3e73a21ed565207c93cefa020e74d811e6cf93d04464bef579b97977ffd86fe8
+dist/cli/commands.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,336,336,,,,,3c8373e1928e3722ff517f72393ab2f18fb79a50ddc4b7fbe64bfb450d541220,3c8373e1928e3722ff517f72393ab2f18fb79a50ddc4b7fbe64bfb450d541220
+dist/cli/entities.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,30,30,,,,,14103f80d7eae768007c85638a5413c427818eb670f1d7149e685c6b81e51f66,14103f80d7eae768007c85638a5413c427818eb670f1d7149e685c6b81e51f66
+dist/cli/form/Form.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,129,129,,,,,1a440ce63a7aa3ee71511e3eac92888bb0fc802d3458fbb9211fc1af4a833ad8,1a440ce63a7aa3ee71511e3eac92888bb0fc802d3458fbb9211fc1af4a833ad8
+dist/cli/form/field-state.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,67,67,,,,,8bea21fe386304c8dc16a5d4b4c5223b1712d137da51e7c198e9032fc3a4d974,8bea21fe386304c8dc16a5d4b4c5223b1712d137da51e7c198e9032fc3a4d974
+dist/cli/form/form-step.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,107,107,,,,,b744e367cb35ccc30c4f99d4b37be43a0665f5ee2e49b6a00f2c2cd5a8994b89,b744e367cb35ccc30c4f99d4b37be43a0665f5ee2e49b6a00f2c2cd5a8994b89
+dist/cli/form/form-ui.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,7,7,,,,,7ab482d9b96dcf05cf1c304b4692cbb6e090431632b11a315f0125634cba57a7,7ab482d9b96dcf05cf1c304b4692cbb6e090431632b11a315f0125634cba57a7
+dist/cli/form/picker-state.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,100,100,,,,,c5055f2695fee5489172e5485d1973c5041bb072c374c3bd1cd39d7b294df972,c5055f2695fee5489172e5485d1973c5041bb072c374c3bd1cd39d7b294df972
+dist/cli/form/question-state.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,59,59,,,,,f0a250cb2224524e9183a6bbc1eedc8119336d3da140983e9efc88adc1ecdef1,f0a250cb2224524e9183a6bbc1eedc8119336d3da140983e9efc88adc1ecdef1
+dist/cli/frame.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,13,13,,,,,2806f4d17b0123d0e35d6ec0f956bfadfc7ec90e02fba89487e6fa02b3da9419,2806f4d17b0123d0e35d6ec0f956bfadfc7ec90e02fba89487e6fa02b3da9419
+dist/cli/interactive.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,226,226,,,,,48789517ecac6e52a4b71c47544e1ad771f71673d2aa952ed355febe4fccc6e2,48789517ecac6e52a4b71c47544e1ad771f71673d2aa952ed355febe4fccc6e2
+dist/cli/lex.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,61,61,,,,,df056f6a7d86cbcf1bcf099182fdc583005eeee0de011abcd16a9e3ab39de701,df056f6a7d86cbcf1bcf099182fdc583005eeee0de011abcd16a9e3ab39de701
+dist/cli/line-editor.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,203,203,,,,,a514c3b95566ccb7b3c17294d5c25399661c9659c885755b64f531800f995822,a514c3b95566ccb7b3c17294d5c25399661c9659c885755b64f531800f995822
+dist/cli/links.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,18,18,,,,,6f81c34e5d6085ad5944bc9460e7c92ca914c2ee4b691af32030fa9675bb271f,6f81c34e5d6085ad5944bc9460e7c92ca914c2ee4b691af32030fa9675bb271f
+dist/cli/list.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,26,26,,,,,a71410cc850606a7b19734fdc513090721f95d269a1bb66695f069bf8cef1fb5,a71410cc850606a7b19734fdc513090721f95d269a1bb66695f069bf8cef1fb5
+dist/cli/main.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,415,415,,,,,feab2d13b3adf4b5b171c075106003574593650b1cbc914cbec75cbd01e33bd1,feab2d13b3adf4b5b171c075106003574593650b1cbc914cbec75cbd01e33bd1
+dist/cli/markdown.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,364,364,,,,,7ebe1f1b1d8559ad5cdbe1ee8be5dcf88f2caa1e5c02da29f961510aa3560084,7ebe1f1b1d8559ad5cdbe1ee8be5dcf88f2caa1e5c02da29f961510aa3560084
+dist/cli/match.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,59,59,,,,,faa8416ce0de033a5a6097ebb50f988a66f5e91116b3328d24a20f46cc1dee28,faa8416ce0de033a5a6097ebb50f988a66f5e91116b3328d24a20f46cc1dee28
+dist/cli/output.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,51,51,,,,,99fd462c5e405631f3b18893caa99283e30cd3613d736cbacd32e6b15218e9e7,99fd462c5e405631f3b18893caa99283e30cd3613d736cbacd32e6b15218e9e7
+dist/cli/preview-rows.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,69,69,,,,,68c04b8cf23d34365d6cdb0e6ea3707a2f6ef7800bed7dda16bf152f468c214e,68c04b8cf23d34365d6cdb0e6ea3707a2f6ef7800bed7dda16bf152f468c214e
+dist/cli/questions.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,67,67,,,,,0ebdf58452790f505bc725e41de43405e9e172fa15906d3d652958293eb9e752,0ebdf58452790f505bc725e41de43405e9e172fa15906d3d652958293eb9e752
+dist/cli/report/fonts.generated.json,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,1,1,,,,,b92d37724a8155331b731956e15e6493f101d177945a66b4de939ca4fa17ec73,b92d37724a8155331b731956e15e6493f101d177945a66b4de939ca4fa17ec73
+dist/cli/report/layout.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,139,139,,,,,e84ffb1c75b1dbab8f47665da8af7f1c069c130084936dccc4bb7a3dadd23a63,e84ffb1c75b1dbab8f47665da8af7f1c069c130084936dccc4bb7a3dadd23a63
+dist/cli/report/pdf.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,404,404,,,,,c0255e9861b9093d52482b41066879f22c7f53e2b888323dfa1fb30f7cd45d62,c0255e9861b9093d52482b41066879f22c7f53e2b888323dfa1fb30f7cd45d62
+dist/cli/report/report.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,56,56,,,,,27f17fa9d51d526d36b7069ee7d5c3b5702910588ce3ab04b3c8a64e6d05d361,27f17fa9d51d526d36b7069ee7d5c3b5702910588ce3ab04b3c8a64e6d05d361
+dist/cli/rows.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,152,152,,,,,cb702e6d616d4300ce8efca1677f382718908be0dcaff3b9246607ccd5215ae7,cb702e6d616d4300ce8efca1677f382718908be0dcaff3b9246607ccd5215ae7
+dist/cli/secret.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,118,118,,,,,b6e1cc7a576bdb14d9a091405a89e55d047e9ddd6de59184fd09fa93c6d27dee,b6e1cc7a576bdb14d9a091405a89e55d047e9ddd6de59184fd09fa93c6d27dee
+dist/cli/self-update.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,180,180,,,,,a0820861aba798acbcdf185f71a589d21ee50eb430ae528628c570fa55a3414f,a0820861aba798acbcdf185f71a589d21ee50eb430ae528628c570fa55a3414f
+dist/cli/session-host.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,24,24,,,,,316e13683f880096c2c2704e14f230bbdface5b15dbef014fba0fc0d149722b7,316e13683f880096c2c2704e14f230bbdface5b15dbef014fba0fc0d149722b7
+dist/cli/setup/SetupSteps.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,121,121,,,,,40ef35209e32ffa90a615296f6d67a6658fdf0c7d2a3fe9553e05c438689dd79,40ef35209e32ffa90a615296f6d67a6658fdf0c7d2a3fe9553e05c438689dd79
+dist/cli/setup/setup-actions.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,75,75,,,,,a1a86966717e82d0aeb8aaaee1a3b4955601441242351ef5ca180b6da0db25ce,a1a86966717e82d0aeb8aaaee1a3b4955601441242351ef5ca180b6da0db25ce
+dist/cli/setup/setup-flows.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,407,407,,,,,f98cae9e05638c8fc239e7c25e74085c156a765bfafcd50bd9eb8fddb87abc27,f98cae9e05638c8fc239e7c25e74085c156a765bfafcd50bd9eb8fddb87abc27
+dist/cli/setup/switching.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,43,43,,,,,f10fb932040388f34d1de7b5bc161e4880bc18c85c3da3cd0a8961aa85d9b7d6,f10fb932040388f34d1de7b5bc161e4880bc18c85c3da3cd0a8961aa85d9b7d6
+dist/cli/setup/sync-question.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,23,23,,,,,fa692da05a55946f36199636ac5ff6d8d3962abedcf3f1eb5c5f0caa5fd062cb,fa692da05a55946f36199636ac5ff6d8d3962abedcf3f1eb5c5f0caa5fd062cb
+dist/cli/startup.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,89,89,,,,,16e4c504de352a1308ac999e9112c936b818e7cd160f50b01e670d50e9631cff,16e4c504de352a1308ac999e9112c936b818e7cd160f50b01e670d50e9631cff
+dist/cli/stream-split.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,113,113,,,,,e058c5e34b7fc4e762b9bebccb444951c4189c9b3f31ae145e138681064f9667,e058c5e34b7fc4e762b9bebccb444951c4189c9b3f31ae145e138681064f9667
+dist/cli/subcommands.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,186,186,,,,,55f7547f3f4baab17bac7a75408752881649a73919b1bfc7f265d054be967fe2,55f7547f3f4baab17bac7a75408752881649a73919b1bfc7f265d054be967fe2
+dist/cli/theme-context.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,14,14,,,,,6e5425f7839a4569ab1a3c6dc3258ae3d4caf86c510b23e1c9954a4a0a32d95c,6e5425f7839a4569ab1a3c6dc3258ae3d4caf86c510b23e1c9954a4a0a32d95c
+dist/cli/theme.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,184,184,,,,,15f00fc0cdc29a7b32ac78a503d3a0d6534b50d4d29ca69c6fd9297cc1888828,15f00fc0cdc29a7b32ac78a503d3a0d6534b50d4d29ca69c6fd9297cc1888828
+dist/cli/transcript-export.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,167,167,,,,,982de633a4c49f8e5b4ce606edddcad5c756ad4667f3518da2bf9c7b6a510eaf,982de633a4c49f8e5b4ce606edddcad5c756ad4667f3518da2bf9c7b6a510eaf
+dist/cli/transcript-state.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,857,857,,,,,b8f9f34ae0ce8d52efddb0cb865885d2ace5245a3606bd0d04539c147ed3a245,b8f9f34ae0ce8d52efddb0cb865885d2ace5245a3606bd0d04539c147ed3a245
+dist/cli/update-prompt.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,62,62,,,,,d7ae887371b97a5e911112d8cc1064276bd506b12df6555d104cfa8cf8b1005d,d7ae887371b97a5e911112d8cc1064276bd506b12df6555d104cfa8cf8b1005d
+dist/cli/updates.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,169,169,,,,,41ef7ec5f3c74243748a744bdd7d9807e8a7156ec498fe3f8a8c38d29f14012f,41ef7ec5f3c74243748a744bdd7d9807e8a7156ec498fe3f8a8c38d29f14012f
+dist/cli/whats-new.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,52,52,,,,,5012d19190c7549cdf6b69f0979a117974ad2121e45b8b8cea9f64d024824e4a,5012d19190c7549cdf6b69f0979a117974ad2121e45b8b8cea9f64d024824e4a
+dist/compute/correlation.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,58,58,,,,,5fa84e0162d726a1ffad82e20c0ba6d53a331f4e6a5aa138e130c0b7700e4d61,5fa84e0162d726a1ffad82e20c0ba6d53a331f4e6a5aa138e130c0b7700e4d61
+dist/compute/expression.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,351,351,,,,,e3e6581818a34422d17a6ead53c1603dd0c8cf93e242ecf5d0683da3f4ab8df6,e3e6581818a34422d17a6ead53c1603dd0c8cf93e242ecf5d0683da3f4ab8df6
+dist/compute/indicators.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,589,589,,,,,0c4971d1bf2940fb6a31d5ba0f03e229e64c07f8b4536f97cbb630a7df2b6254,0c4971d1bf2940fb6a31d5ba0f03e229e64c07f8b4536f97cbb630a7df2b6254
+dist/compute/optimize.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,464,464,,,,,7a774319563cc0cf5b282d32478955c472754a4de2c678125a6e95b73198a228,7a774319563cc0cf5b282d32478955c472754a4de2c678125a6e95b73198a228
+dist/compute/portfolio.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,128,128,,,,,41701aa01b06d06ee1fbaa5c31afacbe23ce1dc4cb5e2b771cf6c3a7a5a844b6,41701aa01b06d06ee1fbaa5c31afacbe23ce1dc4cb5e2b771cf6c3a7a5a844b6
+dist/compute/risk.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,262,262,,,,,a55d14f41efdcaf21e351e3c91f5c393fe4d18dfa77592cdcd81b397927f985f,a55d14f41efdcaf21e351e3c91f5c393fe4d18dfa77592cdcd81b397927f985f
+dist/compute/screen.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,116,116,,,,,d3080fcb7ad0ce5f916399a66c1f5df1eca3b7de28f63e5289e87e69aee9ba2f,d3080fcb7ad0ce5f916399a66c1f5df1eca3b7de28f63e5289e87e69aee9ba2f
+dist/compute/series.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,54,54,,,,,fbf9933928e878af2655b0e7241b908578807e4446abc1b1ee3b602e8e7e242c,fbf9933928e878af2655b0e7241b908578807e4446abc1b1ee3b602e8e7e242c
+dist/compute/valuation.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,121,121,,,,,7a0f38c420b32be78f6b970211109f4afbbc1d9b5e2c71a03d6c3d4dc536edb4,7a0f38c420b32be78f6b970211109f4afbbc1d9b5e2c71a03d6c3d4dc536edb4
+dist/config/credentials.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,58,58,,,,,f7684fda90139da047f4c935c8aef49e21b2e7e9e16fc3850a76d295233d3027,f7684fda90139da047f4c935c8aef49e21b2e7e9e16fc3850a76d295233d3027
+dist/config/env.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,32,32,,,,,494cf10835279ee7250fdd634996c9c52198fbddb09e8c3570f2e3b397ae833e,494cf10835279ee7250fdd634996c9c52198fbddb09e8c3570f2e3b397ae833e
+dist/config/history.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,50,50,,,,,0ec3adfb756b084a2fd5023d0a9037635bb1f789d52f69b48e8868a0c0b8ceca,0ec3adfb756b084a2fd5023d0a9037635bb1f789d52f69b48e8868a0c0b8ceca
+dist/config/index.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,17,17,,,,,9e55166136636f764a6d718261f285e9c9bbf7aa7c7abe688f91d15ca51c813f,9e55166136636f764a6d718261f285e9c9bbf7aa7c7abe688f91d15ca51c813f
+dist/config/json.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,27,27,,,,,4cd3582ede6e9cacaa21f5aaa2fdcfa9f8aee37606265a519c51b6c4a8eb78b4,4cd3582ede6e9cacaa21f5aaa2fdcfa9f8aee37606265a519c51b6c4a8eb78b4
+dist/config/limits.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,156,156,,,,,eda5f31120673a4453b23686b48fd14233727bec17d1cff1f0b6184eda5d8a08,eda5f31120673a4453b23686b48fd14233727bec17d1cff1f0b6184eda5d8a08
+dist/config/paths.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,64,64,,,,,89392455a8bef1d86d6ead368226f6c1260a8f26e9fd3d3536b508b18f3f2c99,89392455a8bef1d86d6ead368226f6c1260a8f26e9fd3d3536b508b18f3f2c99
+dist/config/release.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,20,20,,,,,d65f25c945d6aa96f5c156a6e4bf296a2852e341ad131b7ea3fc3b1241175c34,d65f25c945d6aa96f5c156a6e4bf296a2852e341ad131b7ea3fc3b1241175c34
+dist/config/settings.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,402,402,,,,,5e0f051ae5c4b2797e5623f590da3570bebed612cd8d8737bccd1242ecd2f839,5e0f051ae5c4b2797e5623f590da3570bebed612cd8d8737bccd1242ecd2f839
+dist/contracts/agent-hues.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,28,28,,,,,d7adc57b52480d730f28ce0f191971c75855687423002b22415c835f39553d03,d7adc57b52480d730f28ce0f191971c75855687423002b22415c835f39553d03
+dist/contracts/citations.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,87,87,,,,,a7b33f6f8a0b202fafbc696068797664fb38eb3ec1b0e72340a6488d9625b026,a7b33f6f8a0b202fafbc696068797664fb38eb3ec1b0e72340a6488d9625b026
+dist/contracts/dates.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,50,50,,,,,b14cc29790cca5830f2023280c72a1313058477ba982b5035d1eabba858506f8,b14cc29790cca5830f2023280c72a1313058477ba982b5035d1eabba858506f8
+dist/contracts/errors.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,8,8,,,,,8dee729eb00d4eca1dbdf5f787911319f4e2eda05ed2764fc188e491718d085c,8dee729eb00d4eca1dbdf5f787911319f4e2eda05ed2764fc188e491718d085c
+dist/contracts/events.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,286,286,,,,,f4f357fa296f8766c087ad4b179467f87ea4850c328769a71362f5faee97237a,f4f357fa296f8766c087ad4b179467f87ea4850c328769a71362f5faee97237a
+dist/contracts/index.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,12,12,,,,,6461b60b3872505d93f6d5e2147009089aac331228e517a6e48d6c316dbd39f6,6461b60b3872505d93f6d5e2147009089aac331228e517a6e48d6c316dbd39f6
+dist/contracts/limits.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,260,260,,,,,83d05258109b6338415269dc2c38d6982c266d864760d43254f22d7a6e79f6c2,83d05258109b6338415269dc2c38d6982c266d864760d43254f22d7a6e79f6c2
+dist/contracts/messages.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,633,633,,,,,a0186b916880811b09788bd306ca35fe2dc95ac908845f086163300e4b8358ac,a0186b916880811b09788bd306ca35fe2dc95ac908845f086163300e4b8358ac
+dist/contracts/model.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,60,60,,,,,d55010210a8beefd227da615aeaeafa309934d1843471879aa73f807d9718743,d55010210a8beefd227da615aeaeafa309934d1843471879aa73f807d9718743
+dist/contracts/printable.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,21,21,,,,,478fa14a467aa8518238bc20d4cbc6827414cb891958bad610261c94371051c7,478fa14a467aa8518238bc20d4cbc6827414cb891958bad610261c94371051c7
+dist/contracts/product.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,14,14,,,,,c6172c3888fa0cb70d1c4bb7d875fb81a498420c97fac6d97c5c8721eae2c82a,c6172c3888fa0cb70d1c4bb7d875fb81a498420c97fac6d97c5c8721eae2c82a
+dist/data/bounded.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,27,27,,,,,d6965fbfb91792d6a216057dec7fb60b35a3d7e54ad659ecf6e033eb108d41c0,d6965fbfb91792d6a216057dec7fb60b35a3d7e54ad659ecf6e033eb108d41c0
+dist/data/capabilities.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,214,214,,,,,3d8240263420f13950c037007bb5602b4bd2f61a92c0a798baa68734f5b80f6d,3d8240263420f13950c037007bb5602b4bd2f61a92c0a798baa68734f5b80f6d
+dist/data/errors.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,13,13,,,,,0046d39df9e4b705de4e01a72cc1628545cb07560f3a0cc47e6bc9c7669f945c,0046d39df9e4b705de4e01a72cc1628545cb07560f3a0cc47e6bc9c7669f945c
+dist/data/instrument-key.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,47,47,,,,,1f5bd653fc47402bf89bc87c11c9ac3fce7f4f7190045735de0baa764f974fc4,1f5bd653fc47402bf89bc87c11c9ac3fce7f4f7190045735de0baa764f974fc4
+dist/data/polymarket/client.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,122,122,,,,,dec4b0d3e6d41933387f437ed404138c69b9f079f81589730362e62904319f39,dec4b0d3e6d41933387f437ed404138c69b9f079f81589730362e62904319f39
+dist/data/polymarket/provider.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,7,7,,,,,17a18ab69c23468379f1c690f813ff72932a917022359e43696b51141d6bf9ae,17a18ab69c23468379f1c690f813ff72932a917022359e43696b51141d6bf9ae
+dist/data/request-scope.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,60,60,,,,,80ab862a4435f40f4f340bb74bfd2c90cc2c8685249569f13aad8778aee3392d,80ab862a4435f40f4f340bb74bfd2c90cc2c8685249569f13aad8778aee3392d
+dist/data/router.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,202,202,,,,,3a684bce052e7aae979756234146c58e8d7465f70b9a64c99a0650abc8d88a06,3a684bce052e7aae979756234146c58e8d7465f70b9a64c99a0650abc8d88a06
+dist/data/routes.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,18,18,,,,,12ebcc54d70c4769af28b280f57f10f47e5858f029590b8c2518e36474da0878,12ebcc54d70c4769af28b280f57f10f47e5858f029590b8c2518e36474da0878
+dist/data/tauric/applications.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,110,110,,,,,30ec626954fc4180bb993aed71d237dcbc3be02cd21efd3933f8efb6fc7cac12,30ec626954fc4180bb993aed71d237dcbc3be02cd21efd3933f8efb6fc7cac12
+dist/data/tauric/applications.openapi.json,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,3976,3976,,,,,242f49b832234ec42f97e93f915ebd6da08983a5aabdc39755bada7051fdc78c,242f49b832234ec42f97e93f915ebd6da08983a5aabdc39755bada7051fdc78c
+dist/data/tauric/applications.schema.generated.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,8,8,,,,,a0ebaf91a7edf90b61cbc87e5ff26b1716afe062e97c22bf65763a2cdadf9aad,a0ebaf91a7edf90b61cbc87e5ff26b1716afe062e97c22bf65763a2cdadf9aad
+dist/data/tauric/client.js,양쪽 상이,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,176,157,,,"TauricClient(9→9), TauricClient.news(141→140), TauricClient.news.page(145→-)",10-10/∅ 141-160/140-141,17ee1a502ed7323d37db3caee7e54f24addee1edf4bf40a97cb72fc0084ae5d0,ed02e78832fb26d8507c61c6ddd5434297c483a4c72a545ae024e4e6a6622710
+dist/data/tauric/compact.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,96,96,,,,,8bf6954748ba1e15efc7b59d999e93734573be3bb188003d0d7f9916b64256c3,8bf6954748ba1e15efc7b59d999e93734573be3bb188003d0d7f9916b64256c3
+dist/data/tauric/compat.js,운영만,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,58,0,,,"expandChange(8→-), normalizeResponse(27→-), record(3→-)",,f3dbc0167c2090096ad43864de7b8335b9c6e59fd9473b46e179ad4104fbe292,
+dist/data/tauric/markets.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,81,81,,,,,af57851b149f7ff46d5af3e0753c45e6d49bfea46ee3c4a5754922b7144a6400,af57851b149f7ff46d5af3e0753c45e6d49bfea46ee3c4a5754922b7144a6400
+dist/data/tauric/open-enums.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,55,55,,,,,909abc2d41174b58ae5a0693874473b32e4c62528037314a99898cb8e4da3472,909abc2d41174b58ae5a0693874473b32e4c62528037314a99898cb8e4da3472
+dist/data/tauric/openapi.json,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,30630,30630,,,,,17cc056f13289109b556f53e0fb0841b758d5494e111182d80938736cb992626,17cc056f13289109b556f53e0fb0841b758d5494e111182d80938736cb992626
+dist/data/tauric/provider.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,691,691,,,,,f2df1316beac669ffcb05c7ed632373509c7c437e497b08f0dd93c93d4e94318,f2df1316beac669ffcb05c7ed632373509c7c437e497b08f0dd93c93d4e94318
+dist/data/tauric/schema.generated.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,8,8,,,,,c7b9cf305da1290f3daa94176b8ead14d65c047cb3bfaf9628d606fab2371bcd,c7b9cf305da1290f3daa94176b8ead14d65c047cb3bfaf9628d606fab2371bcd
+dist/data/tauric/transport.js,양쪽 상이,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,346,343,,,"TauricTransport(37→36), TauricTransport.read(114→113)",26-26/∅ 125-126/∅,ac599ac98dc004b901c5ece2270b68bba13556248bdb82c40257237d7d6e72af,3f286b7d0575f16fe546c95dc1402bbf52594e41d97d5409dabdc3425e38c6b9
+dist/data/yahoo/provider.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,259,259,,,,,b5ca9a97102f86ee8388fa2f1d553efbfd8245eff05a7da318afa0bce88bada6,b5ca9a97102f86ee8388fa2f1d553efbfd8245eff05a7da318afa0bce88bada6
+dist/engine/calendar.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,20,20,,,,,043865920b3f33611c19f16897ed643057df324caa56e2e43574b509c20439a8,043865920b3f33611c19f16897ed643057df324caa56e2e43574b509c20439a8
+dist/engine/compaction.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,160,160,,,,,eae47d548ce6435f78966b4d0fbd1a7d5dc593719e99f27fa9e735a447e0b2d1,eae47d548ce6435f78966b4d0fbd1a7d5dc593719e99f27fa9e735a447e0b2d1
+dist/engine/delegation.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,487,487,,,,,afdd27729be182d1bc492fcdb47ca8f9acfbdbb54011c9546f52e29a56a44a66,afdd27729be182d1bc492fcdb47ca8f9acfbdbb54011c9546f52e29a56a44a66
+dist/engine/engine.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,518,518,,,,,a6dad4d54f2f8ef1816934a5bcb38dd21426fb2fa245bae47261564ad30f5396,a6dad4d54f2f8ef1816934a5bcb38dd21426fb2fa245bae47261564ad30f5396
+dist/engine/factory.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,295,295,,,,,2bb63ecf646b54b734f1bf36418f0f6529cb5f54267879cf0c5c576e587686bd,2bb63ecf646b54b734f1bf36418f0f6529cb5f54267879cf0c5c576e587686bd
+dist/engine/index.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,12,12,,,,,ce8c0b55ee3f0c14b2a43919baa2fdd68ebc35f0c7aa62d7b860395d7b2500a8,ce8c0b55ee3f0c14b2a43919baa2fdd68ebc35f0c7aa62d7b860395d7b2500a8
+dist/engine/memory.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,404,404,,,,,d8841e3fb7be3d430be86ae5832b432e31ab51e9348d1a98c03c324fb40554d9,d8841e3fb7be3d430be86ae5832b432e31ab51e9348d1a98c03c324fb40554d9
+dist/engine/restore.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,146,146,,,,,f33f31c39d745d811f5f97e0674d5fc4d9bf92124e77810d13811a59189fb37e,f33f31c39d745d811f5f97e0674d5fc4d9bf92124e77810d13811a59189fb37e
+dist/engine/session.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,677,677,,,,,7346ecc4229e7421e1c58e6f3d15517bffae34faa933a4762622e97f03f8e227,7346ecc4229e7421e1c58e6f3d15517bffae34faa933a4762622e97f03f8e227
+dist/engine/settlement.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,96,96,,,,,fc010618ae73287b6fe2e222f0739c5dfe364556ba8971df46e8a5b461d141a3,fc010618ae73287b6fe2e222f0739c5dfe364556ba8971df46e8a5b461d141a3
+dist/engine/sync.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,238,238,,,,,964e98a16271451870b4583aec27b181f618a22df29c3a0828a6142f7071e087,964e98a16271451870b4583aec27b181f618a22df29c3a0828a6142f7071e087
+dist/headless/run.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,105,105,,,,,836664dfbf1d0e98366ebf25b0bb65b1068dd472efb89c13629499d5a2d1e632,836664dfbf1d0e98366ebf25b0bb65b1068dd472efb89c13629499d5a2d1e632
+dist/models/ai-sdk.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,406,406,,,,,d4759672621df0923bb8afcfafd792ebd0f0bf70848a0aeef686743d365e65b7,d4759672621df0923bb8afcfafd792ebd0f0bf70848a0aeef686743d365e65b7
+dist/models/catalog.generated.json,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,275,275,,,,,46a242a5a53c3512e771a8cca3d7cdce18d8a3388e040bf40944880f988cfd84,46a242a5a53c3512e771a8cca3d7cdce18d8a3388e040bf40944880f988cfd84
+dist/models/catalog.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,108,108,,,,,77bcc9ff823cb1deba20c3faefb1e733a82fa75844dbd8d639bc39dc15d91e05,77bcc9ff823cb1deba20c3faefb1e733a82fa75844dbd8d639bc39dc15d91e05
+dist/models/chatgpt-auth.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,566,566,,,,,117b1b305bd0e17bbc8d967059b32e33df018108aff4be0b034326272638a903,117b1b305bd0e17bbc8d967059b32e33df018108aff4be0b034326272638a903
+dist/models/chatgpt.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,72,72,,,,,5ebe3bf46d39a9b757241f882d14f88f66e230bc3aca4f9e62791716f852eecc,5ebe3bf46d39a9b757241f882d14f88f66e230bc3aca4f9e62791716f852eecc
+dist/models/hosted.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,229,229,,,,,8eb477af42cfa625555cb0a1bdd26c00425ef6c22719dd1b76cfeb77826d2563,8eb477af42cfa625555cb0a1bdd26c00425ef6c22719dd1b76cfeb77826d2563
+dist/models/model-default.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,50,50,,,,,f760629c76090bc7ce9a72d116e2aef68d9955b15495f69f4a90ef2f64de4581,f760629c76090bc7ce9a72d116e2aef68d9955b15495f69f4a90ef2f64de4581
+dist/models/openai-compatible.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,57,57,,,,,21c3926fc2373c5f6bb57ce1f6631cf944308f847ffa788572171ae5e2bf5367,21c3926fc2373c5f6bb57ce1f6631cf944308f847ffa788572171ae5e2bf5367
+dist/models/provider-facts.json,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,3,3,,,,,27a47df20b53c42eb692da967b857ad58d2930e6d2ec1d4f9c8466f7a4985e3e,27a47df20b53c42eb692da967b857ad58d2930e6d2ec1d4f9c8466f7a4985e3e
+dist/models/providers.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,104,104,,,,,ab61ddaea01b87f439816e8829382a4d5acf01a7282d4830c9c11fee5acf1fc7,ab61ddaea01b87f439816e8829382a4d5acf01a7282d4830c9c11fee5acf1fc7
+dist/models/scrub.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,24,24,,,,,8fef5fe1cf0fa4a6037023ed66a3f3b03b6763a55a56b190a1a18114f43c5d17,8fef5fe1cf0fa4a6037023ed66a3f3b03b6763a55a56b190a1a18114f43c5d17
+dist/store/index.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,6,6,,,,,fc143d0be50781751a675a3dc5544aeecfe8247d839f91b459ba2077ead9793c,fc143d0be50781751a675a3dc5544aeecfe8247d839f91b459ba2077ead9793c
+dist/store/lock.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,184,184,,,,,c9aa9721234b3a351cae0bbda47542b75e52f915e39521a644b75d971e3cd275,c9aa9721234b3a351cae0bbda47542b75e52f915e39521a644b75d971e3cd275
+dist/store/log.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,163,163,,,,,b571ff9aca313f5b0f15a94a94ba561207dfa87c240d71f57813ce1f071f2002,b571ff9aca313f5b0f15a94a94ba561207dfa87c240d71f57813ce1f071f2002
+dist/store/private-file.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,100,100,,,,,8a3fe475f0b0aedbce80d468bd356c6346c8e3d4c5d881c09be3317ea0c53810,8a3fe475f0b0aedbce80d468bd356c6346c8e3d4c5d881c09be3317ea0c53810
+dist/tools/calc.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,53,53,,,,,6f278f21dde69e2c993217c439be6b111fe67c8e474b4708b9ae31c1862084e1,6f278f21dde69e2c993217c439be6b111fe67c8e474b4708b9ae31c1862084e1
+dist/tools/catalog.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,85,85,,,,,6bddf76ef4664db601df074faa82b1fdb489bcc9a0c2ca2cb6cf03282ea9cbe1,6bddf76ef4664db601df074faa82b1fdb489bcc9a0c2ca2cb6cf03282ea9cbe1
+dist/tools/company.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,414,414,,,,,9bf28deb504ccae37111f575d99e9663d7ef1a4ea8de3367100011efe2ce1f74,9bf28deb504ccae37111f575d99e9663d7ef1a4ea8de3367100011efe2ce1f74
+dist/tools/corporate-actions.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,78,78,,,,,cb5374f6c5f77eedc02fc2b9703cb7b1401fea4034b9777bc8506d184cea02f0,cb5374f6c5f77eedc02fc2b9703cb7b1401fea4034b9777bc8506d184cea02f0
+dist/tools/correlation.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,79,79,,,,,90950b14a8c3e2a3e3a7b0a64452d62e991fb63169c92f98526b604b6178194e,90950b14a8c3e2a3e3a7b0a64452d62e991fb63169c92f98526b604b6178194e
+dist/tools/evidence-store.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,187,187,,,,,afae4f2643dce2efbdf94091541afa3eefced688db60733a222645689b84c2b9,afae4f2643dce2efbdf94091541afa3eefced688db60733a222645689b84c2b9
+dist/tools/evidence.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,67,67,,,,,f34b02af9a9e73cbd36712ed0fb422d3d8cbbea4a0bdb407d8bd3fef0ce73355,f34b02af9a9e73cbd36712ed0fb422d3d8cbbea4a0bdb407d8bd3fef0ce73355
+dist/tools/filings.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,216,216,,,,,48e3d0736fd14623fe747344e4930bf398f467717c9de6b83cf18642950556da,48e3d0736fd14623fe747344e4930bf398f467717c9de6b83cf18642950556da
+dist/tools/fiscal.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,58,58,,,,,64dbfcd3c644d98f4af5bd966789e61c1814b246ac03f90e41ba1258fd3cb7c8,64dbfcd3c644d98f4af5bd966789e61c1814b246ac03f90e41ba1258fd3cb7c8
+dist/tools/index.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,27,27,,,,,ddfa58b2885493cb1f6ec62b13e43fcf943ee5e008af0e0ca4398cea17a67980,ddfa58b2885493cb1f6ec62b13e43fcf943ee5e008af0e0ca4398cea17a67980
+dist/tools/indicators.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,184,184,,,,,5bb19003b4795892fbeb2294c438dfe04c6e899048b7020d9074974477b84ffa,5bb19003b4795892fbeb2294c438dfe04c6e899048b7020d9074974477b84ffa
+dist/tools/instruments.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,71,71,,,,,21fed27e0622e4b1a39d493f758aa218ebfc46a0b1c8b4f229a2f8a7bd7dadf8,21fed27e0622e4b1a39d493f758aa218ebfc46a0b1c8b4f229a2f8a7bd7dadf8
+dist/tools/macro.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,224,224,,,,,5dfd23f115d278e252d9c501add59e81a575fbcc591dd1b06b62dc6032ec27e7,5dfd23f115d278e252d9c501add59e81a575fbcc591dd1b06b62dc6032ec27e7
+dist/tools/markets.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,151,151,,,,,7468f5f845d99db1c161d2e354aac41fac0ca62168538a8e5418c81ff3bd5f9d,7468f5f845d99db1c161d2e354aac41fac0ca62168538a8e5418c81ff3bd5f9d
+dist/tools/news.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,238,238,,,,,d5c4a89fb762cdb9d582fca1ecdff18b1f847636cf65df73fde75fb2cde40c73,d5c4a89fb762cdb9d582fca1ecdff18b1f847636cf65df73fde75fb2cde40c73
+dist/tools/optimize.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,100,100,,,,,94e62f3458ffd5f46bb1c43f3244166f565780ca9ffd83994c81dd1f8689e152,94e62f3458ffd5f46bb1c43f3244166f565780ca9ffd83994c81dd1f8689e152
+dist/tools/portfolio.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,86,86,,,,,8d74dc035477532aab32b777e1a0157ae09181b5cf33ba30e81839f69bc5a177,8d74dc035477532aab32b777e1a0157ae09181b5cf33ba30e81839f69bc5a177
+dist/tools/prediction-markets.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,129,129,,,,,f2dd111a49a929a172153f757191b771dac7087049497f8186841beedcb338fa,f2dd111a49a929a172153f757191b771dac7087049497f8186841beedcb338fa
+dist/tools/preview.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,181,181,,,,,cde88e64e55c2a2c935effcb560eb0f77eaf4033d828af584c717512fecefaf1,cde88e64e55c2a2c935effcb560eb0f77eaf4033d828af584c717512fecefaf1
+dist/tools/price-history.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,277,277,,,,,70827693c212c4f72b36b34b84d9b7d0065f1411f1fcea54ba380ba56b408726,70827693c212c4f72b36b34b84d9b7d0065f1411f1fcea54ba380ba56b408726
+dist/tools/quote.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,151,151,,,,,3c661a4e431e1bb6506eb5026373d6ec9fa5ee01231663b4b48a1b4926ae8f9a,3c661a4e431e1bb6506eb5026373d6ec9fa5ee01231663b4b48a1b4926ae8f9a
+dist/tools/references.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,177,177,,,,,8c43520b17cf0202163877ffe71b961799ef21c40e15ca3b148e49aa2b2cea59,8c43520b17cf0202163877ffe71b961799ef21c40e15ca3b148e49aa2b2cea59
+dist/tools/registry.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,346,346,,,,,55ea5536115a3e571cb4bde3e3894f11ed8cb67bc9a56dfd5acf39098fcc92c1,55ea5536115a3e571cb4bde3e3894f11ed8cb67bc9a56dfd5acf39098fcc92c1
+dist/tools/render.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,96,96,,,,,fe4f0a66156ac13a9a25f1f7b3803e1575d36d28e21f7772d3ac7979ed0ab5d2,fe4f0a66156ac13a9a25f1f7b3803e1575d36d28e21f7772d3ac7979ed0ab5d2
+dist/tools/report.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,15,15,,,,,0434e78cbfec5d2a2cab40e076137137f1e82f4e39a8c7649a8be23815970b7c,0434e78cbfec5d2a2cab40e076137137f1e82f4e39a8c7649a8be23815970b7c
+dist/tools/risk.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,188,188,,,,,4f7263aebcd37df2b80f64b96396507deab1c1e99ee1863fdb4b60129c7a4970,4f7263aebcd37df2b80f64b96396507deab1c1e99ee1863fdb4b60129c7a4970
+dist/tools/screen.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,117,117,,,,,c130a0ec5f9d5c78a7bbb55869fe9217f867f23eb7fa0f55eb01f856af4de770,c130a0ec5f9d5c78a7bbb55869fe9217f867f23eb7fa0f55eb01f856af4de770
+dist/tools/series.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,133,133,,,,,f821c44103051a253c12eb2ad9a9f6966cb938a4509909b644c29d6186ee46f9,f821c44103051a253c12eb2ad9a9f6966cb938a4509909b644c29d6186ee46f9
+dist/tools/statements.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,165,165,,,,,54a034fe581e876a862b408090c57e56e0c513634c59d70968a81b6efea391cb,54a034fe581e876a862b408090c57e56e0c513634c59d70968a81b6efea391cb
+dist/tools/tauric-view.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,134,134,,,,,cebce6564bc0faaba84197354fb61c9b41b68a444a53ab46517a0f903d43a067,cebce6564bc0faaba84197354fb61c9b41b68a444a53ab46517a0f903d43a067
+dist/tools/technicals.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,72,72,,,,,9af0bd0d27f8f7d9abccd4ac4020d0cd5841c12cd4995a1eceda6e8225ddbbc8,9af0bd0d27f8f7d9abccd4ac4020d0cd5841c12cd4995a1eceda6e8225ddbbc8
+dist/tools/tool-text.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,212,212,,,,,ed2188bcba3f78ae4c4f224868fe072ae19ba9ebee452bf8e8b4fed4f3e4d94b,ed2188bcba3f78ae4c4f224868fe072ae19ba9ebee452bf8e8b4fed4f3e4d94b
+dist/tools/tool.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,84,84,,,,,12385ed925e698ee7cfd553b3e87daf401be20d4f617bca6b9b935f2b5071524,12385ed925e698ee7cfd553b3e87daf401be20d4f617bca6b9b935f2b5071524
+dist/tools/valuation.js,동일,재생성,L0,빌드 산출물은 src 기준으로 재생성. 직접 편집 금지,347,347,,,,,c9426299cd26af415aa69fef3a04e6f408f8c8c6e2723ded7d6c14db11e44734,c9426299cd26af415aa69fef3a04e6f408f8c8c6e2723ded7d6c14db11e44734
+docs/configuration.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,45,45,,,,,c0569bd52f79fd97f24b2740db151006565713ae5f028048d21634a04a4c1bdc,c0569bd52f79fd97f24b2740db151006565713ae5f028048d21634a04a4c1bdc
+docs/event-investing-architecture.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,354,354,,,,,566c5a0443e7ae846c5dff5a7fcd960543687e75608893ecec88590009de712c,566c5a0443e7ae846c5dff5a7fcd960543687e75608893ecec88590009de712c
+docs/event-investing-detailed-design.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,252,252,,,,,8b21fb38cf78c494546886c81d2ac1436b75f005e5a5d019fc77076db5b75eb4,8b21fb38cf78c494546886c81d2ac1436b75f005e5a5d019fc77076db5b75eb4
+docs/event-investing-discovery-redesign.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,165,165,,,,,aadb1370bc0e8c3b6a4a4e4d3501f489103b9a6179c0916d181a66868230c353,aadb1370bc0e8c3b6a4a4e4d3501f489103b9a6179c0916d181a66868230c353
+docs/event-investing-expert-review.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,56,56,,,,,d2c0b9f6e09aa9cc3bc4c1d7f72fa04a1fe03215b5a3f07874348b8e59a4d105,d2c0b9f6e09aa9cc3bc4c1d7f72fa04a1fe03215b5a3f07874348b8e59a4d105
+docs/event-investing-g1.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,35,35,,,,,0d7ff06da64939d1cc666510d01c2a2184520fcf2ded4b20d3e9b5dc9161602c,0d7ff06da64939d1cc666510d01c2a2184520fcf2ded4b20d3e9b5dc9161602c
+docs/event-investing-g13-codex-plan.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,156,156,,,,,6a4319903b09e782ba4aeba30a01823f88d4a4a5ec984e3f198b477848905ea3,6a4319903b09e782ba4aeba30a01823f88d4a4a5ec984e3f198b477848905ea3
+docs/event-investing-g13-migration.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,152,152,,,,,cb8d5fc3935873dda2a757ebb97a0e7db61099b91471ce0130b8429a54d92835,cb8d5fc3935873dda2a757ebb97a0e7db61099b91471ce0130b8429a54d92835
+docs/event-investing-g14-detail.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,286,286,변경,변경,,,c2131b0064c1bed49e2453b653118737a2cb175dd09a12b50814683fc69452ee,c2131b0064c1bed49e2453b653118737a2cb175dd09a12b50814683fc69452ee
+docs/event-investing-g14-plan.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,132,132,변경,변경,,,984640e505d931e69f4e4b3199cb1ebfbfdcff9fbed493c7d970488aecf2546b,984640e505d931e69f4e4b3199cb1ebfbfdcff9fbed493c7d970488aecf2546b
+docs/event-investing-market-watch.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,143,143,,,,,f7c8172dcd8b6648690577559fa4d5687927a73675f85e6e91ee1afa1e0df5d6,f7c8172dcd8b6648690577559fa4d5687927a73675f85e6e91ee1afa1e0df5d6
+docs/event-investing-plan.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,225,225,,,,,19f355c4f4cd9364ff0301142f255eae5d12b97520daf4490639dc2b246e921f,19f355c4f4cd9364ff0301142f255eae5d12b97520daf4490639dc2b246e921f
+docs/ias-integration-review.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,106,106,,,,,1350f3a3164f499d71989f1ad517b8efdb56c6b3e84563840298367b29cabcae,1350f3a3164f499d71989f1ad517b8efdb56c6b3e84563840298367b29cabcae
+docs/install.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,48,48,,,,,7eeeee63e2286d4caf41512a59d5623a5b62bff6c059426feef0c11ff36e6624,7eeeee63e2286d4caf41512a59d5623a5b62bff6c059426feef0c11ff36e6624
+docs/investing/README.ko.md,양쪽 상이,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,47,51,변경,변경,,5-5/5-7 ∅/10-11 19-19/23-23 24-25/28-29 29-33/33-37,ee2d8bc9f1c548cacc6395f80b79102bba3f6ba4e77a7557a19003f69795dabb,ac20e769ee45e20b309d26c6a6a7d2f66df028416383a9ca565a651792c68816
+docs/investing/architecture.ko.md,양쪽 상이,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,100,112,변경,변경,,1-1/1-1 ∅/5-6 7-7/9-9 11-17/13-19 ∅/25-26 24-42/28-40 45-45/43-54 51-65/60-74 77-83/86-92 89-98/98-110,b636f73a3916767c374f609a23e8995659480229c65981b9db752d5336ecdb84,90e31c3d24b339f2bab0e1db8a0cf25a9f55b8a9dba750fd129b720efea7648a
+docs/investing/d2-discovery-plan.ko.md,개발만,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,0,383,,변경,,,,174c6c86f3951abc09b270a1d97f6964f2481635c398b76295139eabfaed6f2d
+docs/investing/d2-next-results.ko.md,개발만,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,0,81,,변경,,,,9563c0a1295e0d8508ea945c35614cda24e1aafb982c28393372c09980a36585
+docs/investing/design.ko.md,양쪽 상이,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,200,261,변경,변경,,1-1/1-1 ∅/4-5 28-28/30-30 30-42/32-47 47-47/52-52 54-54/59-59 74-81/79-86 88-88/93-93 91-91/96-96 94-94/99-99 96-96/101-153 104-104/161-161 118-118/175-175 123-124/180-181 126-126/183-183 ∅/190-191 180-180/239-239 ∅/245-246,da07865652fd482561b5aefc1225807ad2197513375b7afaff506cfcdc03150a,40adb5d70276d6bb13a6c7c9c44e76911306e2fbb651f866db1d9b3fd53fcb4e
+docs/investing/implementation.ko.md,양쪽 상이,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,102,119,변경,변경,,∅/5-6 7-7/9-9 ∅/18-18 27-35/30-39 ∅/50-56 71-71/82-82 73-90/84-107,4f62f6cc62d582dbfa5ce91706b65a31334acd70db8d334c8c8feb772136ba75,da96a1474ad5ed43ce58eb7aa81562e94e008542d6fdf59519990bba1b0fda58
+docs/investing/inventory.ko.md,양쪽 상이,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,91,103,,,,1-1/1-1 5-5/5-17 70-70/82-82,882fcc6704c19c0535b91f3448912655e8a173881791aec0278974d0869ed519,f2e141d67f8ead2b0ce883b1873bfd474a4eee97e787fe90c3481df7e2cf0cb6
+docs/investing/lessons.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,29,29,변경,변경,,,2dd48bcba7e1d01d9f7ff6197b81dc28cf7ad670d3d21a5b2eaea20083e4ab89,2dd48bcba7e1d01d9f7ff6197b81dc28cf7ad670d3d21a5b2eaea20083e4ab89
+docs/investing/requirements.ko.md,양쪽 상이,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,59,69,변경,,,∅/42-51 44-44/54-54 46-57/56-67,43e04248be08cd7a6963f792149d39ecf576b0074c84c95d70d9d9fe7f4ff431,a711ab48232aa9a16ecdae62a361bf598fc61d5be170066b0eb6ebd6ca3a9a86
+docs/investing/swing-analysis.ko.md,개발만,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,0,109,,변경,,,,7eade7ec20a7aa1d6fb84c5fa1d7d2b9316cc98aa8f079fdb0af0010ee8b9a44
+docs/investing/swing-revision.ko.md,개발만,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,0,85,,변경,,,,bfbeda96727618008d69aec697e421b8c976724e311a9c9a5eb8d24c0498b680
+docs/investing/versions.ko.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,34,34,변경,변경,,,4ae5728a9ba5e23a279931cb38f8ad26929429bf394db97706364b591e1aa6fa,4ae5728a9ba5e23a279931cb38f8ad26929429bf394db97706364b591e1aa6fa
+docs/models.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,71,71,,,,,dd1c19eea2602087ee1aa97a3c096560defb24b196c1f0d501c23cda2e247275,dd1c19eea2602087ee1aa97a3c096560defb24b196c1f0d501c23cda2e247275
+docs/usage.md,동일,참조,L0,새 제안과 충돌하는 이전 재생 순서 및 설계는 이력으로만 참조,182,182,,,,,6cce688b5dd4bb41b1229166a32ddf093a85ad99b08649c0e383a0b3ac5cbad5,6cce688b5dd4bb41b1229166a32ddf093a85ad99b08649c0e383a0b3ac5cbad5
+licenses/OFL-EncodeSansExpanded.txt,동일,유지,공통,동일 기준 유지,93,93,,,,,cc8c0c3e81cf543e190f128b83ba7c30959f15865c14dd972fca4917faeceec1,cc8c0c3e81cf543e190f128b83ba7c30959f15865c14dd972fca4917faeceec1
+licenses/OFL-JetBrainsMono.txt,동일,유지,공통,동일 기준 유지,93,93,,,,,30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad,30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad
+package-lock.json,동일,유지,공통,동일 기준 유지,3294,3294,,,,,da118a2581d71acb639a31773203cb81da1bb18b113128af253bd9cc91f1c1cb,da118a2581d71acb639a31773203cb81da1bb18b113128af253bd9cc91f1c1cb
+package.json,양쪽 상이,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",60,59,변경,,,18-18/∅,e9de81801fb28038e9f9cd78133efd62969e183e0ff1083943c4ee0521e4a38d,00905605f0e05c68e9f514eaf3ffeede8970563c110a4cc1371e0363c5374203
+radar/.gitignore,동일,유지,공통,동일 기준 유지,1,1,,,,,14188a31de4a645fd035797f1b2e904c60b2f1428ae555ed2a281e2431b3f2d6,14188a31de4a645fd035797f1b2e904c60b2f1428ae555ed2a281e2431b3f2d6
+radar/README.md,동일,유지,공통,동일 기준 유지,117,117,,,,,c2c2bad4a3a72093d26c3a97cf490e48ace2c69d471a14f0e2a902603ba42417,c2c2bad4a3a72093d26c3a97cf490e48ace2c69d471a14f0e2a902603ba42417
+radar/agents/rotation.md,동일,유지,공통,동일 기준 유지,11,11,,,,,f802b3aef68ac83711f868c8d0ab74f8917c4235b4499f5d8ee2d41b0e982438,f802b3aef68ac83711f868c8d0ab74f8917c4235b4499f5d8ee2d41b0e982438
+radar/agents/strategist.md,동일,유지,공통,동일 기준 유지,11,11,,,,,beec1955189e05fb310f0b2bb218a6a0d2f2c0fcd0f9799d8d2de70cbdf3c570,beec1955189e05fb310f0b2bb218a6a0d2f2c0fcd0f9799d8d2de70cbdf3c570
+radar/agents/supply.md,동일,유지,공통,동일 기준 유지,11,11,,,,,e3d3a68702f1aea22c37f29fc21ba42fd37a056b573f990c63983483a057e411,e3d3a68702f1aea22c37f29fc21ba42fd37a056b573f990c63983483a057e411
+radar/agents/trend.md,동일,유지,공통,동일 기준 유지,11,11,,,,,af2dfd12f75786fbf25bebefe22fe657646f78500eba198bbea848b192df0422,af2dfd12f75786fbf25bebefe22fe657646f78500eba198bbea848b192df0422
+radar/audit.mjs,운영만,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",18,0,변경,,,,85da782af569cedefdc63ae2a517968243d00cf7437a52e54515e5d396d08a44,
+radar/brief.mjs,동일,유지,공통,동일 기준 유지,51,51,,,,,118dd33684e9f9b6818a220a1ba066ca942d83491234d7588ff9c7588c861bf5,118dd33684e9f9b6818a220a1ba066ca942d83491234d7588ff9c7588c861bf5
+radar/control.mjs,동일,유지,공통,동일 기준 유지,85,85,,,,,adfd79140bab1d58a4e75f3cd88a16d6d5a58c10aa72d82f476c20bb9ba6ee04,adfd79140bab1d58a4e75f3cd88a16d6d5a58c10aa72d82f476c20bb9ba6ee04
+radar/dashboard.mjs,동일,유지,공통,동일 기준 유지,66,66,,,,,6a1c6027109b74a3a276ae948a25c56af8e68285150d4425d728d4d6cfc57912,6a1c6027109b74a3a276ae948a25c56af8e68285150d4425d728d4d6cfc57912
+radar/flow.mjs,동일,유지,공통,동일 기준 유지,22,22,,,,,f2c64d060c069a2ab897e5e94b3eec43a5f52852544b796754ebaae70faa5b7f,f2c64d060c069a2ab897e5e94b3eec43a5f52852544b796754ebaae70faa5b7f
+radar/future.js,동일,유지,공통,동일 기준 유지,182,182,,,,,f05b4388071e3eb65ed515d572462dfd2365120107c81f08f2f1c8e324699b10,f05b4388071e3eb65ed515d572462dfd2365120107c81f08f2f1c8e324699b10
+radar/grade.mjs,동일,유지,공통,동일 기준 유지,128,128,,,,,deb83d24e06a56eb4b864cd2ae85735b019048ab9de75fe630b1ccf5650b0bec,deb83d24e06a56eb4b864cd2ae85735b019048ab9de75fe630b1ccf5650b0bec
+radar/layers/changes.mjs,동일,유지,공통,동일 기준 유지,37,37,,,,,61e18d800c96386dd68eee17e1d6e75f497e1ff1803b51a690d47f17a3568d45,61e18d800c96386dd68eee17e1d6e75f497e1ff1803b51a690d47f17a3568d45
+radar/layers/discovery.mjs,동일,유지,공통,동일 기준 유지,38,38,,,,,5a0c610b57707445c02341390a76807a04c40de3c0205c2324326b33a3bdd512,5a0c610b57707445c02341390a76807a04c40de3c0205c2324326b33a3bdd512
+radar/layers/forecast.mjs,동일,유지,공통,동일 기준 유지,58,58,,,,,dbd6ada4c7cb7e31f6789096a93683a452e9be6f52ccaf2fc67c0effe56393d8,dbd6ada4c7cb7e31f6789096a93683a452e9be6f52ccaf2fc67c0effe56393d8
+radar/layers/mandate.mjs,동일,유지,공통,동일 기준 유지,22,22,,,,,6451371fd59373c2a3a88dbc73bf1bcb6322a171df5463683c17eca9a60c85fd,6451371fd59373c2a3a88dbc73bf1bcb6322a171df5463683c17eca9a60c85fd
+radar/layers/outlook.mjs,동일,유지,공통,동일 기준 유지,39,39,,,,,2b821073f4c4380bd9c8e0655f20a3434d767f0e56df9e98c73b66d5075746b4,2b821073f4c4380bd9c8e0655f20a3434d767f0e56df9e98c73b66d5075746b4
+radar/layers/rotation.mjs,동일,유지,공통,동일 기준 유지,73,73,,,,,672915bb4913f95b2562b143f40432d8e77b529239571e9dc8ec603d6e1e2d5e,672915bb4913f95b2562b143f40432d8e77b529239571e9dc8ec603d6e1e2d5e
+radar/maps.js,양쪽 상이,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",336,336,변경,,,89-89/89-89,1841fbb635157d7e89b52698e2a7813c467c42fea2eda159e79fe130c5bd5ecd,015b2557b103eae74e90d0033b3c61f175d60b068af3af1f106b4a5021046837
+radar/monitor.mjs,동일,유지,공통,동일 기준 유지,59,59,,,,,dbb0ba5b6404b83bec4c807554b80886c6b57484902a09498d137e34c9e74f49,dbb0ba5b6404b83bec4c807554b80886c6b57484902a09498d137e34c9e74f49
+radar/operations.html,양쪽 상이,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",44,43,변경,,,32-32/∅,c5b7c33f5501d1ac3382905ce0a30e6d61ea40791ca09bcf5ac943cd7b08f9b5,a2f815333481325f817a2df4fbd9ace686012289e8ecd9e1124a27cd50609026
+radar/operations.js,양쪽 상이,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",201,170,변경,,,26-56/∅,f5885f359ca084e1f5748210b6edc6031c20cdd9438fb3c803a969fb0469c17d,b5b294adaec2b150b10be38c36ce7faf53896774b8dfb933b2b9619b7e66c817
+radar/page.html,동일,유지,공통,동일 기준 유지,8,8,,,,,41052da92cb1005aa4328075d18bf19f1e12ca106ecef412a59cc6a23235ef69,41052da92cb1005aa4328075d18bf19f1e12ca106ecef412a59cc6a23235ef69
+radar/pages.mjs,동일,유지,공통,동일 기준 유지,136,136,,,,,70624748d3f8882d5cb225a43e59e6bb4d9c4675584adab9980ee14e21a4fbb6,70624748d3f8882d5cb225a43e59e6bb4d9c4675584adab9980ee14e21a4fbb6
+radar/pipeline.mjs,동일,유지,공통,동일 기준 유지,27,27,,,,,1c4d5cc331c29b77445841313ec347378e161f4e3bbdb8c15f0d66ebd5f558c7,1c4d5cc331c29b77445841313ec347378e161f4e3bbdb8c15f0d66ebd5f558c7
+radar/predict.mjs,동일,유지,공통,동일 기준 유지,116,116,,,,,6f601bd3afca3c8e025625d31de231a16f023937b192fd87db31619156c2f386,6f601bd3afca3c8e025625d31de231a16f023937b192fd87db31619156c2f386
+radar/prices.mjs,양쪽 상이,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",67,64,변경,,,3-4/∅ 11-13/9-10,f4df4aaa6c26e27ca6cf3dcd7e410aea423a9bc188037baf667b439ac4eb3eff,975a8741ff35acb38ef56b89a4c7c29b487436a89b81aa0d133a20da218327cb
+radar/profiles/combined.json,동일,유지,공통,동일 기준 유지,1,1,,,,,e706e83b7779c8eb11ccc645c454c8cb735c7cda8b923f470cee2e55c8a39763,e706e83b7779c8eb11ccc645c454c8cb735c7cda8b923f470cee2e55c8a39763
+radar/profiles/manager.json,동일,유지,공통,동일 기준 유지,5,5,,,,,a77a11f2e607ed27860b651ddffc1e71dd0a7595cba9860101ceb62f5deb75a8,a77a11f2e607ed27860b651ddffc1e71dd0a7595cba9860101ceb62f5deb75a8
+radar/profiles/rotation.json,동일,유지,공통,동일 기준 유지,144,144,,,,,36c47a67f7a87a44d91b121dc0fd0274d4e097284185417c8879aab0e1fe4b0e,36c47a67f7a87a44d91b121dc0fd0274d4e097284185417c8879aab0e1fe4b0e
+radar/registry.mjs,동일,유지,공통,동일 기준 유지,61,61,,,,,98e39873d983b3f79d231cb75e22b38016714b3dec655d26212a6a941d3b6954,98e39873d983b3f79d231cb75e22b38016714b3dec655d26212a6a941d3b6954
+radar/research.mjs,동일,유지,공통,동일 기준 유지,88,88,,,,,bef7e3ec1ae0ff8f3abd04e077e8b43def4d6d38e9f40b9c3317fb488156fd84,bef7e3ec1ae0ff8f3abd04e077e8b43def4d6d38e9f40b9c3317fb488156fd84
+radar/run.mjs,양쪽 상이,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",151,141,변경,,,13-13/∅ 34-46/33-36,7f6bfe7d618e9f769b454b1643811f1740c077de6250c29055ac6080e631683e,b620695996af68527acd1d8d1a772e43e4547374604e7a8833a5118db29186e5
+radar/schedule.py,동일,유지,공통,동일 기준 유지,48,48,,,,,849852893141608f3a0fd91fdb047bb52d95089a17a974768660a603a88a7176,849852893141608f3a0fd91fdb047bb52d95089a17a974768660a603a88a7176
+radar/shadow/baseline.json,동일,유지,공통,동일 기준 유지,144,144,,,,,36c47a67f7a87a44d91b121dc0fd0274d4e097284185417c8879aab0e1fe4b0e,36c47a67f7a87a44d91b121dc0fd0274d4e097284185417c8879aab0e1fe4b0e
+radar/shadow/collect.mjs,동일,유지,공통,동일 기준 유지,48,48,,,,,94effce74efe018c785f0465f691a75412e99ef3d97afe261ab5454147e7dbf0,94effce74efe018c785f0465f691a75412e99ef3d97afe261ab5454147e7dbf0
+radar/shadow/live.mjs,동일,유지,공통,동일 기준 유지,148,148,,,,,8676ff02844227e21e675cecfa896ff3ed10315efdf8096c6f293a1ae81fe009,8676ff02844227e21e675cecfa896ff3ed10315efdf8096c6f293a1ae81fe009
+radar/shadow/model.mjs,동일,유지,공통,동일 기준 유지,147,147,,,,,d1b8794f5b3666aaa393491824cc6aa5071ed6aa0003e781fcf543d3067d76e4,d1b8794f5b3666aaa393491824cc6aa5071ed6aa0003e781fcf543d3067d76e4
+radar/shadow/observe.mjs,동일,유지,공통,동일 기준 유지,14,14,,,,,1e719c17eab3f3c49016a4382bbd4357c6a1818d11183a25bf2a537d6a774c39,1e719c17eab3f3c49016a4382bbd4357c6a1818d11183a25bf2a537d6a774c39
+radar/shadow/protocol.md,동일,유지,공통,동일 기준 유지,7,7,,,,,8903fe877d08c819b78d1b4413bbe6802ae28f46ae5b1ea8ab7b8c04c7aaee8f,8903fe877d08c819b78d1b4413bbe6802ae28f46ae5b1ea8ab7b8c04c7aaee8f
+radar/shadow/replay.mjs,동일,유지,공통,동일 기준 유지,96,96,,,,,61a2cd1df62e4fba47d264474596d7bf25f90c3ad24c1c17de1276c719a47bc9,61a2cd1df62e4fba47d264474596d7bf25f90c3ad24c1c17de1276c719a47bc9
+radar/shadow/score.mjs,동일,유지,공통,동일 기준 유지,103,103,,,,,dce310bf5ac5aa838a84391b58f5d06a2046a32e78f9a1f6295ad232b44fa525,dce310bf5ac5aa838a84391b58f5d06a2046a32e78f9a1f6295ad232b44fa525
+radar/shadow/sources.mjs,동일,유지,공통,동일 기준 유지,104,104,,,,,0b14fe72488b2489b6793a0a3cc802466cac24902bb25b3fbdb73727b017b122,0b14fe72488b2489b6793a0a3cc802466cac24902bb25b3fbdb73727b017b122
+radar/shadow/test.mjs,동일,유지,공통,동일 기준 유지,117,117,,,,,35a43baf2d7cf0e302bc961d527a3446363921d814bbd43d93a0756af424a594,35a43baf2d7cf0e302bc961d527a3446363921d814bbd43d93a0756af424a594
+radar/shadow/ui.js,동일,유지,공통,동일 기준 유지,181,181,,,,,dc93fdf49b7b26228c42909697490027f5128548d0d4c7dd6aa64743e8cdba3a,dc93fdf49b7b26228c42909697490027f5128548d0d4c7dd6aa64743e8cdba3a
+radar/shadow/verify.mjs,동일,유지,공통,동일 기준 유지,56,56,,,,,0c9a0ab6ef2ff794e4be892848114898e7b34a26cc6811937f883976e302652a,0c9a0ab6ef2ff794e4be892848114898e7b34a26cc6811937f883976e302652a
+radar/skills/bottleneck-prediction/SKILL.md,동일,유지,공통,동일 기준 유지,7,7,,,,,1f89b3096ae7fbd78e3e1f3e8d5d13405e43ea9fe88747d822f9d613f680bd1e,1f89b3096ae7fbd78e3e1f3e8d5d13405e43ea9fe88747d822f9d613f680bd1e
+radar/skills/catalyst-discovery/SKILL.md,동일,유지,공통,동일 기준 유지,7,7,,,,,975c4e68effad2ae4319a99eb243612bb0a16e6cf300a56d69066e8d69c01035,975c4e68effad2ae4319a99eb243612bb0a16e6cf300a56d69066e8d69c01035
+radar/skills/expectations-gap/SKILL.md,동일,유지,공통,동일 기준 유지,7,7,,,,,16000717163a49655fa390c3e14b1c10bb13107bda45ed7e6cf912c49c656136,16000717163a49655fa390c3e14b1c10bb13107bda45ed7e6cf912c49c656136
+radar/skills/sector-forecast/SKILL.md,동일,유지,공통,동일 기준 유지,7,7,,,,,0afb1cf459645fe488fc32fb5ae3f0502892e57a045a21a2aece18615543ce53,0afb1cf459645fe488fc32fb5ae3f0502892e57a045a21a2aece18615543ce53
+radar/store.mjs,동일,유지,공통,동일 기준 유지,35,35,,,,,ebfdbafbe92a927ae7c75e4dc1ec8eec448c4e2606b38eee663e858ce6e9798a,ebfdbafbe92a927ae7c75e4dc1ec8eec448c4e2606b38eee663e858ce6e9798a
+radar/test.mjs,양쪽 상이,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",375,369,변경,,,18-23/∅,9e89fb445010d32ae60a6a023848817c4961adc424705ed573777659d2968956,fd1266cc92cd59ca6292db416e665fc8117960faf250c56a07101c6e6f8dd5bb
+radar/toss.mjs,운영만,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",72,0,변경,,"audit(8→-), audit.issue(24→-)",,d4b26cccdb64e6e409c345fe222248327893ad23e8c7a98585515d6e059381ba,
+radar/ui.css,동일,유지,공통,동일 기준 유지,594,594,,,,,58751c9239d8e0cc484cf49a2c2a85d2595cd4f5f507f541aca7607fb657032a,58751c9239d8e0cc484cf49a2c2a85d2595cd4f5f507f541aca7607fb657032a
+radar/ui.js,동일,유지,공통,동일 기준 유지,328,328,,,,,f6443d78977155ee11208e7f5e0b5a4c6560dab29e31bb67baa1846718972f74,f6443d78977155ee11208e7f5e0b5a4c6560dab29e31bb67baa1846718972f74
+radar/universe.txt,양쪽 상이,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",44,44,변경,,,20-20/20-20 23-23/23-23,d89a56037953b4a4546a1f66e7b53371f8e9b193e97037a57d6fa82ff8f05ef9,f9c329d2c28913352da8cc2b556b21b0b7cd7643e489c39c4a708e730873822c
+scripts/changelog-source.ts,동일,유지,공통,동일 기준 유지,64,64,,,,,2d8500c2cc504dcdf5bb2e426bb2e8a75e8cf7d5d100b885581c0b8dd0c02ab7,2d8500c2cc504dcdf5bb2e426bb2e8a75e8cf7d5d100b885581c0b8dd0c02ab7
+scripts/compile.ts,동일,유지,공통,동일 기준 유지,75,75,,,,,74c94f3d4aead1324ce55c61555546354f201edd4db15b557d6a356f1e07e986,74c94f3d4aead1324ce55c61555546354f201edd4db15b557d6a356f1e07e986
+scripts/install.sh,동일,유지,공통,동일 기준 유지,110,110,,,,,4c2158c56a64711b9d9355e8cded740be5fbf6b8cd885d5e78cc2a68e8602b89,4c2158c56a64711b9d9355e8cded740be5fbf6b8cd885d5e78cc2a68e8602b89
+scripts/npm-packages.ts,동일,유지,공통,동일 기준 유지,128,128,,,,,fd4ebfefb2ee5c6d37630e299c56459f98a4393d913b28d53c1b04723b045e2e,fd4ebfefb2ee5c6d37630e299c56459f98a4393d913b28d53c1b04723b045e2e
+scripts/npm/launcher.js,동일,유지,공통,동일 기준 유지,52,52,,,,,235bb9c75d34f90fe690a44f2a14239cbc8aa1f390963a1851e04ba27ec32f6b,235bb9c75d34f90fe690a44f2a14239cbc8aa1f390963a1851e04ba27ec32f6b
+scripts/release-notes.ts,동일,유지,공통,동일 기준 유지,13,13,,,,,c1acfe2881e5e1e7462d0c26f3441676ab9da11f0bdb707debf7509db79ce189,c1acfe2881e5e1e7462d0c26f3441676ab9da11f0bdb707debf7509db79ce189
+scripts/runtime.ts,동일,유지,공통,동일 기준 유지,57,57,,,,,9c6e2209e4b9b9e7e7a40d09aac521ff3abb7d8c585968298f6341fe73e26dc6,9c6e2209e4b9b9e7e7a40d09aac521ff3abb7d8c585968298f6341fe73e26dc6
+scripts/smoke.sh,동일,유지,공통,동일 기준 유지,67,67,,,,,abd997b3a2bcf52c236310585d13bd1544d08c5570002627c13bfaa222527486,abd997b3a2bcf52c236310585d13bd1544d08c5570002627c13bfaa222527486
+scripts/toss/calendar.mjs,운영만,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",59,0,변경,,"calendars(36→-), failure(29→-), localDay(2→-), priorSessionQuote(50→-), session(6→-)",,0b55e195aedd56dfdea0c7e285a8099e0994a747e3019c2e871b689fa37abfbe,
+scripts/toss/cli.mjs,운영만,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",13,0,변경,,,,ed0a5beb6e326053602bb1cf9730cd9e381fd0c5156602c89facb56df5823c3d,
+scripts/toss/keychain.swift,운영만,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",56,0,변경,,,,6b1cd35ecd16428caaa945a6dd8d8a1342c8c82f3a83ba7b168aeae820cbd111,
+scripts/toss/lock.mjs,운영만,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",25,0,변경,,withTokenLock(6→-),,7ee840718ecc2a14e71361aee8f1ea394250f36c85db68499bbe410239ec1308,
+scripts/toss/market.test.mjs,운영만,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",89,0,변경,,read(78→-),,23dedcd856d400d500ec16f1d29043edad83192f4e350ae87a1d67fc40f76f8f,
+scripts/toss/read.mjs,운영만,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",137,0,변경,,"TossError(4→-), check(5→-), readToss(9→-), readToss.get(90→-), readToss.renew(53→-), readToss.request(34→-), readToss.valid(52→-)",,f96a7fd1df7eb772abf2d4a955b6bf9675aaf810a057aeaa15e9b94b057b2fa6,
+scripts/toss/read.test.mjs,운영만,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",118,0,변경,,"fixture(5→-), fixture.send(13→-), fixture.vault(8→-), send(73→-)",,7862ddab061b837594e89fd86c1f916af53b84a28a336ddc4dcc0e1d3f258ccd,
+scripts/toss/vault.mjs,운영만,유지,L0,"운영판의 Toss 읽기 전용 경로, 교차 검증, 명부·테스트 유지",27,0,변경,,"batchReader(17→-), batchReader.cached(19→-), vault(5→-)",,28d712332f6633546f793ab8a1243a1fc7e707585cf8f59de2865907e80170d5,
+scripts/tsconfig.json,동일,유지,공통,동일 기준 유지,9,9,,,,,a00aa7fa2b412eea86666111760a961e7bd522c283417c7917a324264ed58a2b,a00aa7fa2b412eea86666111760a961e7bd522c283417c7917a324264ed58a2b
+sector-radar.html,동일,유지,공통,동일 기준 유지,1632,1632,,,,,88dc35f7f2bda67c2fd8a2f8fb40db1b3831155e19f3e459ee9cb200236aa162,88dc35f7f2bda67c2fd8a2f8fb40db1b3831155e19f3e459ee9cb200236aa162
+specs/agents/equity.md,동일,유지,공통,동일 기준 유지,15,15,,,,,bd8279b92f4d190f68b1f68d65e8f7867917dafda2441da8c348fdce2b556706,bd8279b92f4d190f68b1f68d65e8f7867917dafda2441da8c348fdce2b556706
+specs/agents/macro.md,동일,유지,공통,동일 기준 유지,15,15,,,,,f2e862dd9b418460239e126a22f06b19be8328940b0d6f6a96a7b299f0b8cae2,f2e862dd9b418460239e126a22f06b19be8328940b0d6f6a96a7b299f0b8cae2
+specs/agents/quant.md,동일,유지,공통,동일 기준 유지,15,15,,,,,cabad7a2c74ec9d37eb6377e1323d777575390b1db5c755f3dcfba473a0c0775,cabad7a2c74ec9d37eb6377e1323d777575390b1db5c755f3dcfba473a0c0775
+specs/agents/risk.md,동일,유지,공통,동일 기준 유지,15,15,,,,,b81b33015676686bbf73d067200e1afdebbf5a0d48e5bb2346cd66692cee4586,b81b33015676686bbf73d067200e1afdebbf5a0d48e5bb2346cd66692cee4586
+specs/investing/cases.json,동일,유지,공통,동일 기준 유지,139,139,,,,,5cbdac4392432cfebf00b13464d53984fb8dbeef305e7726c8b881e5a4a84554,5cbdac4392432cfebf00b13464d53984fb8dbeef305e7726c8b881e5a4a84554
+specs/investing/contracts.ts,동일,유지,공통,동일 기준 유지,378,378,,,,,b81ecf0d1f39ae5771227763b6befdbe888ba628ced4aa7f25de70b461bfb41b,b81ecf0d1f39ae5771227763b6befdbe888ba628ced4aa7f25de70b461bfb41b
+specs/investing/design.test.ts,동일,유지,공통,동일 기준 유지,315,315,,,,,9bb52d89e1b3ac5adef820cff38aeaf6e55e3170545947ae887cdb10b2eae600,9bb52d89e1b3ac5adef820cff38aeaf6e55e3170545947ae887cdb10b2eae600
+specs/investing/ledger.ts,동일,유지,공통,동일 기준 유지,122,122,,,,,1c516c542d36a2f8fb488cd8eee532d63a4a4304dd993e5ccfcf15d7c7570565,1c516c542d36a2f8fb488cd8eee532d63a4a4304dd993e5ccfcf15d7c7570565
+specs/investing/modules.json,동일,유지,공통,동일 기준 유지,145,145,,,,,13e7238631b547cc09c31409786e50654ad59014ac45692f4e0f81dad9c6085c,13e7238631b547cc09c31409786e50654ad59014ac45692f4e0f81dad9c6085c
+specs/investing/policy.ts,동일,유지,공통,동일 기준 유지,150,150,,,,,8583fa9fc7900c8165d313e8e47d45b386cd324ebc0f116c98b3cee43707e61a,8583fa9fc7900c8165d313e8e47d45b386cd324ebc0f116c98b3cee43707e61a
+specs/investing/schema.sql,동일,유지,공통,동일 기준 유지,171,171,,,,,88d703521a6105520114371669ef0dfec2bd38965b2cccb48cbe76ad72bde5ad,88d703521a6105520114371669ef0dfec2bd38965b2cccb48cbe76ad72bde5ad
+specs/investing/swing-ability/README.md,운영만,유지,L1,운영 트리의 18개 통제 문항을 개발 검증에 사용,11,0,변경,,,,2a5a590578d614b84457b9e6aa6a7acbda7be0790599a50c00ad6ca2cb92e48f,
+specs/investing/swing-ability/cases.json,운영만,유지,L1,운영 트리의 18개 통제 문항을 개발 검증에 사용,274,0,변경,,,,d2257ecb46624dbd2ea74ea2327cb2889685085d328bcf6c020faa339d4a0931,
+specs/investing/trial.json,동일,유지,공통,동일 기준 유지,46,46,,,,,ac4c8191cf4b6b02113b8b404f4463df8f6a88202bc892a5243b366f47c11882,ac4c8191cf4b6b02113b8b404f4463df8f6a88202bc892a5243b366f47c11882
+specs/investing/trial.ts,동일,유지,공통,동일 기준 유지,73,73,,,,,ba5aad51395cd9d26bd31300d5c4f46027b38d68aa8b243fe806a63123b069aa,ba5aad51395cd9d26bd31300d5c4f46027b38d68aa8b243fe806a63123b069aa
+specs/investing/tsconfig.json,동일,유지,공통,동일 기준 유지,5,5,,,,,ddf18e12b8c36c0e068f928962fb9ecba0132c9e5420bad0becb560e31955806,ddf18e12b8c36c0e068f928962fb9ecba0132c9e5420bad0becb560e31955806
+specs/skills/company-snapshot/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,078aa19cd09fef9dd4197b4fcc8f6be4fbce399ac2069e6a2b6fb9529d475f79,078aa19cd09fef9dd4197b4fcc8f6be4fbce399ac2069e6a2b6fb9529d475f79
+specs/skills/dcf-valuation/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,844aeff83f0305fb55a7dc6e3dcc79d35425dd727d5ba610a8222d015d24c539,844aeff83f0305fb55a7dc6e3dcc79d35425dd727d5ba610a8222d015d24c539
+specs/skills/earnings-preview/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,3b5855a225e69b18890d3ff10640b6ba7fadd1418b30c9f7b760d1ee433c8984,3b5855a225e69b18890d3ff10640b6ba7fadd1418b30c9f7b760d1ee433c8984
+specs/skills/earnings-review/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,37cf753f4461ba6373bd5649ce5c66089145cdb1aaefea98510a38c39f30d0d2,37cf753f4461ba6373bd5649ce5c66089145cdb1aaefea98510a38c39f30d0d2
+specs/skills/filing-review/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,8908633f703eee22911d6a03c94d1aa381438a722704b0ea67ab8408ec542692,8908633f703eee22911d6a03c94d1aa381438a722704b0ea67ab8408ec542692
+specs/skills/full-analysis/SKILL.md,동일,유지,공통,동일 기준 유지,14,14,,,,,a0825a4a9a8f3dba8e2a663f037fd991fd14fdc5370c769fc8168318c901ea88,a0825a4a9a8f3dba8e2a663f037fd991fd14fdc5370c769fc8168318c901ea88
+specs/skills/macro-outlook/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,cbf87d308ffe7eaff1ea65ab3bca737d5eb81013c66486a3775c4c4eef573e71,cbf87d308ffe7eaff1ea65ab3bca737d5eb81013c66486a3775c4c4eef573e71
+specs/skills/market-brief/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,974ee3bcc5cf539a400f2428a1685c50831a6220cfa0549d933fccc30ff338fd,974ee3bcc5cf539a400f2428a1685c50831a6220cfa0549d933fccc30ff338fd
+specs/skills/performance-comparison/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,ee344ae0aa51e8446210e4bca9eac94056330ac7f90c6107bdf7456abead6d0c,ee344ae0aa51e8446210e4bca9eac94056330ac7f90c6107bdf7456abead6d0c
+specs/skills/portfolio-review/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,d41e07000a7ca79817853a59dcc82941c68c54b4a879bb7031398e1b71472ca3,d41e07000a7ca79817853a59dcc82941c68c54b4a879bb7031398e1b71472ca3
+specs/skills/relative-valuation/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,7cfa593733e29b8a995ea038f1b0e931947b122b89f4547f5a64e71805162563,7cfa593733e29b8a995ea038f1b0e931947b122b89f4547f5a64e71805162563
+specs/skills/risk-assessment/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,b184f007a2f8d713ec2f586a0eb60d184d51d194acf36563d82b0970cacf5e5a,b184f007a2f8d713ec2f586a0eb60d184d51d194acf36563d82b0970cacf5e5a
+specs/skills/scenario-analysis/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,e4321db63a0be1d4a156a25367c23caef55d51db7889e1614933b1e99ad47800,e4321db63a0be1d4a156a25367c23caef55d51db7889e1614933b1e99ad47800
+specs/skills/sector-review/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,ef43ce28cffbe3f924e8c5a2f471b860bb0ed88f4381f745d194e6f75d5bf955,ef43ce28cffbe3f924e8c5a2f471b860bb0ed88f4381f745d194e6f75d5bf955
+specs/skills/technical-analysis/SKILL.md,동일,유지,공통,동일 기준 유지,12,12,,,,,cf74895b8ef7c8d22377098abeb05e6ad8f96c599c04dace23d7e6dcc310f7ad,cf74895b8ef7c8d22377098abeb05e6ad8f96c599c04dace23d7e6dcc310f7ad
+specs/skills/thesis-review/SKILL.md,동일,유지,공통,동일 기준 유지,14,14,,,,,b2f90c83bcd85eb641fe7ffda88d77a4d6d93b6ecd7db5f7309c007150bec114,b2f90c83bcd85eb641fe7ffda88d77a4d6d93b6ecd7db5f7309c007150bec114
+src/agents/agent-file.ts,동일,유지,공통,동일 기준 유지,96,96,,,,,cadf0c397fe6234708a8b377dcdce044c82731b53a364ebc7d3d696f894b62ba,cadf0c397fe6234708a8b377dcdce044c82731b53a364ebc7d3d696f894b62ba
+src/agents/budget.ts,동일,유지,공통,동일 기준 유지,115,115,,,,,72d614480405701a74dc8b2a3ff692dea561447e756dfa3c9e7834e0a8705ad7,72d614480405701a74dc8b2a3ff692dea561447e756dfa3c9e7834e0a8705ad7
+src/agents/builtin.generated.ts,동일,유지,공통,동일 기준 유지,248,248,,,,,7a621144debd6a9688ab0f844cfc8bc3f2095037e32150b9364687b03352cdf7,7a621144debd6a9688ab0f844cfc8bc3f2095037e32150b9364687b03352cdf7
+src/agents/catalog.ts,동일,유지,공통,동일 기준 유지,202,202,,,,,3026dfc0aecbb2dd7fd503054f1da8edd1d42c26e34c8c2b4645fc7718ad44e7,3026dfc0aecbb2dd7fd503054f1da8edd1d42c26e34c8c2b4645fc7718ad44e7
+src/agents/index.ts,동일,유지,공통,동일 기준 유지,9,9,,,,,52ba66a10652d792be8bb8fa59062127ea530158ab1256fb06bd80b14e635750,52ba66a10652d792be8bb8fa59062127ea530158ab1256fb06bd80b14e635750
+src/agents/loop.ts,동일,유지,공통,동일 기준 유지,628,628,,,,,3260eb80d36972ea798cbc3e0ef4ac77745edd9935221f09880a54e11f30dee3,3260eb80d36972ea798cbc3e0ef4ac77745edd9935221f09880a54e11f30dee3
+src/agents/prompts.ts,동일,유지,공통,동일 기준 유지,160,160,,,,,53a10bd6f59d29af05565439e4e981d145faf1d289ad3d8145c8884d626f59f3,53a10bd6f59d29af05565439e4e981d145faf1d289ad3d8145c8884d626f59f3
+src/agents/recovery.ts,동일,유지,공통,동일 기준 유지,169,169,,,,,7ac6b928e4b423cd9d7acda7b91a0b92ecebdb1fb074f31ea9d67725212f0f73,7ac6b928e4b423cd9d7acda7b91a0b92ecebdb1fb074f31ea9d67725212f0f73
+src/agents/skill-dir.ts,동일,유지,공통,동일 기준 유지,88,88,,,,,3b1da7899a615fee64890d7932115c82b6d49f7b412cb48e5f6bffc150190ae2,3b1da7899a615fee64890d7932115c82b6d49f7b412cb48e5f6bffc150190ae2
+src/agents/skill-file.ts,동일,유지,공통,동일 기준 유지,149,149,,,,,0e237263441c0be09269d5bbbcfeca2c41770765ca1b397c5e0115ba136f39e0,0e237263441c0be09269d5bbbcfeca2c41770765ca1b397c5e0115ba136f39e0
+src/cli/ChatApp.tsx,동일,유지,공통,동일 기준 유지,1025,1025,,,,,1f4a6935465a9d82aeec57b33fa287d3a9d09a864986f71dba3188ca8d219a36,1f4a6935465a9d82aeec57b33fa287d3a9d09a864986f71dba3188ca8d219a36
+src/cli/ChoiceList.tsx,동일,유지,공통,동일 기준 유지,95,95,,,,,3bc6fb9abcdd9aa767b5872143bb01f45818e33c9631d490927300fae7042091,3bc6fb9abcdd9aa767b5872143bb01f45818e33c9631d490927300fae7042091
+src/cli/CommandMenu.tsx,동일,유지,공통,동일 기준 유지,62,62,,,,,5fae356ac8f1a654c30cc01569458d258eb03b91e0a0789db890d4141a5d9d61,5fae356ac8f1a654c30cc01569458d258eb03b91e0a0789db890d4141a5d9d61
+src/cli/Composer.tsx,동일,유지,공통,동일 기준 유지,89,89,,,,,62fb3bcb4c7de720026775b33408646fa443436c3cdd9a4a93ea6e58b702f2f9,62fb3bcb4c7de720026775b33408646fa443436c3cdd9a4a93ea6e58b702f2f9
+src/cli/Footer.tsx,동일,유지,공통,동일 기준 유지,95,95,,,,,5573713f2eadfe4d109ee101dc2a901eb0c2af883cd3130827d5d381f6e80c0e,5573713f2eadfe4d109ee101dc2a901eb0c2af883cd3130827d5d381f6e80c0e
+src/cli/Status.tsx,동일,유지,공통,동일 기준 유지,90,90,,,,,9942d6a2698f97a380b9ce27957d86ac0b1a0ad90c29cca60b2b189e887b81f3,9942d6a2698f97a380b9ce27957d86ac0b1a0ad90c29cca60b2b189e887b81f3
+src/cli/Transcript.tsx,동일,유지,공통,동일 기준 유지,1136,1136,,,,,071f19c5d83293236a22aeca9b0ee16022d835338173f9fbc0a51db44db0f195,071f19c5d83293236a22aeca9b0ee16022d835338173f9fbc0a51db44db0f195
+src/cli/Welcome.tsx,동일,유지,공통,동일 기준 유지,140,140,,,,,d3cbccf36f90acafb4b6fa7a07e661461f65d1bec89e5210f26b4c2cd36956af,d3cbccf36f90acafb4b6fa7a07e661461f65d1bec89e5210f26b4c2cd36956af
+src/cli/args.ts,동일,유지,공통,동일 기준 유지,74,74,,,,,9a51dc42dc13b00a07877745a0a80763215f223192234eaaaae0ce8010c519c8,9a51dc42dc13b00a07877745a0a80763215f223192234eaaaae0ce8010c519c8
+src/cli/changelog.generated.ts,동일,유지,공통,동일 기준 유지,113,113,,,,,456d70cf23b25726edad5efc54f5be5e1e83f394f562f171c96df2d8a25477df,456d70cf23b25726edad5efc54f5be5e1e83f394f562f171c96df2d8a25477df
+src/cli/clipboard.ts,동일,유지,공통,동일 기준 유지,91,91,,,,,ad61cb8b1b660e17273811ffe114b988e0a27ab2b5fb26a0d91568b10ede4b71,ad61cb8b1b660e17273811ffe114b988e0a27ab2b5fb26a0d91568b10ede4b71
+src/cli/commands.ts,동일,유지,공통,동일 기준 유지,418,418,,,,,ae2caba05e731e7b62aae9c78489bfe896a12116426310172c99ddeb17bfcc03,ae2caba05e731e7b62aae9c78489bfe896a12116426310172c99ddeb17bfcc03
+src/cli/entities.ts,동일,유지,공통,동일 기준 유지,31,31,,,,,16f9be535244f2fc04dcf59e99461b813e5a3c7d801bc28a8af0c98d6f69bb52,16f9be535244f2fc04dcf59e99461b813e5a3c7d801bc28a8af0c98d6f69bb52
+src/cli/form/Form.tsx,동일,유지,공통,동일 기준 유지,289,289,,,,,a8658bf19485f061ff65aabba623b97bb97c2d81a3a5b90b715494d3822c1590,a8658bf19485f061ff65aabba623b97bb97c2d81a3a5b90b715494d3822c1590
+src/cli/form/field-state.ts,동일,유지,공통,동일 기준 유지,81,81,,,,,15e80e04a3a0755000c5a07bcdc43d227d842f96f7214b51ae2d48561665d851,15e80e04a3a0755000c5a07bcdc43d227d842f96f7214b51ae2d48561665d851
+src/cli/form/form-step.ts,동일,유지,공통,동일 기준 유지,135,135,,,,,5df6a35c47bf645487ded9f78098137c8b09da9f367eb0e8742368b2e2250cce,5df6a35c47bf645487ded9f78098137c8b09da9f367eb0e8742368b2e2250cce
+src/cli/form/form-ui.ts,동일,유지,공통,동일 기준 유지,61,61,,,,,79955126d1042b914bd3b39e4b0a9956db693d5b0d035a1ad6f5d411fa40d94b,79955126d1042b914bd3b39e4b0a9956db693d5b0d035a1ad6f5d411fa40d94b
+src/cli/form/picker-state.ts,동일,유지,공통,동일 기준 유지,151,151,,,,,21397adb38698c928895442bac72557571aea2e5929cf84e351cfccac272bc3a,21397adb38698c928895442bac72557571aea2e5929cf84e351cfccac272bc3a
+src/cli/form/question-state.ts,동일,유지,공통,동일 기준 유지,80,80,,,,,52d373fca18ef1910e4311d84108b400ac95be52728d7cc0586f4b6aac5ac5c9,52d373fca18ef1910e4311d84108b400ac95be52728d7cc0586f4b6aac5ac5c9
+src/cli/frame.ts,동일,유지,공통,동일 기준 유지,58,58,,,,,a45e2ba7fc7aaa30df6c5bb100767045b87d701fcaa0b1a471a277d03070fba7,a45e2ba7fc7aaa30df6c5bb100767045b87d701fcaa0b1a471a277d03070fba7
+src/cli/interactive.tsx,동일,유지,공통,동일 기준 유지,335,335,,,,,c85a5711677cdaa663b26eba92d6f126274a6a051479cea9599255ef4b29c75a,c85a5711677cdaa663b26eba92d6f126274a6a051479cea9599255ef4b29c75a
+src/cli/lex.ts,동일,유지,공통,동일 기준 유지,61,61,,,,,5e80cb6c6cec58058d9abaaad1de44a1a04e5231245bee4fa26886952ffa18de,5e80cb6c6cec58058d9abaaad1de44a1a04e5231245bee4fa26886952ffa18de
+src/cli/line-editor.ts,동일,유지,공통,동일 기준 유지,213,213,,,,,68909d10835089aab16d45a07f14a9201667a45c373ccb73162f0a934a006728,68909d10835089aab16d45a07f14a9201667a45c373ccb73162f0a934a006728
+src/cli/links.ts,동일,유지,공통,동일 기준 유지,22,22,,,,,0eda85153151136ce4400adb5e10ca3c87fc52b91decfb6cb09bbad156ddaaa3,0eda85153151136ce4400adb5e10ca3c87fc52b91decfb6cb09bbad156ddaaa3
+src/cli/list.ts,동일,유지,공통,동일 기준 유지,54,54,,,,,31e0554eba5ad2ff40a801c20df643f4c463b1f68998d27b37473396f20ddd07,31e0554eba5ad2ff40a801c20df643f4c463b1f68998d27b37473396f20ddd07
+src/cli/main.tsx,동일,유지,공통,동일 기준 유지,480,480,,,,,56b2c436c6fd4e09433ff21eb50e5660ac89629490138daf8ebae6ddf975ce0f,56b2c436c6fd4e09433ff21eb50e5660ac89629490138daf8ebae6ddf975ce0f
+src/cli/markdown.ts,동일,유지,공통,동일 기준 유지,448,448,,,,,7428fc3445e0f613c416292ec4c0a121060b395c9f75e7afbc5c3d083daafd60,7428fc3445e0f613c416292ec4c0a121060b395c9f75e7afbc5c3d083daafd60
+src/cli/match.ts,동일,유지,공통,동일 기준 유지,65,65,,,,,d5be60842a9233fe405d424d2b4daa10d4c6da025ca24ba1d3e1141d2047183a,d5be60842a9233fe405d424d2b4daa10d4c6da025ca24ba1d3e1141d2047183a
+src/cli/output.ts,동일,유지,공통,동일 기준 유지,56,56,,,,,2bd0713c726fe21ee32af66612696eb7410efe66c3447aa02906cec2d86ae252,2bd0713c726fe21ee32af66612696eb7410efe66c3447aa02906cec2d86ae252
+src/cli/preview-rows.ts,동일,유지,공통,동일 기준 유지,84,84,,,,,83a91c25182ed76d2834c9fc1f19b0d95ec250a6954bccf8d2ca89bb4c5bf49f,83a91c25182ed76d2834c9fc1f19b0d95ec250a6954bccf8d2ca89bb4c5bf49f
+src/cli/questions.ts,동일,유지,공통,동일 기준 유지,69,69,,,,,19ed4dff059ede5e319ce66436a772ff941fe58f984ef30c4bbe94870c351776,19ed4dff059ede5e319ce66436a772ff941fe58f984ef30c4bbe94870c351776
+src/cli/report/fonts.generated.json,동일,유지,공통,동일 기준 유지,1,1,,,,,d6a0ed8bf461998dc3a56ea57ad709f7f81a10fcf59250f288d878b1b89caa70,d6a0ed8bf461998dc3a56ea57ad709f7f81a10fcf59250f288d878b1b89caa70
+src/cli/report/layout.ts,동일,유지,공통,동일 기준 유지,165,165,,,,,2db44f473c4d7f995a3688fe7d311454a78ec3c6416179b50b2b65046e5dc10b,2db44f473c4d7f995a3688fe7d311454a78ec3c6416179b50b2b65046e5dc10b
+src/cli/report/pdf.ts,동일,유지,공통,동일 기준 유지,426,426,,,,,86680fa2b9a1ae01aae01cf95267981cc1ec82883ed0fead81f8c050949a0fa4,86680fa2b9a1ae01aae01cf95267981cc1ec82883ed0fead81f8c050949a0fa4
+src/cli/report/report.ts,동일,유지,공통,동일 기준 유지,76,76,,,,,4c955e2c69fb711fbd9d9abbfb148a7f885c54ffec9dab0972b3727d1caebb0a,4c955e2c69fb711fbd9d9abbfb148a7f885c54ffec9dab0972b3727d1caebb0a
+src/cli/rows.ts,동일,유지,공통,동일 기준 유지,193,193,,,,,77d0580aff292421c15e0323a9ec9a4385c19673eef65a5682c52fed20eabc53,77d0580aff292421c15e0323a9ec9a4385c19673eef65a5682c52fed20eabc53
+src/cli/secret.ts,동일,유지,공통,동일 기준 유지,113,113,,,,,803824adc1e9c5d29984de36cb093195e40bafd983690d299f422d11847ede3d,803824adc1e9c5d29984de36cb093195e40bafd983690d299f422d11847ede3d
+src/cli/self-update.ts,동일,유지,공통,동일 기준 유지,215,215,,,,,64e395389bd1e5c0e5d42eb20677dbac3b2a1701c17ff9eecb8426200b5409df,64e395389bd1e5c0e5d42eb20677dbac3b2a1701c17ff9eecb8426200b5409df
+src/cli/session-host.ts,동일,유지,공통,동일 기준 유지,32,32,,,,,ce7e2fd95b4f4f047edd0928c6617ae841b4357ee1eab7594b65342619c4820b,ce7e2fd95b4f4f047edd0928c6617ae841b4357ee1eab7594b65342619c4820b
+src/cli/setup/SetupSteps.tsx,동일,유지,공통,동일 기준 유지,137,137,,,,,5c60c3acbd070588f775f9336229d9e9d7493722dd8b64c9b7db3906ac0d6746,5c60c3acbd070588f775f9336229d9e9d7493722dd8b64c9b7db3906ac0d6746
+src/cli/setup/setup-actions.ts,동일,유지,공통,동일 기준 유지,94,94,,,,,b700baab06a5b6b7232be4a154cccd81bb6d187aa058c8fcbe10b72974576b40,b700baab06a5b6b7232be4a154cccd81bb6d187aa058c8fcbe10b72974576b40
+src/cli/setup/setup-flows.ts,동일,유지,공통,동일 기준 유지,463,463,,,,,fabfe3eee961c9d145eaa8ba709a01e4312d4278a2dcd6bdd0294f6ee921fe6b,fabfe3eee961c9d145eaa8ba709a01e4312d4278a2dcd6bdd0294f6ee921fe6b
+src/cli/setup/switching.ts,동일,유지,공통,동일 기준 유지,59,59,,,,,4eb4afdb5d8fe7bec2344c72086a5e745299b2661530408f9483559e801830e0,4eb4afdb5d8fe7bec2344c72086a5e745299b2661530408f9483559e801830e0
+src/cli/setup/sync-question.ts,동일,유지,공통,동일 기준 유지,23,23,,,,,63448745975759bfe73063f06d2a467174c81d8732f4b11d481448b0ebdc0ab7,63448745975759bfe73063f06d2a467174c81d8732f4b11d481448b0ebdc0ab7
+src/cli/startup.ts,동일,유지,공통,동일 기준 유지,114,114,,,,,e7115cc52fd1f03109149d9f30dac58e37d1d9856da4dcdff4175faec8c412f0,e7115cc52fd1f03109149d9f30dac58e37d1d9856da4dcdff4175faec8c412f0
+src/cli/stream-split.ts,동일,유지,공통,동일 기준 유지,130,130,,,,,01bbd0eaa1d6671baba254ad2371856db3b769c1f48588b041fa6ccf8ad14a13,01bbd0eaa1d6671baba254ad2371856db3b769c1f48588b041fa6ccf8ad14a13
+src/cli/subcommands.ts,동일,유지,공통,동일 기준 유지,205,205,,,,,648a492aa6f80052e36540e6f466a7dd00d014712262f524948465ac0e40e2ef,648a492aa6f80052e36540e6f466a7dd00d014712262f524948465ac0e40e2ef
+src/cli/theme-context.ts,동일,유지,공통,동일 기준 유지,16,16,,,,,efc85ab92644ad43f62b68294d7c50a1336be47430f031ad20761c4aa33537eb,efc85ab92644ad43f62b68294d7c50a1336be47430f031ad20761c4aa33537eb
+src/cli/theme.ts,동일,유지,공통,동일 기준 유지,236,236,,,,,075b2f1ce2f8108edcf4e1423b2c1ec015ff024762d5667e7d15fe31288ff966,075b2f1ce2f8108edcf4e1423b2c1ec015ff024762d5667e7d15fe31288ff966
+src/cli/transcript-export.ts,동일,유지,공통,동일 기준 유지,185,185,,,,,8baae8c495b132c9081bdee5e658c1fa5e9fc629ce7725cc2019166be3914818,8baae8c495b132c9081bdee5e658c1fa5e9fc629ce7725cc2019166be3914818
+src/cli/transcript-state.ts,동일,유지,공통,동일 기준 유지,1158,1158,,,,,244756c0cc4d4484eafb56dbbebd969235c8f173d9f8896b26810c4dccc526f3,244756c0cc4d4484eafb56dbbebd969235c8f173d9f8896b26810c4dccc526f3
+src/cli/update-prompt.ts,동일,유지,공통,동일 기준 유지,74,74,,,,,ffee76cad7c3011aae092c73d3d7cd0e577805fd897c9ecb95daadf113f345b8,ffee76cad7c3011aae092c73d3d7cd0e577805fd897c9ecb95daadf113f345b8
+src/cli/updates.ts,동일,유지,공통,동일 기준 유지,228,228,,,,,54fb869f6414d9f47bc52236076a11d13ea9112775948b3f1eb1cad393e3d6fa,54fb869f6414d9f47bc52236076a11d13ea9112775948b3f1eb1cad393e3d6fa
+src/cli/whats-new.ts,동일,유지,공통,동일 기준 유지,77,77,,,,,f936ffa7a59fd96b5fc3a1469e2a30e4d924c01f83b7b0106d0b12f0cbe68ca0,f936ffa7a59fd96b5fc3a1469e2a30e4d924c01f83b7b0106d0b12f0cbe68ca0
+src/compute/correlation.ts,동일,유지,공통,동일 기준 유지,74,74,,,,,6aa66bf1361f5c3a221d97ce2c51677aea47f6195bab32d44baf2bc002bc0071,6aa66bf1361f5c3a221d97ce2c51677aea47f6195bab32d44baf2bc002bc0071
+src/compute/expression.ts,동일,유지,공통,동일 기준 유지,374,374,,,,,31a97389fd34f1f6b996bcf560348136afac842fbe207ac4f50a91cf9e14eec2,31a97389fd34f1f6b996bcf560348136afac842fbe207ac4f50a91cf9e14eec2
+src/compute/indicators.ts,동일,유지,공통,동일 기준 유지,698,698,,,,,390761b3b342fa901c97872bfd1fd27906ef2a18c036474400f3f1176bb6ac89,390761b3b342fa901c97872bfd1fd27906ef2a18c036474400f3f1176bb6ac89
+src/compute/optimize.ts,동일,유지,공통,동일 기준 유지,597,597,,,,,d00fa3a83f539cb0451b1f63069bfdd8a550e2795c1ecc4456f6808c3c8e4eed,d00fa3a83f539cb0451b1f63069bfdd8a550e2795c1ecc4456f6808c3c8e4eed
+src/compute/portfolio.ts,동일,유지,공통,동일 기준 유지,159,159,,,,,23d8a783f0f2fe9bc976a7567ea3ef88316a80bad9e449e17c2914e49f78144d,23d8a783f0f2fe9bc976a7567ea3ef88316a80bad9e449e17c2914e49f78144d
+src/compute/risk.ts,동일,유지,공통,동일 기준 유지,347,347,,,,,0e31167d49dd3cfa96fe2ce671fe4d60c58c41366d9278d031076e4582ca11f5,0e31167d49dd3cfa96fe2ce671fe4d60c58c41366d9278d031076e4582ca11f5
+src/compute/screen.ts,동일,유지,공통,동일 기준 유지,186,186,,,,,66d8c16874463ff113774656d5f1501d4ac25f1e4e37abbb4df767786849b897,66d8c16874463ff113774656d5f1501d4ac25f1e4e37abbb4df767786849b897
+src/compute/series.ts,동일,유지,공통,동일 기준 유지,68,68,,,,,af48c15e93ca9d7a51f7eebd183eeb3fcaa222dfdfc8e4afeda837b2660502e2,af48c15e93ca9d7a51f7eebd183eeb3fcaa222dfdfc8e4afeda837b2660502e2
+src/compute/valuation.ts,동일,유지,공통,동일 기준 유지,187,187,,,,,19d22ae2ae244c891d267cf8cc5c89659a0aa2969813a8ac245c6978fb08d3b6,19d22ae2ae244c891d267cf8cc5c89659a0aa2969813a8ac245c6978fb08d3b6
+src/config/credentials.ts,동일,유지,공통,동일 기준 유지,70,70,,,,,d919454d64551033701a94c1c7ac9eca5fcdd38ec81c8171b5c5ba96052fb524,d919454d64551033701a94c1c7ac9eca5fcdd38ec81c8171b5c5ba96052fb524
+src/config/env.ts,동일,유지,공통,동일 기준 유지,34,34,,,,,906632e4ecc55b78b8bf7a7d56ebe6b525a67bc40ba9d119a8b90c585550bed1,906632e4ecc55b78b8bf7a7d56ebe6b525a67bc40ba9d119a8b90c585550bed1
+src/config/history.ts,동일,유지,공통,동일 기준 유지,52,52,,,,,87c56e934fd5a8b2fcd6312d4f9effe96df4c57d8f85e502a18238f43ed5b1df,87c56e934fd5a8b2fcd6312d4f9effe96df4c57d8f85e502a18238f43ed5b1df
+src/config/index.ts,동일,유지,공통,동일 기준 유지,46,46,,,,,921bc40cbc78f879dd7d6b92885bbf78b27266444ce5e1fb356453c3fe9af1b1,921bc40cbc78f879dd7d6b92885bbf78b27266444ce5e1fb356453c3fe9af1b1
+src/config/json.ts,동일,유지,공통,동일 기준 유지,34,34,,,,,f0f01d117b1dd1d14fc68dfd843792b27dc7164bf989af0fd1d35a354a16b56a,f0f01d117b1dd1d14fc68dfd843792b27dc7164bf989af0fd1d35a354a16b56a
+src/config/limits.ts,동일,유지,공통,동일 기준 유지,167,167,,,,,d2587becc04159f89606d5ae9da0c8b959e7863b296734aac57154e24876261b,d2587becc04159f89606d5ae9da0c8b959e7863b296734aac57154e24876261b
+src/config/paths.ts,동일,유지,공통,동일 기준 유지,83,83,,,,,3ea2176fe8c5eb159e199e565570879d8e33c726f3ab62ee5be85e8fc601996e,3ea2176fe8c5eb159e199e565570879d8e33c726f3ab62ee5be85e8fc601996e
+src/config/release.ts,동일,유지,공통,동일 기준 유지,23,23,,,,,96b96493022c881f8165933c76ae550611556ff9650d7d8ee0a4739945ab8465,96b96493022c881f8165933c76ae550611556ff9650d7d8ee0a4739945ab8465
+src/config/settings.ts,동일,유지,공통,동일 기준 유지,523,523,,,,,8bfa22fc433b582ce19c6bfd2b2626655e6954c498429b1e84d5674cf92150b7,8bfa22fc433b582ce19c6bfd2b2626655e6954c498429b1e84d5674cf92150b7
+src/contracts/agent-hues.ts,동일,유지,공통,동일 기준 유지,31,31,,,,,7e61e86cb2beb9d49bd0b7694ea29de1ccbead10483900b8d8db051ecc3b08d5,7e61e86cb2beb9d49bd0b7694ea29de1ccbead10483900b8d8db051ecc3b08d5
+src/contracts/citations.ts,동일,유지,공통,동일 기준 유지,88,88,,,,,cd750ed3142aa008e730676a27aaadb3181ddcf586611653ba80724c39a3ad80,cd750ed3142aa008e730676a27aaadb3181ddcf586611653ba80724c39a3ad80
+src/contracts/dates.ts,동일,유지,공통,동일 기준 유지,58,58,,,,,e4e55ec6b1aa7ff798102fa34fdab0a400ddc675cc142c1b6e4de0d714f4f32e,e4e55ec6b1aa7ff798102fa34fdab0a400ddc675cc142c1b6e4de0d714f4f32e
+src/contracts/errors.ts,동일,유지,공통,동일 기준 유지,8,8,,,,,722fe0d05d99d1a047590db5c8be7d9703a4f1aa54589bbbcc4ba624e24cdf2d,722fe0d05d99d1a047590db5c8be7d9703a4f1aa54589bbbcc4ba624e24cdf2d
+src/contracts/events.ts,동일,유지,공통,동일 기준 유지,318,318,,,,,3878e6898de80a4a5eae5d0b9c61014be340e95561573973359a5a2212678199,3878e6898de80a4a5eae5d0b9c61014be340e95561573973359a5a2212678199
+src/contracts/index.ts,동일,유지,공통,동일 기준 유지,31,31,,,,,76fb2e264fb7ce6aebcda75636ca7a33ca27519019ec60d7dfcfd147447d6683,76fb2e264fb7ce6aebcda75636ca7a33ca27519019ec60d7dfcfd147447d6683
+src/contracts/limits.ts,동일,유지,공통,동일 기준 유지,301,301,,,,,4324aa91a8f53b038915e06558fa14642ef44c96ee3a6e353e3720b9cf45417e,4324aa91a8f53b038915e06558fa14642ef44c96ee3a6e353e3720b9cf45417e
+src/contracts/messages.ts,동일,유지,공통,동일 기준 유지,913,913,,,,,440581a326389add56d9e701b23b6c9851ed078135bacd8b442ec0e518cb387e,440581a326389add56d9e701b23b6c9851ed078135bacd8b442ec0e518cb387e
+src/contracts/model.ts,동일,유지,공통,동일 기준 유지,227,227,,,,,51f83c2931f6409b1403c1856869f294a66d7508a2ea70636fbcb74833c803c9,51f83c2931f6409b1403c1856869f294a66d7508a2ea70636fbcb74833c803c9
+src/contracts/printable.ts,동일,유지,공통,동일 기준 유지,20,20,,,,,5b7d56d3c9b090b16dea8d0a4f3a1d1f5dd9031b894b6c5c7d107202ee7922d0,5b7d56d3c9b090b16dea8d0a4f3a1d1f5dd9031b894b6c5c7d107202ee7922d0
+src/contracts/product.ts,동일,유지,공통,동일 기준 유지,16,16,,,,,938e8a42d14b302d58cc3e8b496abcf1dce63d51823e4475af0219a790f28190,938e8a42d14b302d58cc3e8b496abcf1dce63d51823e4475af0219a790f28190
+src/data/bounded.ts,동일,유지,공통,동일 기준 유지,26,26,,,,,a730552c7313e59aaa9982b3de9510d3990c4832d24d011ab78d2fab5e1bcdd2,a730552c7313e59aaa9982b3de9510d3990c4832d24d011ab78d2fab5e1bcdd2
+src/data/capabilities.ts,동일,유지,공통,동일 기준 유지,896,896,,,,,8db14ec6d23a1b63d9ce0ec843c1f89f944996b8c510cc7fd57c013ed79bd4fe,8db14ec6d23a1b63d9ce0ec843c1f89f944996b8c510cc7fd57c013ed79bd4fe
+src/data/errors.ts,동일,유지,공통,동일 기준 유지,53,53,,,,,30ecfe7ed5461a03c786f055d2352e6136d38ae8cce6f80c04ccb2fb7410284c,30ecfe7ed5461a03c786f055d2352e6136d38ae8cce6f80c04ccb2fb7410284c
+src/data/instrument-key.ts,동일,유지,공통,동일 기준 유지,51,51,,,,,2385b91199e691662417b93dfac31b1ad43cc0f1709115d7b8cdbe19cdc4bd7d,2385b91199e691662417b93dfac31b1ad43cc0f1709115d7b8cdbe19cdc4bd7d
+src/data/polymarket/client.ts,동일,유지,공통,동일 기준 유지,128,128,,,,,b2adf8bd15ea5855194667096ad38301a7d59c16544ef0d0389f1e287f6a6232,b2adf8bd15ea5855194667096ad38301a7d59c16544ef0d0389f1e287f6a6232
+src/data/polymarket/provider.ts,동일,유지,공통,동일 기준 유지,12,12,,,,,a30739b7a2132d957f38e3666dc2c7d424bad0ffbebf3ea08f8929d0a2047116,a30739b7a2132d957f38e3666dc2c7d424bad0ffbebf3ea08f8929d0a2047116
+src/data/request-scope.ts,동일,유지,공통,동일 기준 유지,71,71,,,,,e9e9be33b8be6b96578a72a6119652c6ba196a23b7fcd2f48d9acd967ac3d4fc,e9e9be33b8be6b96578a72a6119652c6ba196a23b7fcd2f48d9acd967ac3d4fc
+src/data/router.ts,동일,유지,공통,동일 기준 유지,249,249,,,,,b68b375541aececdc253cac00c2981ff83e598407e710a0a845c818507107d0d,b68b375541aececdc253cac00c2981ff83e598407e710a0a845c818507107d0d
+src/data/routes.ts,동일,유지,공통,동일 기준 유지,28,28,,,,,fe6d3c1299d2f69b33e87b2daea707189602aec2930bee2ab25630f77af3f344,fe6d3c1299d2f69b33e87b2daea707189602aec2930bee2ab25630f77af3f344
+src/data/tauric/applications.openapi.json,동일,유지,공통,동일 기준 유지,3976,3976,,,,,4e290a24463cdc09bb16652340acf3e71389c3b57e6676637898661c7e54f113,4e290a24463cdc09bb16652340acf3e71389c3b57e6676637898661c7e54f113
+src/data/tauric/applications.schema.generated.ts,동일,유지,공통,동일 기준 유지,1440,1440,,,,,a81874e6a6b186388ac0b7dc93b2a1142ee13306d542ad22e3acb62e3cd136e4,a81874e6a6b186388ac0b7dc93b2a1142ee13306d542ad22e3acb62e3cd136e4
+src/data/tauric/applications.ts,동일,유지,공통,동일 기준 유지,181,181,,,,,1b0481ecf77babcf2f88323a58657c2c015167e0e79677a111cc116cd05a8538,1b0481ecf77babcf2f88323a58657c2c015167e0e79677a111cc116cd05a8538
+src/data/tauric/client.ts,양쪽 상이,유지,L0,운영 Tauric 호환 계층과 페이지 처리 우선,304,285,변경,,"TauricClient(39→39), TauricClient.news(251→250), TauricClient.news.page(254→-)",40-40/∅ 251-270/250-251,777e60c7f111b11399272991ef4c9b9e4ce5c9b21df76449aa165bce42f7958e,7f82633065729159fe885aa1a8c055662dd7647552c8e9e8979e3c8081f0eda0
+src/data/tauric/compact.ts,동일,유지,공통,동일 기준 유지,104,104,,,,,95d6a998fdd8a8870d5d69e33d541656273b042b181ef07decc76af20fc38e1e,95d6a998fdd8a8870d5d69e33d541656273b042b181ef07decc76af20fc38e1e
+src/data/tauric/compat.ts,운영만,유지,L0,운영 Tauric 호환 계층과 페이지 처리 우선,58,0,변경,,"expandChange(10→-), normalizeResponse(33→-), record(4→-)",,db6efb672e0afcb4dea2d56ede233cdae4a0f7050a1b778a2ec9316f364618f2,
+src/data/tauric/markets.ts,동일,유지,공통,동일 기준 유지,100,100,,,,,3af01f4cd3a08e51c15c3921a2d444d3bb0c3263a473d44c9f1ccc4b876df7bb,3af01f4cd3a08e51c15c3921a2d444d3bb0c3263a473d44c9f1ccc4b876df7bb
+src/data/tauric/open-enums.ts,동일,유지,공통,동일 기준 유지,65,65,,,,,ee4090e09bb3e38809f4351856b27a54028748fb284ab9d2b61f7e9786e60ea3,ee4090e09bb3e38809f4351856b27a54028748fb284ab9d2b61f7e9786e60ea3
+src/data/tauric/openapi.json,동일,유지,공통,동일 기준 유지,30630,30630,,,,,78c82bbc06d3628b4ef268a00fb668e13ab2f6cf41f941832a1da150ec557b60,78c82bbc06d3628b4ef268a00fb668e13ab2f6cf41f941832a1da150ec557b60
+src/data/tauric/provider.ts,동일,유지,공통,동일 기준 유지,795,795,,,,,d59bf4b8f478cafb3442d524b6219211f8e424bf0fc7a650c6df0873ac7b8e92,d59bf4b8f478cafb3442d524b6219211f8e424bf0fc7a650c6df0873ac7b8e92
+src/data/tauric/schema.generated.ts,동일,유지,공통,동일 기준 유지,11313,11313,,,,,e8db23649aa157a1348e5d0a6c49ef94ee9ac4b481fc998d166c83932c3d68e7,e8db23649aa157a1348e5d0a6c49ef94ee9ac4b481fc998d166c83932c3d68e7
+src/data/tauric/transport.ts,양쪽 상이,유지,L0,운영 Tauric 호환 계층과 페이지 처리 우선,429,427,변경,,"TauricTransport(59→58), TauricTransport.read(148→147)",31-31/∅ 167-167/∅,6225b39359b8c0cc81253ba3c37c3fea10ceab155e6bb368d4a4d8567467fb29,aec8f58e4545cca60e8b51543b289dc85e8262ce0cb490b1571357254ad9d41f
+src/data/yahoo/provider.ts,동일,유지,공통,동일 기준 유지,348,348,,,,,5f2fa301cdf537fb77eb2fcf57ae0b306856e3bb39cbfecad78040b98e4268aa,5f2fa301cdf537fb77eb2fcf57ae0b306856e3bb39cbfecad78040b98e4268aa
+src/engine/calendar.ts,동일,유지,공통,동일 기준 유지,25,25,,,,,bd61b11b6ec08bea55b0606a9dc9de5a55314c2763c529f82533a97f435ed744,bd61b11b6ec08bea55b0606a9dc9de5a55314c2763c529f82533a97f435ed744
+src/engine/compaction.ts,동일,유지,공통,동일 기준 유지,194,194,,,,,29eca33d47524d39e0ba5b91af0b014ac813be54ac6831a69e2ed356dfa98912,29eca33d47524d39e0ba5b91af0b014ac813be54ac6831a69e2ed356dfa98912
+src/engine/delegation.ts,동일,유지,공통,동일 기준 유지,568,568,,,,,02aa925dcad930108aa61d70d57d38e8304694bc9237afdb5834e4398a353833,02aa925dcad930108aa61d70d57d38e8304694bc9237afdb5834e4398a353833
+src/engine/engine.ts,동일,유지,공통,동일 기준 유지,664,664,,,,,61c5d26c01b3314a3b3ee97dd60426e54182080a9fcaac07143fc1ecea8d5481,61c5d26c01b3314a3b3ee97dd60426e54182080a9fcaac07143fc1ecea8d5481
+src/engine/factory.ts,동일,유지,공통,동일 기준 유지,372,372,,,,,a89b82db848221409c286a40b97d40d966706527158228f45dd890cd36333607,a89b82db848221409c286a40b97d40d966706527158228f45dd890cd36333607
+src/engine/index.ts,동일,유지,공통,동일 기준 유지,46,46,,,,,3e7880e3d863f32dce5c3332538fe69142921d200070f52e5d0f8daa04736da6,3e7880e3d863f32dce5c3332538fe69142921d200070f52e5d0f8daa04736da6
+src/engine/memory.ts,동일,유지,공통,동일 기준 유지,496,496,,,,,770f6d46dc2d59dd652d9a1ca819b44a32b2e47a3ab2d2611ea86f39678b8330,770f6d46dc2d59dd652d9a1ca819b44a32b2e47a3ab2d2611ea86f39678b8330
+src/engine/restore.ts,동일,유지,공통,동일 기준 유지,174,174,,,,,c8516a5091375e7f9d86463a76be4cd5bfcb96f42ee27f4a83b2fc65f1b53d05,c8516a5091375e7f9d86463a76be4cd5bfcb96f42ee27f4a83b2fc65f1b53d05
+src/engine/session.ts,동일,유지,공통,동일 기준 유지,826,826,,,,,5f4141a16e395875ed8db4ef361452fb03309324a8b8b3e89a88d30aa1cf0861,5f4141a16e395875ed8db4ef361452fb03309324a8b8b3e89a88d30aa1cf0861
+src/engine/settlement.ts,동일,유지,공통,동일 기준 유지,152,152,,,,,bc39effee35c5918fd9a0d65092eec9f6dade0d6dadbf6168d08c67210362109,bc39effee35c5918fd9a0d65092eec9f6dade0d6dadbf6168d08c67210362109
+src/engine/sync.ts,동일,유지,공통,동일 기준 유지,274,274,,,,,20a23c74df5d8ae89abd425877f0ed688fa94d7608fb32a290a3acb0208180f6,20a23c74df5d8ae89abd425877f0ed688fa94d7608fb32a290a3acb0208180f6
+src/headless/run.ts,동일,유지,공통,동일 기준 유지,118,118,,,,,7f945f67509415a99517e4eea55247aa7ebd4867a6cbaffc2cb32b8207c191fb,7f945f67509415a99517e4eea55247aa7ebd4867a6cbaffc2cb32b8207c191fb
+src/models/ai-sdk.ts,동일,유지,공통,동일 기준 유지,494,494,,,,,96c024bb98dca738e6166d80c8c248fd62f0871de63850ae993798c714a4b1f3,96c024bb98dca738e6166d80c8c248fd62f0871de63850ae993798c714a4b1f3
+src/models/catalog.generated.json,동일,유지,공통,동일 기준 유지,275,275,,,,,99836a52c9aaffb401d955f148ea70da17b460725df889af2c721a20b6bab2d0,99836a52c9aaffb401d955f148ea70da17b460725df889af2c721a20b6bab2d0
+src/models/catalog.ts,동일,유지,공통,동일 기준 유지,136,136,,,,,9eba799feba41daf5015b086ed9335ac0835d5f5fe7d25b79fc6ada4a221aaff,9eba799feba41daf5015b086ed9335ac0835d5f5fe7d25b79fc6ada4a221aaff
+src/models/chatgpt-auth.ts,동일,유지,공통,동일 기준 유지,645,645,,,,,a689b889df74925dfe451ba4d0ef37cd28597d6bd78abf866bae4c89938438e0,a689b889df74925dfe451ba4d0ef37cd28597d6bd78abf866bae4c89938438e0
+src/models/chatgpt.ts,동일,유지,공통,동일 기준 유지,97,97,,,,,8edf30272f13662ae607e8c9bb452ba05abb56a93ed87d448f31393766789892,8edf30272f13662ae607e8c9bb452ba05abb56a93ed87d448f31393766789892
+src/models/hosted.ts,동일,유지,공통,동일 기준 유지,280,280,,,,,77112792035e09b65032b7421af3a2c686feeced26ba00da871389aab3f803f4,77112792035e09b65032b7421af3a2c686feeced26ba00da871389aab3f803f4
+src/models/model-default.ts,동일,유지,공통,동일 기준 유지,75,75,,,,,68f573de6aeff72fd1ff2aa76974cd18b2ed66f429c73995ea96053cd3bc6b3d,68f573de6aeff72fd1ff2aa76974cd18b2ed66f429c73995ea96053cd3bc6b3d
+src/models/openai-compatible.ts,동일,유지,공통,동일 기준 유지,80,80,,,,,89964eb91a3c3deccb209bb2e25c050c9d5305601fde0d97726f24ba38be612a,89964eb91a3c3deccb209bb2e25c050c9d5305601fde0d97726f24ba38be612a
+src/models/provider-facts.json,동일,유지,공통,동일 기준 유지,3,3,,,,,079219f894514acf6208e86442983cfedb25324500db2952b6d83cdc6348f010,079219f894514acf6208e86442983cfedb25324500db2952b6d83cdc6348f010
+src/models/providers.ts,동일,유지,공통,동일 기준 유지,163,163,,,,,75e1f37c92ee708a8644bcc6567f596b7a40627f00f419b7f613e0e14336011a,75e1f37c92ee708a8644bcc6567f596b7a40627f00f419b7f613e0e14336011a
+src/models/scrub.ts,동일,유지,공통,동일 기준 유지,32,32,,,,,74359d3c58ee3db017ec54d037022894d0abfae43218237c0717d77226d95d6c,74359d3c58ee3db017ec54d037022894d0abfae43218237c0717d77226d95d6c
+src/store/index.ts,동일,유지,공통,동일 기준 유지,5,5,,,,,014a00df88e1da6e0ab1163eb37403b7d974fd85622c7a39d82d0b723ef43dfa,014a00df88e1da6e0ab1163eb37403b7d974fd85622c7a39d82d0b723ef43dfa
+src/store/lock.ts,동일,유지,공통,동일 기준 유지,185,185,,,,,f0a8ca8a882bf04cd5d71048a2c440b947997ebfa6bd62f1c5309762fc739d80,f0a8ca8a882bf04cd5d71048a2c440b947997ebfa6bd62f1c5309762fc739d80
+src/store/log.ts,동일,유지,공통,동일 기준 유지,154,154,,,,,2325a7123197599b0759fe65945bf56de4ffbf11894ef3337e2433adc33fcc9b,2325a7123197599b0759fe65945bf56de4ffbf11894ef3337e2433adc33fcc9b
+src/store/private-file.ts,동일,유지,공통,동일 기준 유지,98,98,,,,,8f94aa701ed0e82be1eb5fe22069e729ed4adc2a92afed810b67ba6c3735e603,8f94aa701ed0e82be1eb5fe22069e729ed4adc2a92afed810b67ba6c3735e603
+src/tools/calc.ts,동일,유지,공통,동일 기준 유지,55,55,,,,,87a239dc287c62d29e6db910da1dedfb6a7e97f97b3a3ecb6ac7fb8ba624b700,87a239dc287c62d29e6db910da1dedfb6a7e97f97b3a3ecb6ac7fb8ba624b700
+src/tools/catalog.ts,동일,유지,공통,동일 기준 유지,101,101,,,,,70aa2897122af58b94d947f557de32775304bc2264d231e6fcfb4ac97f0cee5e,70aa2897122af58b94d947f557de32775304bc2264d231e6fcfb4ac97f0cee5e
+src/tools/company.ts,동일,유지,공통,동일 기준 유지,461,461,,,,,2fdfe1c95eddaad05693f66695a2ba2abca6b4fe3ae884504e85a4519600f8c6,2fdfe1c95eddaad05693f66695a2ba2abca6b4fe3ae884504e85a4519600f8c6
+src/tools/corporate-actions.ts,동일,유지,공통,동일 기준 유지,82,82,,,,,2e07930b2e832dcffc3ce2b2a4468a465aef2e56d852ff550753e8cd2d50e2a2,2e07930b2e832dcffc3ce2b2a4468a465aef2e56d852ff550753e8cd2d50e2a2
+src/tools/correlation.ts,동일,유지,공통,동일 기준 유지,89,89,,,,,a40a4a511431286fc1546c5952a49c0c6c48ab83b8d7ef5367414188cdde063d,a40a4a511431286fc1546c5952a49c0c6c48ab83b8d7ef5367414188cdde063d
+src/tools/evidence-store.ts,동일,유지,공통,동일 기준 유지,243,243,,,,,524f4ede872623e4e702c285f856ef37c01f35e3ddaa4ca3081b2b8b357ccbb8,524f4ede872623e4e702c285f856ef37c01f35e3ddaa4ca3081b2b8b357ccbb8
+src/tools/evidence.ts,동일,유지,공통,동일 기준 유지,69,69,,,,,7e36e450c87305061165e642cc2cc57a2971bbdfeda339c9a70f1ce6626610ed,7e36e450c87305061165e642cc2cc57a2971bbdfeda339c9a70f1ce6626610ed
+src/tools/filings.ts,동일,유지,공통,동일 기준 유지,242,242,,,,,4e6f5d94efbd613d0f32e230d7b3a65f323ee935ba2c4c2ff96f71475a94e90c,4e6f5d94efbd613d0f32e230d7b3a65f323ee935ba2c4c2ff96f71475a94e90c
+src/tools/fiscal.ts,동일,유지,공통,동일 기준 유지,63,63,,,,,5ce11f399666652847c50f6a9e3c58bff8996108c80fc963194681daa54f0df5,5ce11f399666652847c50f6a9e3c58bff8996108c80fc963194681daa54f0df5
+src/tools/index.ts,동일,유지,공통,동일 기준 유지,34,34,,,,,050d224944a25d8429dfa9188a5863484c68c8e87af9d042c3dae84a7c940586,050d224944a25d8429dfa9188a5863484c68c8e87af9d042c3dae84a7c940586
+src/tools/indicators.ts,동일,유지,공통,동일 기준 유지,214,214,,,,,17d864335e624e83e8f530f77e40c2f4027ef6f6c35efb626f01228fb5edd0da,17d864335e624e83e8f530f77e40c2f4027ef6f6c35efb626f01228fb5edd0da
+src/tools/instruments.ts,동일,유지,공통,동일 기준 유지,78,78,,,,,02f83f89b3cdf2463721a6aa6de4bda10620414a01b85cfe35a643fb71d7d0a6,02f83f89b3cdf2463721a6aa6de4bda10620414a01b85cfe35a643fb71d7d0a6
+src/tools/macro.ts,동일,유지,공통,동일 기준 유지,237,237,,,,,6d342cb5efd1b004e20dd5946b0ba8b2eff3fb233958a972a8725af0d9e85b5d,6d342cb5efd1b004e20dd5946b0ba8b2eff3fb233958a972a8725af0d9e85b5d
+src/tools/markets.ts,동일,유지,공통,동일 기준 유지,155,155,,,,,62fec2a8bc819e4372469846a2529ed07e7833273c2d5217bbf32f68d1181d7c,62fec2a8bc819e4372469846a2529ed07e7833273c2d5217bbf32f68d1181d7c
+src/tools/news.ts,동일,유지,공통,동일 기준 유지,275,275,,,,,b7fa9ac4f90290733c58a15cafe3246dd47e5a598b60d22967cd7ed5c7c13321,b7fa9ac4f90290733c58a15cafe3246dd47e5a598b60d22967cd7ed5c7c13321
+src/tools/optimize.ts,동일,유지,공통,동일 기준 유지,108,108,,,,,b3d0b2fb4588d9d69f60910d6652edba78fdc9a6a0b274e6decaca63c2a9cc67,b3d0b2fb4588d9d69f60910d6652edba78fdc9a6a0b274e6decaca63c2a9cc67
+src/tools/portfolio.ts,동일,유지,공통,동일 기준 유지,104,104,,,,,bc64f879f581558ec20781445262b36d4b245cf1a367d4826b77133987fa1954,bc64f879f581558ec20781445262b36d4b245cf1a367d4826b77133987fa1954
+src/tools/prediction-markets.ts,동일,유지,공통,동일 기준 유지,139,139,,,,,ad970b034af040e0ab5ccac6238a4baecdd210e1225af6fb1a3070093df8a9ef,ad970b034af040e0ab5ccac6238a4baecdd210e1225af6fb1a3070093df8a9ef
+src/tools/preview.ts,동일,유지,공통,동일 기준 유지,319,319,,,,,5618bcf62c23b5a2c2f5f725a5969e698a3bd17c5f01cc7ae537f53b81895542,5618bcf62c23b5a2c2f5f725a5969e698a3bd17c5f01cc7ae537f53b81895542
+src/tools/price-history.ts,동일,유지,공통,동일 기준 유지,325,325,,,,,bb010d959c3bfa4f31d81dfb7c0441cd7ce30ca5063e6f7461a4f14a82c1d513,bb010d959c3bfa4f31d81dfb7c0441cd7ce30ca5063e6f7461a4f14a82c1d513
+src/tools/quote.ts,동일,유지,공통,동일 기준 유지,165,165,,,,,b3153b32b439374a0fecdc6f28531a53b7acc69d7c75e6f506804b419067f807,b3153b32b439374a0fecdc6f28531a53b7acc69d7c75e6f506804b419067f807
+src/tools/references.ts,동일,유지,공통,동일 기준 유지,207,207,,,,,2d916a208b20b616a43184e319d2d831b00d2732e8e64ffda01068fa0ebac018,2d916a208b20b616a43184e319d2d831b00d2732e8e64ffda01068fa0ebac018
+src/tools/registry.ts,동일,유지,공통,동일 기준 유지,435,435,,,,,f1cf0f3fa3038eea893acf13e9fb08c63747500c6b0f3379252bd29536191db9,f1cf0f3fa3038eea893acf13e9fb08c63747500c6b0f3379252bd29536191db9
+src/tools/render.ts,동일,유지,공통,동일 기준 유지,108,108,,,,,79b3e2abf048cb95b6a2efb2ce1c488bfdfa4fe2763eec28e6c9fcf90f807eed,79b3e2abf048cb95b6a2efb2ce1c488bfdfa4fe2763eec28e6c9fcf90f807eed
+src/tools/report.ts,동일,유지,공통,동일 기준 유지,16,16,,,,,b606308f97dafb49a3cf98285933c2fa74a91581d29e8d2240180eb05b18f177,b606308f97dafb49a3cf98285933c2fa74a91581d29e8d2240180eb05b18f177
+src/tools/risk.ts,동일,유지,공통,동일 기준 유지,215,215,,,,,88ab8bb6504692207a8b1bdeed99127c49e958e1972a4a64d5aec189f0012dd9,88ab8bb6504692207a8b1bdeed99127c49e958e1972a4a64d5aec189f0012dd9
+src/tools/screen.ts,동일,유지,공통,동일 기준 유지,129,129,,,,,1d6f1670a105bdcfe0c6de697f1722fe9f23191588227ae9d6f35f63101776eb,1d6f1670a105bdcfe0c6de697f1722fe9f23191588227ae9d6f35f63101776eb
+src/tools/series.ts,동일,유지,공통,동일 기준 유지,156,156,,,,,4ffd6275f9c9f640f6897273a65383498d9c971b2fa0e407b0a41aafc92dd673,4ffd6275f9c9f640f6897273a65383498d9c971b2fa0e407b0a41aafc92dd673
+src/tools/statements.ts,동일,유지,공통,동일 기준 유지,191,191,,,,,1adf4ec1d59009f6e04470aee4a8ecbcf4c3b9152cea9c8a1c52914dc06246be,1adf4ec1d59009f6e04470aee4a8ecbcf4c3b9152cea9c8a1c52914dc06246be
+src/tools/tauric-view.ts,동일,유지,공통,동일 기준 유지,151,151,,,,,b1911a382e1bf999e4a98afe6b6a8891b25a2d0c2f8a38bdc096bbcf5a58a38f,b1911a382e1bf999e4a98afe6b6a8891b25a2d0c2f8a38bdc096bbcf5a58a38f
+src/tools/technicals.ts,동일,유지,공통,동일 기준 유지,84,84,,,,,c5835fabc177d0d26c585f9003ba8c97224881600333a5b139aa3ab3641f634e,c5835fabc177d0d26c585f9003ba8c97224881600333a5b139aa3ab3641f634e
+src/tools/tool-text.ts,동일,유지,공통,동일 기준 유지,258,258,,,,,bc587deabe3fb447e4c76554a5af554c7329d882d1db74589a526453beca7b31,bc587deabe3fb447e4c76554a5af554c7329d882d1db74589a526453beca7b31
+src/tools/tool.ts,동일,유지,공통,동일 기준 유지,199,199,,,,,0938b43e585d7076b2a995993b29a5b7c94c73bcd5c5f5347a392212f188645a,0938b43e585d7076b2a995993b29a5b7c94c73bcd5c5f5347a392212f188645a
+src/tools/valuation.ts,동일,유지,공통,동일 기준 유지,389,389,,,,,9fbafbbaae61023c711a6ed2c094b76e961dd8d7061359a3438be23ee15f3579,9fbafbbaae61023c711a6ed2c094b76e961dd8d7061359a3438be23ee15f3579
+tsconfig.build.json,동일,유지,공통,동일 기준 유지,5,5,,,,,8682a7ed29b34bd42cdf150c95b2129c4556c3533de4e0bc9799b36f710290b0,8682a7ed29b34bd42cdf150c95b2129c4556c3533de4e0bc9799b36f710290b0
+tsconfig.json,동일,유지,공통,동일 기준 유지,19,19,,,,,bf257b4772aa089aa9e5859dff5807381131eec4403b002535132a7f1703fd2a,bf257b4772aa089aa9e5859dff5807381131eec4403b002535132a7f1703fd2a
