@@ -22,6 +22,7 @@
 | `discovery/daily/shape.mjs` | 답의 형식 | zod 정의 |
 | `discovery/daily/db.mjs` | 표 7개와 수정 금지 | `open` |
 | `discovery/daily/page.mjs` | 브리핑 화면, 사용량 표, 갈래별 기여 표 | `render` `usage` `gain` |
+| `discovery/daily/schedule.mjs` | 10거래일 비교 시험의 임시 예약. 시험이 끝나면 지운다 | `due` `install` `remove` |
 | `discovery/daily/prompts/*.ko.md` | 질문. 공통 규칙과 작성법은 한 번만 적는다 | |
 | `discovery/daily/daily.test.mjs` | 오프라인 시험 | |
 | `discovery/hybrid/runtime/codex.mjs` (수정) | 검색어, 결과에 뜬 주소, 연 주소를 영수증에 추가 | `stream` |
@@ -42,7 +43,7 @@ node --experimental-strip-types discovery/daily/run.mjs react 티커 interested|
 node --experimental-strip-types --test discovery/daily/*.test.mjs
 ```
 
-결과는 `development-g16/evaluation/g16/`에만 생긴다. 정기 실행은 등록하지 않았다.
+결과는 `development-g16/evaluation/g16/`에만 생긴다. 비교 시험 기간에만 아래 5절의 임시 예약이 돈다.
 
 ## 4. 단계와 완료 증거
 
@@ -58,7 +59,13 @@ node --experimental-strip-types --test discovery/daily/*.test.mjs
 
 ## 5. 실시장 비교
 
-G1.3과 같은 시각에 10거래일 나란히 돌린다. 중간에 질문을 고치면 새 판본으로 다시 센다.
+G1.3과 10거래일 나란히 돌린다. 중간에 질문을 고치면 새 판본으로 다시 센다.
+
+- **기간** — 미국 거래일 2026-12-29~2027-01-12. 사용자가 2026-12-28에 승인했다. G1.3의 일정도 1월 12일 거래일까지 3일 늘렸다.
+- **시각** — G1.6은 다음 날 07:30 KST에 `trial`을 한 번 돌린다. G1.3의 조사(22:15, 06:45 KST) 뒤다. PC가 잠들어 있었으면 깨어난 뒤 21:00 KST 전까지 돌리고, 그 뒤면 그날은 거른다.
+- **한도** — 시작 전에 Codex 주간 한도를 읽어 85% 이상이면 건너뛴다. G1.3이 먼저다. 못 읽으면 그대로 돌린다.
+- **기록** — `evaluation/g16/trial.jsonl`에 거래일, 회차, 코드 판본, 한도, 결과를 남긴다. `schedule.mjs status`로 본다.
+- **끝** — 마지막 회차 뒤 예약이 스스로 지워진다. 먼저 멈추려면 `schedule.mjs remove`를 실행한다.
 
 | 볼 것 | 재는 법 |
 |---|---|
@@ -87,4 +94,4 @@ C가 A′보다 나은 점이 없으면 주 1회로 줄이거나 B에 합친다.
 
 ## 6. 운영에 옮길 때
 
-별도 승인 사항이다. 정기 실행 등록, 공개 화면 연결, 전문가 비교 연결은 하지 않았다. G1.3의 운영 일정은 코드에 고정된 2027년 1월 7일에 끝나므로, 10거래일 비교를 하려면 먼저 연장할지 정해야 한다. 두 버전은 같은 Codex 구독 한도를 나눠 쓴다.
+별도 승인 사항이다. 공개 화면 연결과 전문가 비교 연결은 하지 않았다. 예약은 비교 시험 동안만 있는 임시 예약이다. G1.3은 코드에 고정된 2027년 1월 12일 거래일에 끝나므로, 그 뒤의 운영은 비교 결과를 보고 정한다. 두 버전은 같은 Codex 구독 한도를 나눠 쓴다.
