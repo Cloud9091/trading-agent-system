@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { ask } from "./ask.mjs";
-import { brief, label, pool } from "./brief.mjs";
+import { brief, introduced, label, pool } from "./brief.mjs";
 import { open } from "./db.mjs";
 import { allowed, exploreText, leads, map, observe, register, standing, tell, trace } from "./lanes.mjs";
-import { closed, controls, returns } from "./market.mjs";
+import { closed, company, controls, returns } from "./market.mjs";
 import { apart, moves } from "./moves.mjs";
 import { gain, render } from "./page.mjs";
 
@@ -222,9 +222,10 @@ test("a full round ends in a readable briefing even when one study fails", async
       view: "v",
       shift: "s",
       briefs: [
-        { ...b, nextDay: "", risks: [], symbol: "AAA", horizon: "rotation" },
-        { ...b, nextDay: "", risks: [], symbol: "MADEUP", horizon: "growth" },
+        { ...b, news: "", nextDay: "", risks: [], symbol: "AAA", horizon: "rotation" },
+        { ...b, news: "", nextDay: "", risks: [], symbol: "MADEUP", horizon: "growth" },
       ],
+      watching: [],
       held: [],
       empty: "",
     })();
@@ -245,6 +246,93 @@ test("a full round ends in a readable briefing even when one study fails", async
   const html = render(db, "r");
   assert.match(html, /&#60;i&#62;글/);
   assert.doesNotMatch(html, /<i>글|\[e9\]/);
+});
+test("a company introduced before is told apart from a new one", async () => {
+  const db = open(":memory:");
+  const told = { symbol: "AAA", title: "OLD-TITLE [e1]", change: "c [e2, e3]", invalid: "i" };
+  db.run("INSERT INTO briefs VALUES(?,?,?)", "2026-12-20", "", JSON.stringify({ cut, briefs: [told] }));
+  const rows = await register(
+    db,
+    "2026-12-29",
+    cut,
+    { story: { ideas: [idea("AAA"), idea("BBB")] } },
+    { facts: async () => ({}) },
+  );
+  const sent = {};
+  const run = async (p) => {
+    const kind = p.includes("비교하는 편집자다")
+      ? "select"
+      : p.includes("틀렸음을")
+        ? "rebut"
+        : p.includes("애널리스트다")
+          ? "study"
+          : "write";
+    sent[kind] = (sent[kind] ?? "") + p;
+    const blank = (keys) => Object.fromEntries(keys.split(" ").map((k) => [k, ""]));
+    return say(
+      {
+        select: {
+          picks: ["AAA", "BBB"].map((symbol) => ({ symbol, why: "", rivals: [], question: "" })),
+          others: [],
+        },
+        rebut: { ...blank("counter alternative settle"), severity: "minor", evidence: [] },
+        study: {
+          ...blank("thesis payer whyNow whyNotYet priced survival invalid better"),
+          rivals: [],
+          catalysts: [],
+          verdict: "early",
+          evidence: [],
+          gaps: [],
+        },
+        write: {
+          ...blank("view shift empty"),
+          briefs: [],
+          watching: ["AAA", "MADEUP"].map((symbol) => ({ symbol, note: "주문을 기다린다" })),
+          held: [],
+        },
+      }[kind],
+    )();
+  };
+  const body = await brief(
+    db,
+    "2026-12-29",
+    cut,
+    rows,
+    {},
+    { run, facts: async () => ({}), label: async (x) => x },
+  );
+  assert.match(sent.write, /"before":\{"times":1,[^}]*"title":"OLD-TITLE","change":"c"/);
+  assert.equal(sent.write.match(/"before":/g).length, 1);
+  // Discovery, choice and study are not told, so an old name wins or loses its place on its own.
+  assert.doesNotMatch(sent.select + sent.study + sent.rebut, /OLD-TITLE/);
+  assert.deepEqual(
+    body.watching.map((w) => w.symbol),
+    ["AAA"],
+  );
+  assert.match(render(db, "2026-12-29"), /계속 보는 기업[\s\S]*주문을 기다린다[\s\S]*소개 1회/);
+  assert.equal(introduced(db, "2026-12-29").get("AAA").times, 1);
+});
+test("the listing keeps shares and leaves out other securities", () => {
+  for (const name of [
+    "UnitedHealth Group Incorporated Common Stock (DE)",
+    "Curtiss-Wright Corporation Common Stock",
+    "Preferred Bank - Common Stock",
+    "Energy Transfer LP Common Units",
+    "AllianceBernstein Holding L.P.  Units",
+    "Itau Unibanco Banco Holding SA American Depositary Shares (Each repstg 500 Preferred shares)",
+    "Banco Santander Brasil SA American Depositary Shares, each representing one unit",
+    "Ares Capital Corporation - Closed End Fund",
+  ])
+    assert.ok(company(name), name);
+  for (const name of [
+    "Example Acquisition Corp. - Units, each consisting of one Class A share and one-half of one warrant",
+    "Example Corp. - Warrant",
+    "Example Corp. - Right",
+    "Example Inc. 6.25% Junior Subordinated Notes, Series due 2085",
+    "Example Inc. - Depositary Shares Each Representing 1/40th of a Share of Series A Preferred Stock",
+    "Pimco High Income Fund",
+  ])
+    assert.ok(!company(name), name);
 });
 test("prices use closed sessions and controls resemble the company", () => {
   const bar = (d, close) => ({ date: new Date(`${d}T14:30:00Z`), close, volume: 1 });
@@ -387,7 +475,7 @@ test("the third lane adds places without changing what the first two receive", a
         })();
       }
       sent[p.includes('"moves"') ? "write" : "write:base"] = p;
-      return say({ view: "v", shift: "s", briefs: [], held: [], empty: "" })();
+      return say({ view: "v", shift: "s", briefs: [], watching: [], held: [], empty: "" })();
     };
     const body = await brief(db, round, cut, rows, context, {
       run,

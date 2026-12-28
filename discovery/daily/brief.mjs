@@ -106,6 +106,26 @@ async function studies(db, round, cut, jobs, io) {
   return { dossiers, gaps };
 }
 
+// When and why a company was last introduced to the reader. Only the writer sees it.
+export function introduced(db, round) {
+  const out = new Map();
+  for (const { body } of db.all("SELECT body FROM briefs WHERE round<? ORDER BY round", round)) {
+    const b = JSON.parse(body);
+    for (const x of b.briefs) {
+      const symbol = clean(x.symbol);
+      const plain = (text) => text.replace(/\s*\[e\d+(\s*,\s*e\d+)*\]/g, "");
+      out.set(symbol, {
+        times: (out.get(symbol)?.times ?? 0) + 1,
+        last: b.cut,
+        title: plain(x.title),
+        change: plain(x.change),
+        invalid: plain(x.invalid),
+      });
+    }
+  }
+  return out;
+}
+
 // `context` holds the day's changes, the standing stories and the market lane's causes, sources included.
 export async function brief(db, round, cut, rows, context, options = {}) {
   const io = { facts, label, ...options };
@@ -158,8 +178,10 @@ export async function brief(db, round, cut, rows, context, options = {}) {
     evidence
       .filter((e) => e.key === key)
       .map(({ id, text, label, day, url, against }) => ({ id, text, label, day, url, against }));
+  const past = introduced(db, round);
   const dossiers = [...a.dossiers, ...c.dossiers].map(({ report, against, claims, ...d }) => ({
     ...d,
+    ...(past.has(d.symbol) && { before: past.get(d.symbol) }),
     report: { ...report, evidence: undefined },
     against: against && { ...against, evidence: undefined },
     evidence: of(d.symbol),
@@ -176,7 +198,10 @@ export async function brief(db, round, cut, rows, context, options = {}) {
       web: false,
     }).then((text) => {
       const known = new Set(list.map((d) => d.symbol));
-      return { ...text, briefs: text.briefs.filter((b) => known.has(clean(b.symbol))).slice(0, 3) };
+      const briefs = text.briefs.filter((b) => known.has(clean(b.symbol))).slice(0, 3);
+      const shown = new Set(briefs.map((b) => clean(b.symbol)));
+      const watching = text.watching.filter((w) => known.has(clean(w.symbol)) && !shown.has(clean(w.symbol)));
+      return { ...text, briefs, watching };
     });
   const failed = !dossiers.length && gaps.length > 0;
   const { moves, ...without } = whole;
@@ -198,7 +223,14 @@ export async function brief(db, round, cut, rows, context, options = {}) {
     cut,
     gaps,
     failed,
-    ...(text ?? { view: "", shift: "", briefs: [], held: [], empty: "기업 조사가 모두 실패했다." }),
+    ...(text ?? {
+      view: "",
+      shift: "",
+      briefs: [],
+      watching: [],
+      held: [],
+      empty: "기업 조사가 모두 실패했다.",
+    }),
     base,
     context: whole,
     dossiers: dossiers.map((d) => ({ ...d, extra: extra.has(d.symbol) })),

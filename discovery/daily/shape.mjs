@@ -114,6 +114,7 @@ export const written = z.strictObject({
     z.strictObject({
       symbol: s,
       horizon,
+      news: s,
       title: s,
       change: s,
       whyCompany: s,
@@ -127,6 +128,7 @@ export const written = z.strictObject({
       nextCheck: s,
     }),
   ),
+  watching: z.array(z.strictObject({ symbol: s, note: s })),
   held: z.array(z.strictObject({ symbol: s, why: s })),
   empty: s,
 });

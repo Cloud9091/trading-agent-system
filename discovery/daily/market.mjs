@@ -150,6 +150,22 @@ export async function board(cut) {
   return rows;
 }
 
+// Whether a listed line is a company's share, read from its name: "United" is not a "unit", a partnership's
+// common units are its shares, and what a depositary receipt stands for says nothing about the receipt.
+export function company(name) {
+  const receipt = /american deposit[ao]ry|\bAD[RS]s?\b/i.test(name);
+  const s = (receipt ? name.replace(/[\s,(]*(each\b|repstg|representing|evidenced).*$/i, "") : name).replace(
+    / - closed end fund$/i,
+    "",
+  );
+  if (
+    /\b(warrants?|rights?|debentures?|notes?|funds?|preferred (stock|shares?|securities|units?|class|series)|preference shares?)\b/i.test(
+      s,
+    )
+  )
+    return false;
+  return !/\bunits?\b/i.test(s) || /\b(common|depositary|partnership) units?\b|\bL\.?P\b/i.test(s);
+}
 // Which US companies existed, at what price and expectation. It cannot be rebuilt later.
 export async function universe() {
   const names = new Set();
@@ -163,12 +179,7 @@ export async function universe() {
     if (!r.ok) throw Error(`listing ${r.status}`);
     for (const line of (await r.text()).split(/\r?\n/).slice(1)) {
       const x = line.split("|");
-      if (
-        x[etf] === "N" &&
-        x[test] === "N" &&
-        !/warrant|right|unit|preferred|notes? due|debenture/i.test(x[1])
-      )
-        names.add(clean(x[0]));
+      if (x[etf] === "N" && x[test] === "N" && company(x[1])) names.add(clean(x[0]));
     }
   }
   const list = [...names].filter(ticker),

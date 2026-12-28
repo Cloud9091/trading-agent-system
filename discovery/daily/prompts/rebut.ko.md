@@ -8,7 +8,7 @@
 - 논리의 근거로 든 사실이 오래됐거나 뒤에 뒤집히지 않았는가?
 - 회사 자신의 공시에 반대되는 숫자가 있는가?
 
-counter: 가장 강한 반론 하나를 사실과 함께 2~4문장. alternative: 같은 사실을 설명하는 다른 해석. severity: fatal(논리의 핵심이 깨짐), serious(크게 약해지나 살아 있음), minor(찾아봤지만 약한 반론뿐). settle: 누가 맞는지 가릴 관찰과 시점. evidence 2~6개.
+counter: 가장 강한 반론 하나를 사실과 함께 2~4문장. alternative: 같은 사실을 설명하는 다른 해석. severity: fatal(논리의 핵심이 깨짐), serious(크게 약해지나 살아 있음), minor(찾아봤지만 약한 반론뿐). settle: 누가 맞는지 가릴 관찰과 시점. evidence 2~6개. 같은 사실이 SEC 공시(10-Q, 10-K, 8-K와 첨부 보도자료)에 있으면 IR 페이지나 기사 대신 공시의 주소와 문구를 쓴다.
 
 회사 {{symbol}}
 논리 {{thesis}}

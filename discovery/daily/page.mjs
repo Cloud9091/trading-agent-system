@@ -117,6 +117,10 @@ export function gain(db, only) {
             .filter((x) => has(x.symbol))
             .map((x) => x.symbol)
             .join(" "),
+          watching: (b.watching ?? [])
+            .filter((x) => has(x.symbol))
+            .map((x) => x.symbol)
+            .join(" "),
           without: (b.base?.briefs ?? [])
             .filter((x) => has(x.symbol))
             .map((x) => x.symbol)
@@ -161,7 +165,7 @@ export function render(db, round, laneGaps = []) {
   const total = u.reduce((n, x) => n + x.input + x.output, 0);
   const card = (x) => {
     const d = dossier(x.symbol);
-    return `<article><h3>${esc(d.facts[x.symbol]?.name ?? "")} ${esc(x.symbol)} <small>${span[x.horizon]} · 발견 ${from(x.symbol)}</small></h3><p class="t">${t(x.title)}</p>${numbers(d.facts[x.symbol])}
+    return `<article><h3>${esc(d.facts[x.symbol]?.name ?? "")} ${esc(x.symbol)} <small>${span[x.horizon]} · 발견 ${from(x.symbol)}</small></h3>${d.before ? `<p><b>다시 소개합니다(${d.before.times + 1}번째).</b> ${t(x.news || "새로 나온 이유가 적히지 않았습니다.")} <span class="n">지난 소개 ${kst(d.before.last)}</span></p>` : ""}<p class="t">${t(x.title)}</p>${numbers(d.facts[x.symbol])}
 <dl><dt>무엇이 달라졌나</dt><dd>${t(x.change)}</dd><dt>왜 이 회사인가</dt><dd>${t(x.whyCompany)}</dd><dt>왜 지금인가</dt><dd>${t(x.whyNow)}</dd><dt>왜 아직 덜 반영됐나</dt><dd>${t(x.whyNotYet)}</dd>
 <dt>가장 강한 반론</dt><dd class="c">${t(x.counter)}</dd>${x.risks?.length ? `<dt>함께 알아야 할 불리한 사실</dt><dd><ul>${x.risks.map((r) => `<li>${t(r)}</li>`).join("")}</ul></dd>` : ""}<dt>그래도 볼 이유</dt><dd>${t(x.reply)}</dd><dt>생각을 바꿀 조건</dt><dd>${t(x.invalid)}</dd><dt>다음 확인</dt><dd>${esc(x.nextDay)} ${t(x.nextCheck)}</dd></dl>
 <details><summary>비교한 경쟁사와 근거</summary><ul>${d.report.rivals.map((r) => `<li><b>${esc(r.company)} ${esc(r.symbol)}</b> · ${{ us: "이 회사가 앞섬", them: "경쟁사가 앞섬", unclear: "불분명" }[r.ahead]} · ${esc(r.why)}</li>`).join("")}</ul><ul>${d.evidence.map((e) => `<li>${t(`[${e.id}]`)} ${e.against ? "(반론) " : ""}${esc(e.text)} <span class="n">${esc(e.day)}</span></li>`).join("")}</ul></details></article>`;
@@ -171,6 +175,11 @@ export function render(db, round, laneGaps = []) {
 <h1>오늘의 투자 브리핑</h1><p class="n">G1.6 개발판 · 기준 ${kst(b.cut)} KST · 투자 결정은 직접 합니다. 위험 신호와 일정은 G1.3 화면에서 봅니다.</p>
 <p>${t(b.view)}</p><p><b>관심이 옮겨갈 수 있는 곳.</b> ${t(b.shift)}</p>
 <h2>더 알아볼 기업 ${b.briefs.length}건</h2>${b.briefs.map(card).join("") || `<p>${esc(b.empty)}</p>`}
+${
+  b.watching?.length
+    ? `<h2>계속 보는 기업</h2><p class="n">전에 소개했고 그 뒤 새로운 이유는 없는 곳입니다.</p><ul>${b.watching.map((w) => `<li><b>${esc(w.symbol)}</b> ${t(w.note)} <span class="n">${dossier(w.symbol)?.before ? `소개 ${dossier(w.symbol).before.times}회 · 마지막 ${kst(dossier(w.symbol).before.last)}` : ""}</span></li>`).join("")}</ul>`
+    : ""
+}
 <p class="n">표시: <b>원문 일치</b>는 인용 문구가 주소의 본문에 있음, <b>미대조</b>는 출처 주소가 있으나 자동으로 열거나 대조하지 못함, <b>추론</b>과 표시 없는 문장은 해석입니다.</p>
 <h2>조사했지만 고르지 않은 기업</h2><ul>${b.held.map((h) => `<li><b>${esc(h.symbol)}</b> ${t(h.why)}</li>`).join("") || "<li>없음</li>"}</ul>
 <h2>이야기 지도</h2>${stories.map((s) => `<details><summary>${esc(s.title)} · ${stage[s.stage]}${{ new: " · 새 이야기", revised: " · 오늘 수정", dormant: " · 휴면" }[s.today] ?? ""}</summary><p>${esc(s.belief)}</p><p><b>달라진 점</b> ${esc(s.change)}</p><ul>${s.bottlenecks.map((x) => `<li><b>다음 병목 · ${esc(x.what)}</b> ${esc(x.why)} <span class="n">${esc(x.when)} · ${esc(x.crowded)}</span></li>`).join("")}</ul><p><b>생각을 바꿀 조건</b> ${esc(s.disconfirm)}</p></details>`).join("")}
