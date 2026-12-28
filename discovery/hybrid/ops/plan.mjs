@@ -1,6 +1,6 @@
-import { execution } from "../runtime/execution.mjs";
 import { nextQuestion } from "../experts/deep.mjs";
-import profile from "../memory/research.json" with { type: "json" };
+import { allowance, limits } from "../memory/journal.mjs";
+import { execution } from "../runtime/execution.mjs";
 
 // Fixed pilot only. Winter ET, including the NYSE early close on Dec 24.
 // https://www.nyse.com/trade/hours-calendars
@@ -20,7 +20,7 @@ const minute = 60000;
 const at = (day, m) => new Date(Date.parse(`${day}T00:00:00-05:00`) + m * minute).toISOString();
 export const start = at(sessions[0], 570),
   end = at(sessions.at(-1), 1050);
-export const cap = profile.tokenCap;
+export const cap = limits.research + limits.counter;
 
 export function plan(calendar = []) {
   const slots = new Map();
@@ -81,12 +81,12 @@ export function claim(db, lane, now, slots) {
   });
 }
 // Estimate before optional work. An accepted response can exceed the forecast.
-export function optionalBudget(db, now, { estimate, reserve = 0 }) {
-  const state = budget(db, now);
+export function optionalBudget(db, now, { estimate, reserve = 0, kind = "search" }) {
+  const state = budget(db, now, kind);
   if (state.hold) return state.hold;
   if (!Number.isSafeInteger(estimate) || estimate <= 0 || !Number.isSafeInteger(reserve) || reserve < 0)
     return "예상 사용량 없음";
-  return state.total + estimate + reserve > cap ? "운영 예산 우선" : "";
+  return estimate + reserve > state.remaining ? "운영 예산 우선" : "";
 }
 export function optionalEstimate(db, now, kind, reserve) {
   const history = db.all(
@@ -95,19 +95,13 @@ export function optionalEstimate(db, now, kind, reserve) {
     now.slice(0, 10),
   );
   const estimate = Math.max(0, ...history.map((r) => JSON.parse(r.usage)?.tokens ?? 0));
-  return { estimate, reserve, hold: optionalBudget(db, now, { estimate, reserve }) };
+  return { estimate, reserve, hold: optionalBudget(db, now, { estimate, reserve, kind }) };
 }
-export function budget(db, now) {
+// A general status check covers the pool. Per-kind limits apply when the next call is known.
+export function budget(db, now, kind = "research") {
   const rows = db.all("SELECT kind,status,usage FROM calls WHERE day=?", now.slice(0, 10));
-  const total = rows.reduce((s, x) => s + (JSON.parse(x.usage)?.tokens ?? 0), 0);
-  const hold = rows.some((r) => r.kind !== "insight" && r.status !== "ok")
-    ? "사용량 미확인"
-    : total >= cap
-      ? "일일 예산 도달"
-      : "";
   return {
-    total,
-    hold,
+    ...allowance(rows, kind),
     market: rows.some((r) => r.kind === "market"),
     deep: rows.some((r) => ["search", "counter"].includes(r.kind)),
   };
@@ -139,12 +133,9 @@ export function prioritize(items, used, now) {
   return Array.from(grouped.values()).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 }
 export function decide(db, slot, now, pulse, market) {
-  const b = budget(db, now);
+  const b = budget(db, now, slot.kind === "심층 조사" ? "search" : "market");
   if (b.hold) return { hold: b.hold };
-  if (slot.kind !== "심층 조사")
-    return b.market
-      ? { hold: "오늘 탐색 사용" }
-      : { file: "market.mjs", args: ["--online"], type: "시장 탐색" };
+  if (slot.kind !== "심층 조사") return { file: "market.mjs", args: ["--online"], type: "시장 탐색" };
   if (b.deep) return { hold: "오늘 심층 사용" };
   const p2 = db.get(
     "SELECT priority FROM jobs WHERE kind='deep' AND status IN ('ready','budget','running') ORDER BY priority DESC LIMIT 1",

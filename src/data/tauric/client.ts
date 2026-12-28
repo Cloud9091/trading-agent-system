@@ -37,7 +37,10 @@ type SeriesAnswer = Schemas["SeriesQuoteResponse"] | Schemas["SeriesLatestRespon
 type TauricClientOptions = TransportOptions;
 
 export class TauricClient {
-  private newsPageKey: "after" | "cursor" = "after";
+  private readonly pageKeys: Record<"news" | "filingSection", "after" | "cursor"> = {
+    news: "after",
+    filingSection: "cursor",
+  };
   private readonly transport: TauricTransport;
   private readonly http: Client<paths>;
 
@@ -237,7 +240,13 @@ export class TauricClient {
     query: Query<"get_security_filing_section"> = {},
     call: Call = {},
   ): Promise<FilingSection> {
-    return this.get("/v1/securities/{symbol}/filings/{accession}/sections/{section}", { path, query }, call);
+    return this.paged("filingSection", query, (params) =>
+      this.get<FilingSection>(
+        "/v1/securities/{symbol}/filings/{accession}/sections/{section}",
+        { path, query: params },
+        call,
+      ),
+    );
   }
 
   insider(
@@ -248,11 +257,20 @@ export class TauricClient {
     return this.get("/v1/securities/{symbol}/insider-transactions", { path: { symbol }, query }, call);
   }
 
-  async news(query: Query<"list_news"> = {}, call: Call = {}): Promise<News> {
+  news(query: Query<"list_news"> = {}, call: Call = {}): Promise<News> {
+    return this.paged("news", query, (params) => this.get<News>("/v1/news", { query: params }, call));
+  }
+
+  // Keep the public "after" argument while each route migrates independently.
+  private async paged<T>(
+    route: keyof typeof this.pageKeys,
+    query: { after?: string | null },
+    read: (params: object) => Promise<T>,
+  ): Promise<T> {
     const { after, ...filters } = query;
-    if (!after) return this.get("/v1/news", { query }, call);
-    const page = (key: string) => this.get<News>("/v1/news", { query: { ...filters, [key]: after } }, call);
-    const key = this.newsPageKey;
+    if (!after) return read(query);
+    const page = (key: string) => read({ ...filters, [key]: after });
+    const key = this.pageKeys[route];
     const alternate = key === "after" ? "cursor" : "after";
     try {
       return await page(key);
@@ -265,7 +283,7 @@ export class TauricClient {
       )
         throw error;
       const result = await page(alternate);
-      this.newsPageKey = alternate;
+      this.pageKeys[route] = alternate;
       return result;
     }
   }

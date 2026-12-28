@@ -1,6 +1,7 @@
 import { et } from "../market/prices.mjs";
 import { activeSignals } from "../market/signals.mjs";
 import { daily, latest } from "../market/track.mjs";
+import { limits } from "../memory/journal.mjs";
 import { esc as e, link } from "../report.mjs";
 import { budget, cap, end, plan, sessions } from "./plan.mjs";
 
@@ -39,7 +40,11 @@ export function operations(db, now) {
   ];
   const next = (lane) => {
     const t = future.find((x) => x.lane === lane);
-    const held = lane === "research" && t && b.hold && t.due.slice(0, 10) === now.slice(0, 10);
+    const held =
+      lane === "research" &&
+      t &&
+      t.due.slice(0, 10) === now.slice(0, 10) &&
+      (t.kind === "심층 조사" ? b.hold || b.deep : b.unknown || b.market);
     return t ? `${kst(t.due)}　${t.kind}${held ? " · 보류 예정" : ""}` : "시험 종료";
   };
   return { p, m, b, rows, active, day, metrics, next, lowered, lags, gaps, last };
@@ -50,7 +55,7 @@ export function operationDetails({ p, b, metrics, next, lowered, lags, gaps }) {
  <small>일부 수집·자료 공백 ${gaps}회 · 긴급 분류 후 하향 ${lowered}건 · 신규 긴급 신호 수록부터 감지까지 중앙값 ${lags.length ? `${Math.round((lags[Math.floor((lags.length - 1) / 2)] + lags[Math.floor(lags.length / 2)]) / 2)}분` : "대기"}</small>
  <div class="statusgrid"><section><h2>다음 확인 · 한국 시각</h2><p>피드　${next("pulse")}</p><p>조사　${next("research")}</p>
  <small>잠자기·로그아웃 중에는 수집하지 않습니다. 화면을 다시 열어 저장 시각을 확인하세요.</small></section>
- <section><h2>오늘의 모델 사용량 · UTC</h2><b>${b.total.toLocaleString("en-US")} 토큰</b><small>기존 실험 포함 · 다음 호출 전 ${cap.toLocaleString("en-US")} 기준 · Radar 별도 · 금액 미집계</small></section></div>
+ <section><h2>오늘의 모델 사용량 · UTC</h2><b>${b.total.toLocaleString("en-US")} 토큰</b><small>시장 탐색 ${b.tokens.market.toLocaleString("en-US")} (하루 1회) · 조사 ${b.tokens.research.toLocaleString("en-US")} / ${limits.research.toLocaleString("en-US")} · 반론 ${b.tokens.counter.toLocaleString("en-US")} / ${limits.counter.toLocaleString("en-US")} (하루 1회) · 심층 합계 ${cap.toLocaleString("en-US")} · 호출 전 기준으로 한 번의 응답이 한도를 넘을 수 있습니다. Radar 별도 · 금액 미집계</small></section></div>
 `;
 }
 export function timeline({ rows }) {

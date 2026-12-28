@@ -1,4 +1,5 @@
 import { reviewLocal } from "./discovery.mjs";
+import { evidenceState } from "../market/verification.mjs";
 import { hash } from "../store.mjs";
 export function saveDecision(db, packet, { source, cut, recorded, input, receipt, strategy = "g15-l1" }) {
   if (!(Date.parse(recorded) >= Date.parse(cut))) throw Error("invalid decision clock");
@@ -57,20 +58,41 @@ export function markDelivery(db, run, channel, at, html) {
   });
 }
 
+// A changed reading of the evidence is a new version of the judgment, also on the same day.
+// Retry times and broker ranks are not a part of it. Records without a contract keep their key.
+function researchInput(c) {
+  const plan = c.expansion ? [c.expansion.digest] : [];
+  if (!c.contract)
+    return [
+      ...plan,
+      c.event,
+      c.cut,
+      c.rounds.map((x) => [x.answer, x.receipt.experiment, x.receipt.at]),
+      c.critic?.answer,
+    ];
+  return [
+    c.contract,
+    ...plan,
+    c.event,
+    c.cut,
+    c.rounds.map((x) => [x.answer, x.receipt.experiment]),
+    evidenceState(c.selection),
+    c.critic?.answer ?? null,
+  ];
+}
 export function saveResearch(db, c, recorded) {
   const run = saveDecision(db, c.selection, {
     ...(c.expansion ? { strategy: "g15-l2" } : {}),
     source: "research",
     cut: c.cut,
     recorded,
-    input: [
-      ...(c.expansion ? [c.expansion.digest] : []),
-      c.event,
-      c.cut,
-      c.rounds.map((x) => [x.answer, x.receipt.experiment, x.receipt.at]),
-      c.critic?.answer,
-    ],
-    receipt: { rounds: c.rounds.map((r) => r.receipt), review: c.critic?.receipt, gaps: c.gaps },
+    input: researchInput(c),
+    receipt: {
+      rounds: c.rounds.map((r) => r.receipt),
+      review: c.critic?.receipt,
+      reviewStats: c.selection.reviewStats,
+      gaps: c.gaps,
+    },
   });
   if (c.expansion?.id) {
     db.run("INSERT OR IGNORE INTO discovery_links VALUES(?,?)", run, c.expansion.id);

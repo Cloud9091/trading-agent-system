@@ -51,6 +51,17 @@ export function readSelection(env = process.env) {
   });
 }
 
+// SEC asks automated readers to identify themselves. The value comes from settings only;
+// an absent or malformed value stays absent.
+export function secIdentity(env = { ...process.env, TRADINGAGENTS_HOME: execution.home }) {
+  try {
+    const value = JSON.parse(readFileSync(resolvePaths(env).config, "utf8"))?.discovery?.sec?.userAgent;
+    return typeof value === "string" && /^[\x20-\x7e]{3,200}$/.test(value.trim()) ? value.trim() : "";
+  } catch {
+    return "";
+  }
+}
+
 // Pass only the selected provider's environment keys to the Node worker, never to Codex.
 export function workerSettings(env = process.env) {
   const out = {};

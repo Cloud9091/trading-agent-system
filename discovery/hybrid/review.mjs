@@ -1,6 +1,7 @@
 import { loadSettings, resolvePaths } from "../../dist/config/index.js";
 import { providerOf } from "../../dist/models/providers.js";
-import { review, companyReview } from "./contracts.ts";
+import { companyReview, readReview, review } from "./contracts.ts";
+import { linked, reviewKeys } from "./market/ideas.mjs";
 import { selection } from "./runtime/config.mjs";
 import { invoke } from "./runtime/provider.mjs";
 import { memo } from "./store.mjs";
@@ -18,34 +19,50 @@ export function packet({ event, cut, rounds, claims, firms }) {
     companies: firms.map(({ symbol, values }) => ({ symbol, consolidatedUSD: values })),
   };
 }
+const everyHypothesis = ` 추가로 checks 배열을 포함한다. 입력 hypotheses의 모든 id를 빠짐없이 정확히 한 번씩 {id, counter, next, evidence:[{key,scope}], hold}로 적는다. id는 입력값 그대로 쓰고 새로 만들지 않는다. 같은 기업이라도 제품이나 기간이 다르면 별도 가설로 검토한다. counter는 그 가설의 기업·제품·기간이 틀릴 수 있는 가장 강한 구체적 이유, next는 그 반론을 가를 관측 하나와 확인할 곳이다. role이 comparisonOnly이면 그 비교가 틀릴 수 있는 이유를 적는다. 같은 문장을 여러 가설에 복사하지 않는다. 자료가 없어도 그 연결이 약한 구체적 이유를 말할 수 있으면 counter에 적고 hold는 빈 문자열로 둔다. 반론을 세울 수 없을 때만 counter를 비우고 hold에 유보 이유, next에 필요한 확인 사항을 적는다. evidence의 key는 excerpts에 있는 key만 쓴다. 가설의 evidence 목록에 있는 발췌문이 그 기업과 제품 귀속을 직접 보여줄 때만 적고 scope는 company 또는 product이다. 귀속할 수 없으면 evidence는 빈 배열. unchecked는 대조하지 못한 자료 수이며 반대 증거가 아니다. eventOnly 발췌는 사건 보도일 뿐 기업 귀속에 쓰지 않는다.`;
 export function reviewArgs(data) {
-  const input = packet(data);
-  if (data.selection)
-    input.hypotheses = data.selection.ideas.map(({ id, symbol, product, horizon, capture, refs }) => ({
+  if (!data.selection) return [system, JSON.stringify(packet(data)), review];
+  const { ideas, quotes } = reviewKeys(data.selection, data.claims);
+  const { question, excerpts, ...rest } = packet(data);
+  const unread = data.claims.filter((c) => c.proof?.status !== "match");
+  const input = {
+    ...rest,
+    questions: data.rounds.map((r) => r.answer.question).filter((x) => x?.trim()),
+    // One row per quotation. Hypotheses point to it instead of repeating it.
+    excerpts: [...quotes].map(([key, c]) => ({
+      key,
+      url: c.url,
+      locator: c.locator,
+      quote: c.quote,
+      ...(c.eventOnly ? { eventOnly: true } : {}),
+    })),
+    hypotheses: [...ideas].map(([id, x]) => ({
       id,
-      symbol,
-      product,
-      horizon,
-      capture,
-      refs,
-    }));
-  const text = JSON.stringify(input);
-  const instruction = data.selection
-    ? system +
-      " 추가로 checks 배열을 포함한다. 실제 검토한 가설만 {id, counter, next, evidence:[{url,quote,scope}]}에 적는다. id는 입력의 가설 ID, scope는 company 또는 product 또는 transaction. 발췌문 자체에서 그 기업과 제품 귀속이 확인될 때만 url과 quote를 원문 그대로 넣는다. 그 외 evidence는 빈 배열."
-    : system;
-  return [instruction, text, data.selection ? companyReview : review];
+      symbol: x.symbol,
+      product: x.product,
+      horizon: x.horizon,
+      role: x.role,
+      before: x.before,
+      change: x.surprise,
+      capture: x.capture,
+      unconfirmed: x.unconfirmed ?? "",
+      evidence: [...quotes].filter(([, c]) => linked(x, c)).map(([key]) => key),
+      unchecked: unread.filter((c) => linked(x, c)).length,
+    })),
+  };
+  return [system + everyHypothesis, JSON.stringify(input), companyReview];
 }
 export async function critique(data, online) {
   const [instruction, text, shape] = reviewArgs(data);
   return memo(["counter", instruction, text], online, async () => {
-    return askJson(instruction, text, shape);
+    return askJson(instruction, text, shape, data.selection ? (raw) => readReview(raw, false) : undefined);
   });
 }
-export async function askJson(system, text, schema) {
+// The schema asks for a complete answer. A tolerant reader may keep the usable rows of a partial one.
+export async function askJson(system, text, schema, parse) {
   const { host, experiment, review: model } = selection();
   if (host) {
-    const { answer, receipt } = await invoke(text, schema, { system, web: false, timeout: 60000 });
+    const { answer, receipt } = await invoke(text, schema, { system, web: false, timeout: 60000, parse });
     const { input_tokens: input, output_tokens: output } = receipt.usage;
     return { answer, receipt: { ...receipt, usage: { input, output } } };
   }
@@ -76,7 +93,8 @@ export async function askJson(system, text, schema) {
     if (e.type === "finish")
       usage = e.usage ? { input: e.usage.inputTokens, output: e.usage.outputTokens } : null;
   }
-  const answer = schema.parse(JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1)));
+  const body = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
+  const answer = parse ? parse(body) : schema.parse(body);
   return {
     answer,
     receipt: {

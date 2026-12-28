@@ -125,24 +125,38 @@ export function localReview(plan, packet, headlines, cut) {
   const queries = plan.selected.map((x) => {
     const refs = [...(candidates.get(x.symbol)?.values() ?? [])];
     const ideas = packet.ideas.filter((y) => y.symbol === x.symbol);
-    const supported = ideas.filter(
+    const reviewed = ideas.filter(
       (y) =>
         y.product === x.product &&
         y.horizon === plan.routes.find((r) => r.id === x.branch)?.horizon &&
-        y.review &&
-        ["transaction", "attributed"].includes(y.verification.status),
+        y.review,
+    );
+    const checked = reviewed.filter((y) => y.verification.status === "transaction");
+    const linked = reviewed.filter(
+      (y) =>
+        y.verification.status === "attributed" &&
+        y.verification.evidence.some((e) => e.attributed && e.scope === (y.product ? "product" : "company")),
     );
     return {
       ...x,
       refs,
       ids: ideas.map((y) => y.id),
-      status: supported.length
+      // A rebuttal and a source link are separate facts. Neither count implies the other.
+      reviewed: ideas.filter((y) => y.review).length,
+      noNext: ideas.filter((y) => y.reviewState?.status === "noNext").length,
+      notRun: ideas.filter((y) => !y.review && (y.reviewState?.status ?? "notRun") === "notRun").length,
+      attributed: ideas.filter((y) => ["transaction", "attributed"].includes(y.verification.status)).length,
+      linked: linked.length,
+      checked: checked.length,
+      status: checked.length
         ? "checked"
-        : ideas.length
-          ? "unresolved"
-          : refs.length
-            ? "tag-only"
-            : "no-source",
+        : linked.length
+          ? "linked"
+          : ideas.length
+            ? "unresolved"
+            : refs.length
+              ? "tag-only"
+              : "no-source",
     };
   });
   return { examined: candidates.size, queries, matches, gaps: plan.gaps };

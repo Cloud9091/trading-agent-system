@@ -1,0 +1,92 @@
+diff --git a/discovery/hybrid/g15-ideas.test.mjs b/discovery/hybrid/g15-ideas.test.mjs
+index c9f728e..a14cc14 100644
+--- a/discovery/hybrid/g15-ideas.test.mjs
++++ b/discovery/hybrid/g15-ideas.test.mjs
+@@ -4,12 +4,12 @@ import { classifyIdeas, fromScan, fromResearch, representative, withReview } fro
+ import { actions } from "./market/view.mjs";
+ import { researchRequest } from "./search.mjs";
+ import { research } from "./research.mjs";
+-import { packet as criticPacket } from "./review.mjs";
++import { packet as criticPacket, reviewArgs } from "./review.mjs";
+ import { journal } from "./memory/journal.mjs";
+ import { saveDecision, markDelivery } from "./memory/ideas.mjs";
+ import { seed, paths } from "./memory/watch.mjs";
+ import { ideaSummary } from "./report.mjs";
+-import { prompt, findings, attributed } from "./contracts.ts";
++import { prompt, findings, attributed, review, companyReview } from "./contracts.ts";
+ 
+ const url = "https://public.example/company";
+ const cut = "2026-12-21T19:00:00.000Z",
+@@ -309,3 +309,59 @@ test("issuer-level and product-level catalysts retain independent ledger identit
+   assert.equal(db.get("select count(*) n from idea_outcomes").n, 10);
+   db.close();
+ });
++test("critique asks for every hypothesis exactly once and leaves the general path unchanged", () => {
++  const data = {
++    event,
++    cut,
++    rounds: [{ answer: { question: "review?" } }],
++    claims: [quote, { ...quote, quote: "unmatched", proof: { status: "domain" } }],
++    firms: [{ symbol: "AA", values: null }],
++  };
++  const selection = make(
++    item("AA"),
++    item("AA", { product: "relay" }),
++    item("AA", { horizon: "growth" }),
++    item("BB", { role: "comparisonOnly" }),
++  );
++  const [general, generalText, generalShape] = reviewArgs(data);
++  const [instruction, text, shape] = reviewArgs({ ...data, selection });
++  assert.equal(generalShape, review);
++  assert.doesNotMatch(general, /checks|hypotheses|판단 유보/);
++  assert.deepEqual(JSON.parse(generalText), criticPacket(data));
++
++  assert.equal(shape, companyReview);
++  assert.ok(instruction.startsWith(general));
++  const { hypotheses, ...rest } = JSON.parse(text);
++  assert.deepEqual(rest, criticPacket(data));
++  assert.deepEqual(
++    hypotheses,
++    selection.ideas.map(({ id, symbol, product, horizon, capture, refs }) => ({
++      id,
++      symbol,
++      product,
++      horizon,
++      capture,
++      refs,
++    })),
++  );
++  assert.equal(new Set(hypotheses.map((x) => x.id)).size, 4);
++  assert.equal(hypotheses.filter((x) => x.symbol === "AA").length, 3);
++  for (const rule of [
++    /모든 id를 빠짐없이 정확히 한 번씩/,
++    /같은 기업이라도 제품이나 기간이 다르면 별도 가설/,
++    /구체적 반론.*다음 확인 사항/,
++    /'판단 유보:'로 시작해 구체적 이유/,
++    /귀속할 수 없으면 evidence는 빈 배열/,
++  ])
++    assert.match(instruction, rule);
++  assert.doesNotMatch(instruction, /실제 검토한 가설만/);
++
++  const checks = hypotheses.map(({ id }) => ({
++    id,
++    counter: "판단 유보: 제품별 매출 자료 없음",
++    next: "다음 분기 공시",
++    evidence: [],
++  }));
++  const common = { interest: "wait", verdict: "v", counter: "c", missing: "m", next: "n" };
++  assert.equal(shape.parse({ ...common, checks }).checks.length, 4);
++});
+diff --git a/discovery/hybrid/review.mjs b/discovery/hybrid/review.mjs
+index 55ef874..aa6b0c8 100644
+--- a/discovery/hybrid/review.mjs
++++ b/discovery/hybrid/review.mjs
+@@ -32,7 +32,7 @@ export function reviewArgs(data) {
+   const text = JSON.stringify(input);
+   const instruction = data.selection
+     ? system +
+-      " 추가로 checks 배열을 포함한다. 실제 검토한 가설만 {id, counter, next, evidence:[{url,quote,scope}]}에 적는다. id는 입력의 가설 ID, scope는 company 또는 product 또는 transaction. 발췌문 자체에서 그 기업과 제품 귀속이 확인될 때만 url과 quote를 원문 그대로 넣는다. 그 외 evidence는 빈 배열."
++      " 추가로 checks 배열을 포함한다. 입력 hypotheses의 모든 id를 빠짐없이 정확히 한 번씩 {id, counter, next, evidence:[{url,quote,scope}]}로 적는다. id는 입력값 그대로 쓰고 새로 만들지 않는다. 같은 기업이라도 제품이나 기간이 다르면 별도 가설로 검토한다. counter는 그 가설의 기업·제품·기간에 맞는 구체적 반론, next는 그 반론을 가를 다음 확인 사항이다. 같은 문장을 여러 가설에 복사하지 않는다. 판단이 어려우면 항목을 빼지 말고 counter를 '판단 유보:'로 시작해 구체적 이유를 적고 next에 필요한 확인 사항을 적는다. scope는 company 또는 product 또는 transaction. 발췌문 자체에서 그 기업과 제품 귀속이 확인될 때만 url과 quote를 원문 그대로 넣는다. 귀속할 수 없으면 evidence는 빈 배열."
+     : system;
+   return [instruction, text, data.selection ? companyReview : review];
+ }

@@ -6,6 +6,50 @@ import { boot } from "../../../specs/investing/contracts.ts";
 import profile from "./research.json" with { type: "json" };
 
 boot([profile], ["research@v2"]);
+// UTC, 호출 전 기준. An accepted call may overshoot its own pool.
+const reserve = 16000;
+export const limits = Object.freeze({
+  research: profile.tokenCap - reserve,
+  counter: reserve,
+  market: Infinity,
+});
+const poolOf = (kind) => (kind === "market" || kind === "counter" ? kind : "research");
+const callsPerDay = { market: 1, search: 2, counter: 1, update: 8, insight: 3 };
+export function allowance(rows, kind, task) {
+  const tokens = { market: 0, research: 0, counter: 0 };
+  let unknown = false;
+  for (const row of rows) {
+    const used = JSON.parse(row.usage)?.tokens;
+    if (row.status !== "ok" || !Number.isSafeInteger(used) || used <= 0) {
+      if (row.kind !== "insight" || kind === "insight") unknown = true;
+    } else tokens[poolOf(row.kind)] += used;
+  }
+  const pool = poolOf(kind);
+  const exhausted = tokens[pool] >= limits[pool];
+  const full = rows.filter((x) => x.kind === kind).length >= (callsPerDay[kind] ?? Infinity);
+  const conflict =
+    task !== undefined &&
+    ["search", "counter"].includes(kind) &&
+    rows.some((x) => ["search", "counter"].includes(x.kind) && x.task !== task);
+  const hold = unknown
+    ? "사용량 미확인"
+    : exhausted
+      ? pool === "research"
+        ? "조사 일일 예산 도달"
+        : "반론 일일 예산 도달"
+      : full || conflict
+        ? kind === "market"
+          ? "오늘 탐색 사용"
+          : "일일 호출 제한"
+        : "";
+  return {
+    tokens,
+    total: tokens.market + tokens.research + tokens.counter,
+    remaining: limits[pool] - tokens[pool],
+    unknown,
+    hold,
+  };
+}
 export const context = new AsyncLocalStorage();
 export const day = () => new Date().toISOString().slice(0, 10);
 
@@ -89,24 +133,9 @@ export function journal(file = new URL("watch.sqlite", execution.root), target =
       if (["market", "search"].includes(kind) && !profile.tools.includes("publicSearch"))
         throw Error("TOOL_DENIED");
       const rows = all("SELECT * FROM calls WHERE day=?", today);
-      if (rows.some((x) => x.status !== "ok" && (x.kind !== "insight" || kind === "insight")))
-        throw Error("unsettled call");
-      const used = rows.filter((x) => x.kind === kind);
-      if (
-        kind === "insight"
-          ? used.length >= 3
-          : kind === "market"
-            ? used.length >= 1
-            : kind === "update"
-              ? used.length >= 8
-              : rows.some(
-                  (x) =>
-                    x.kind !== "insight" && x.kind !== "update" && x.kind !== "market" && x.task !== task,
-                ) || used.length >= (kind === "search" ? 2 : 1)
-      )
-        throw Error("daily budget");
-      if (rows.reduce((s, x) => s + (JSON.parse(x.usage)?.tokens ?? 0), 0) >= profile.tokenCap)
-        throw Error("daily budget");
+      const state = allowance(rows, kind, task);
+      if (state.unknown) throw Error("unsettled call");
+      if (state.hold) throw Error("daily budget");
       run("INSERT INTO calls VALUES(?,?,?,?, 'pending',NULL,?)", id, today, kind, task, Date.now());
     });
   }

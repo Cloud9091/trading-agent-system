@@ -4,12 +4,12 @@ import { classifyIdeas, fromScan, fromResearch, representative, withReview } fro
 import { actions } from "./market/view.mjs";
 import { researchRequest } from "./search.mjs";
 import { research } from "./research.mjs";
-import { packet as criticPacket } from "./review.mjs";
+import { packet as criticPacket, reviewArgs } from "./review.mjs";
 import { journal } from "./memory/journal.mjs";
 import { saveDecision, markDelivery } from "./memory/ideas.mjs";
 import { seed, paths } from "./memory/watch.mjs";
 import { ideaSummary } from "./report.mjs";
-import { prompt, findings, attributed } from "./contracts.ts";
+import { prompt, findings, attributed, review, companyReview } from "./contracts.ts";
 
 const url = "https://public.example/company";
 const cut = "2026-12-21T19:00:00.000Z",
@@ -308,4 +308,58 @@ test("issuer-level and product-level catalysts retain independent ledger identit
   assert.equal(db.get("select count(*) n from idea_choices where role='candidate'").n, 2);
   assert.equal(db.get("select count(*) n from idea_outcomes").n, 10);
   db.close();
+});
+test("critique asks for every hypothesis exactly once and leaves the general path unchanged", () => {
+  const data = {
+    event,
+    cut,
+    rounds: [{ answer: { question: "review?" } }],
+    claims: [quote, { ...quote, quote: "unmatched", proof: { status: "domain" } }],
+    firms: [{ symbol: "AA", values: null }],
+  };
+  const selection = make(
+    item("AA"),
+    item("AA", { product: "relay" }),
+    item("AA", { horizon: "growth" }),
+    item("BB", { role: "comparisonOnly" }),
+  );
+  const [general, generalText, generalShape] = reviewArgs(data);
+  const [instruction, text, shape] = reviewArgs({ ...data, selection });
+  assert.equal(generalShape, review);
+  assert.doesNotMatch(general, /checks|hypotheses|판단 유보/);
+  assert.deepEqual(JSON.parse(generalText), criticPacket(data));
+
+  assert.equal(shape, companyReview);
+  assert.ok(instruction.startsWith(general));
+  const input = JSON.parse(text);
+  assert.deepEqual(input.questions, ["review?"]);
+  assert.deepEqual(
+    input.excerpts.map((x) => [x.key, x.quote]),
+    [["e1", quote.quote]],
+  );
+  assert.doesNotMatch(text, /unmatched/);
+  assert.deepEqual(
+    input.hypotheses.map((x) => [x.id, x.symbol, x.product, x.horizon, x.role]),
+    selection.ideas.map((x, i) => [`h${i + 1}`, x.symbol, x.product, x.horizon, x.role]),
+  );
+  assert.equal(input.hypotheses.filter((x) => x.symbol === "AA").length, 3);
+  for (const rule of [
+    /모든 id를 빠짐없이 정확히 한 번씩/,
+    /같은 기업이라도 제품이나 기간이 다르면 별도 가설/,
+    /구체적 이유.*관측 하나/,
+    /hold에 유보 이유/,
+    /귀속할 수 없으면 evidence는 빈 배열/,
+  ])
+    assert.match(instruction, rule);
+  assert.doesNotMatch(instruction, /실제 검토한 가설만/);
+
+  const checks = input.hypotheses.map(({ id }) => ({
+    id,
+    counter: "",
+    next: "다음 분기 공시",
+    evidence: [],
+    hold: "제품별 매출 자료 없음",
+  }));
+  const common = { interest: "wait", verdict: "v", counter: "c", missing: "m", next: "n" };
+  assert.equal(shape.parse({ ...common, checks }).checks.length, 4);
 });

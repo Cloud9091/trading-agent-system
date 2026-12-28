@@ -48,8 +48,15 @@ export function seed(db, run, key) {
           : first;
         const r = item
           ? {
-              counter: item.review?.counter ?? "기업 반론 미검토",
-              next: item.review?.next || item.trigger,
+              counter:
+                item.review?.counter ??
+                {
+                  held: `판단 유보 · ${item.reviewState?.reason}`,
+                  noNext: `${item.reviewState?.counter} · 확인 사항 미기재`,
+                  notRun: `기업 반론 미실시 · ${item.reviewState?.reason}`,
+                }[item.reviewState?.status] ??
+                "기업 반론 미검토",
+              next: item.review?.next || item.reviewState?.next || item.trigger,
               verdict: item.reason,
             }
           : common;

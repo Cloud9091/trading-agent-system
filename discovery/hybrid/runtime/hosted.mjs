@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { citations } from "./citations.mjs";
 
 const limit = 8192;
 
@@ -38,14 +39,21 @@ function gemini(model, key, prompt, system, shape, web) {
 
 function readClaude({ content, stop_reason, usage: u }) {
   if (stop_reason !== "end_turn") throw Error("Incomplete Claude response");
+  const pages = [];
   let text = "",
     searches = 0;
   for (const block of content) {
-    if (block.type === "text") text += block.text;
-    else if (block.type === "server_tool_use" && block.name === "web_search") text = "";
+    if (block.type === "text") {
+      text += block.text;
+      for (const c of block.citations ?? [])
+        if (c.type === "web_search_result_location")
+          pages.push({ url: c.url, title: c.title, quote: c.cited_text, kind: "cited" });
+    } else if (block.type === "server_tool_use" && block.name === "web_search") text = "";
     else if (block.type === "web_search_tool_result") {
       if (!Array.isArray(block.content)) throw Error("Claude search failed");
-      if (block.content.some((x) => x.type === "web_search_result")) searches++;
+      const results = block.content.filter((x) => x.type === "web_search_result");
+      if (results.length) searches++;
+      for (const x of results) pages.push({ url: x.url, title: x.title, kind: "listed" });
     } else if (!["thinking", "redacted_thinking"].includes(block.type)) throw Error("forbidden tool");
   }
   const cached = u?.cache_read_input_tokens ?? 0;
@@ -59,11 +67,13 @@ function readClaude({ content, stop_reason, usage: u }) {
     input: u?.input_tokens + cached + (u?.cache_creation_input_tokens ?? 0),
     output: u?.output_tokens,
     cached,
+    pages,
   };
 }
 
 function readGemini({ steps, status, usage: u }) {
   if (status !== "completed") throw Error("Incomplete Gemini response");
+  const pages = [];
   let text = "",
     searches = 0,
     queried = false;
@@ -73,6 +83,8 @@ function readGemini({ steps, status, usage: u }) {
         .filter((p) => p.type === "text")
         .map((p) => p.text)
         .join("");
+      for (const a of step.content.flatMap((p) => p.annotations ?? []))
+        if (a.type === "url_citation") pages.push({ url: a.url, title: a.title, kind: "cited" });
     } else if (step.type === "google_search_call") {
       queried = true;
     } else if (step.type === "google_search_result") {
@@ -90,6 +102,7 @@ function readGemini({ steps, status, usage: u }) {
         ? u.total_tokens - u.total_input_tokens
         : u?.total_output_tokens + (u?.total_thought_tokens ?? 0) + (u?.total_tool_use_tokens ?? 0),
     cached: u?.total_cached_tokens ?? 0,
+    pages,
   };
 }
 
@@ -98,7 +111,7 @@ export async function hosted(
   key,
   prompt,
   schema,
-  { web = true, timeout = 150000, system = "", maxSearches = 3 } = {},
+  { web = true, timeout = 150000, system = "", maxSearches = 3, parse } = {},
   request = fetch,
 ) {
   const start = Date.now();
@@ -136,17 +149,23 @@ export async function hosted(
     throw Error(`${provider} ${reason}`);
   }
   const data = await response.json();
-  const { text, searches, searched, input, output, cached } = (isClaude ? readClaude : readGemini)(data);
+  const { text, searches, searched, input, output, cached, pages } = (isClaude ? readClaude : readGemini)(
+    data,
+  );
   if (web && !searches) throw Error("no live search recorded");
   if (!web && searched) throw Error("unexpected search");
   if (![input, output, cached].every((x) => Number.isSafeInteger(x) && x >= 0) || input + output === 0)
     throw Error("unsettled call");
   let answer;
   try {
-    answer = schema.parse(JSON.parse(text.trim().replace(/^```(?:json)?\s*|\s*```$/gi, "")));
+    answer = (parse ?? ((x) => schema.parse(x)))(
+      JSON.parse(text.trim().replace(/^```(?:json)?\s*|\s*```$/gi, "")),
+    );
   } catch {
     throw Error("Invalid research response");
   }
+  // Cited pages first; a plain result list is only a trace of the search.
+  const found = citations(pages.sort((a, b) => (a.kind === "listed") - (b.kind === "listed")));
   const usage = { input_tokens: input, output_tokens: output, cached_input_tokens: cached };
   return {
     answer,
@@ -155,6 +174,7 @@ export async function hosted(
       searchLimit: web ? maxSearches : 0,
       searchControl: !web ? "disabled" : isClaude ? "provider" : "observed",
       searches,
+      ...(found.length ? { citations: found } : {}),
       usage,
       tools: searched ? ["web_search"] : [],
       elapsedMs: Date.now() - start,

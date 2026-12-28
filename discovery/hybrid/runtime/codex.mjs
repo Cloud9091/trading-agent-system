@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
+import { citations } from "./citations.mjs";
 
 const off = [
   "shell_tool",
@@ -26,7 +27,8 @@ export function environment() {
     ...(process.env.TMPDIR ? { TMPDIR: process.env.TMPDIR } : {}),
   };
 }
-export function args(web, model) {
+export function args(web, model, effort = "low") {
+  if (!["low", "high"].includes(effort)) throw Error("Invalid reasoning effort");
   return [
     "--ask-for-approval",
     "never",
@@ -38,7 +40,7 @@ export function args(web, model) {
     "--ephemeral",
     "--ignore-user-config",
     "-c",
-    'model_reasoning_effort="low"',
+    `model_reasoning_effort="${effort}"`,
     ...off.flatMap((k) => ["--disable", k]),
     "--json",
     "--output-schema",
@@ -48,6 +50,7 @@ export function args(web, model) {
 }
 export function stream() {
   const receipt = { searches: 0, usage: null, tools: [], messages: 0 };
+  const pages = [];
   let last = "",
     failure = "",
     failed = false;
@@ -67,7 +70,13 @@ export function stream() {
       last = e.item.text;
       receipt.messages++;
     }
-    if (t === "web_search" && e.type === "item.completed") receipt.searches++;
+    if (t === "web_search" && e.type === "item.completed") {
+      receipt.searches++;
+      // Absent in older clients. A search query alone names no document.
+      const action = e.item.action;
+      if (["open_page", "find_in_page"].includes(action?.type))
+        pages.push({ url: action.url, kind: "opened" });
+    }
     if (!["agent_message", "reasoning", "todo_list", "plan", "web_search"].includes(t))
       throw Error(`forbidden tool ${t}`);
     if (t === "web_search" && !receipt.tools.includes(t)) receipt.tools.push(t);
@@ -83,15 +92,20 @@ export function stream() {
       );
     if (web && !receipt.searches) throw Error("no live search recorded");
     if (!web && receipt.searches) throw Error("unexpected search");
-    return { answer: schema.parse(JSON.parse(last)), receipt };
+    const found = citations(pages);
+    return {
+      answer: schema.parse(JSON.parse(last)),
+      receipt: found.length ? { ...receipt, citations: found } : receipt,
+    };
   }
   return { push, finish };
 }
 export async function invoke(
   prompt,
   schema,
-  { web = true, timeout = 150000, maxSearches = 3, command = cli, model } = {},
+  { web = true, timeout = 150000, maxSearches = 3, command = cli, model, effort, parse } = {},
 ) {
+  const argv = args(web, model, effort);
   const dir = mkdtempSync(join(tmpdir(), "ta-g13-"));
   const env = environment(),
     start = Date.now();
@@ -100,7 +114,7 @@ export async function invoke(
     const shape = z.toJSONSchema(schema);
     delete shape.$schema;
     writeFileSync(join(dir, "answer.schema.json"), JSON.stringify(shape), { mode: 0o600 });
-    const child = spawn(command, args(web, model), {
+    const child = spawn(command, argv, {
       cwd: dir,
       env,
       detached: true,
@@ -146,7 +160,7 @@ export async function invoke(
       if (failure) throw failure;
       if (buffer.trim()) state.push(buffer);
 
-      const result = state.finish(schema, web, code);
+      const result = state.finish(parse ? { parse } : schema, web, code);
       return {
         ...result,
         receipt: {
