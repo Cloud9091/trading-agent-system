@@ -14,6 +14,10 @@ export const sessions = [
   "2027-01-05",
   "2027-01-06",
   "2027-01-07",
+  // Extended for the side-by-side trial with G1.6.
+  "2027-01-08",
+  "2027-01-11",
+  "2027-01-12",
 ];
 const minute = 60000;
 const at = (day, m) => new Date(Date.parse(`${day}T00:00:00-05:00`) + m * minute).toISOString();

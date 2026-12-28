@@ -7,10 +7,10 @@ import { claim, decide, end, plan, sessions, start } from "./ops/plan.mjs";
 import { runSlot } from "./ops/worker.mjs";
 
 const slots = plan();
-test("pilot uses ten NYSE sessions, early close and two holidays, with the opening scan already done", () => {
-  assert.equal(sessions.length, 10);
-  assert.equal(slots.filter((x) => x.kind === "심층 조사").length, 10);
-  assert.equal(slots.filter((x) => x.kind === "주간 탐색").length, 2);
+test("pilot uses thirteen NYSE sessions, early close and two holidays, with the opening scan already done", () => {
+  assert.equal(sessions.length, 13);
+  assert.equal(slots.filter((x) => x.kind === "심층 조사").length, 13);
+  assert.equal(slots.filter((x) => x.kind === "주간 탐색").length, 3);
   assert.equal(
     slots.find((x) => x.kind === "심층 조사" && x.due.startsWith("2026-12-24")).due,
     "2026-12-24T18:45:00.000Z",
@@ -34,7 +34,7 @@ test("overlap, a sleeping Mac and stale workers cannot replay old slots", () => 
   assert.equal(claim(db, "pulse", now, slots).due, "2026-12-23T15:00:00.000Z");
   assert.equal(db.get("select count(*) n from operations where state='중단'").n, 1);
   assert.equal(db.get("select count(*) n from operations where state='누락'").n, 1);
-  assert.equal(claim(db, "research", "2027-01-08T15:00:00.000Z", slots), undefined);
+  assert.equal(claim(db, "research", "2027-01-13T15:00:00.000Z", slots), undefined);
   db.close();
 });
 test("pilot budget suppresses new searches and duplicate polls without blocking the feed", () => {
@@ -122,7 +122,7 @@ test("a scheduled market scan uses one job and preserves the concurrent feed slo
 });
 test("the pilot ends without replaying work even after a long sleep", () => {
   const db = journal(":memory:");
-  const after = "2027-01-07T22:31:00.000Z";
+  const after = "2027-01-12T22:31:00.000Z";
   for (const lane of ["pulse", "research"]) {
     assert.equal(
       runSlot(db, lane, after, () => assert.fail("expired pilot must not call out")),
