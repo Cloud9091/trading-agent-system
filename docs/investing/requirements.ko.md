@@ -1,6 +1,8 @@
 # 요구사항 추적과 연구 판단 근거
 
-[안내](README.ko.md) · [전체 구조](architecture.ko.md) · [상세 규격](design.ko.md) · [단계와 시험](implementation.ko.md)
+> "적용 위치" 열은 G1.4의 단계 이름이다. G1.6에서의 대응은 [상세설계 8절](design.ko.md#8-요구사항과의-대응)에 있다.
+
+[안내](README.ko.md) · [전체 구조](history/g15-architecture.ko.md) · [상세 규격](history/g15-design.ko.md) · [단계와 시험](history/g15-implementation.ko.md)
 
 원래 의도부터 최신 조정까지 같은 요구를 묶었다. 앞선 자동 운영·포트폴리오 구상은 장기 방향으로 보존하고, 지금은 선제 발굴과 사용자의 직접 판단을 우선한다. 개발 단계 D0~D6는 구현 순서를 뜻하며 매일 통과해야 하는 승인 절차가 아니다.
 

@@ -1,0 +1,75 @@
+# G1.6 구현계획
+
+2026-12-28 확정 · [전체 설계](architecture.ko.md) · [상세설계](design.ko.md)
+
+## 1. 원칙
+
+- 새 경로를 옆에 만든다. G1.3과 G1.5의 발굴 코드를 고쳐 쓰지 않는다.
+- 부품을 완성한 뒤 잇지 않고, 첫날부터 브리핑 한 장까지 이어진 상태로 만든다.
+- 합성 문제로 발굴 능력을 다시 시험하지 않는다. 실제 웹에서 본다.
+- 누락 한 건으로 규칙을 만들지 않는다. 같은 단계의 누락이 반복될 때 한 달에 하나만 고친다. 새 규칙을 넣으면 기존 규칙 하나를 뺀다.
+
+## 2. 파일
+
+| 파일 | 하는 일 | 주요 함수 |
+|---|---|---|
+| `discovery/daily/run.mjs` | 회차 실행, 재개, 사용량, 반응 기록 | `day` |
+| `discovery/daily/lanes.mjs` | 두 갈래, 이야기 판본, 후보 등록 | `explore` `tell` `keepStories` `map` `ledger` `register` `snapshot` |
+| `discovery/daily/brief.mjs` | 선택, 기업 조사, 반론, 근거 표시, 글 | `pool` `label` `study` `brief` |
+| `discovery/daily/market.mjs` | 가격, 이익 전망, 업종 등락, 명부, 대조 종목 | `facts` `board` `universe` `controls` |
+| `discovery/daily/ask.mjs` | 모델 호출 한 번과 그 기록 | `ask` `prompt` |
+| `discovery/daily/shape.mjs` | 답의 형식 | zod 정의 |
+| `discovery/daily/db.mjs` | 표 6개와 수정 금지 | `open` |
+| `discovery/daily/page.mjs` | 브리핑 화면, 사용량 표 | `render` `usage` |
+| `discovery/daily/prompts/*.ko.md` | 질문. 공통 규칙과 작성법은 한 번만 적는다 | |
+| `discovery/daily/daily.test.mjs` | 오프라인 시험 | |
+| `discovery/hybrid/runtime/codex.mjs` (수정) | 검색어, 결과에 뜬 주소, 연 주소를 영수증에 추가 | `stream` |
+
+기존 코드에서 쓰는 것은 `runtime/codex.mjs`의 `invoke`와 `documents.mjs`의 `download`·`match`·`shareReads`뿐이다.
+
+## 3. 실행
+
+```sh
+cd development-g16
+node --experimental-strip-types discovery/daily/run.mjs day                # 새 회차
+node --experimental-strip-types discovery/daily/run.mjs day <회차>         # 중단된 회차 이어 가기
+node --experimental-strip-types discovery/daily/run.mjs page [회차]        # 화면만 다시 만들기
+node --experimental-strip-types discovery/daily/run.mjs usage [회차]       # 토큰과 검색 기록
+node --experimental-strip-types discovery/daily/run.mjs react 티커 interested|known|unconvinced
+node --experimental-strip-types --test discovery/daily/*.test.mjs
+```
+
+결과는 `development-g16/evaluation/g16/`에만 생긴다. 정기 실행은 등록하지 않았다.
+
+## 4. 단계와 완료 증거
+
+| 단계 | 할 일 | 끝났다고 볼 증거 | 상태 |
+|---|---|---|---|
+| 1 | 백지 탐색 → 비교 → 브리핑 | 종목과 사건을 지정하지 않은 실제 회차가 브리핑까지 간다. 입력에 기존 후보·이야기·전문가 글이 없다 | [결과](g16-first/results.ko.md) |
+| 2 | 이야기 지도와 선제 추론 | 두 번째 회차가 첫 지도를 읽고, 바뀐 이야기만 새 판본으로 쌓으며 이유를 적는다 | [결과](g16-first/results.ko.md) |
+| 3 | 주간 누락 진단 | 아래 규칙대로 나온 첫 보고서 | 21거래일 기록 뒤 |
+| 4 | 시장 관측 갈래 | 관측 갈래가 후보를 추가만 하고, 꺼도 다른 갈래의 결과가 같다 | 이후 |
+| 5 | 순증 기여와 선행성 | 갈래별 단독 발견과 전문가 첫 언급까지의 시차 | 이후 |
+
+**3단계 규칙** — `universe`에서 21일 초과수익 상위 5% 종목을 규칙으로 뽑고, 같은 수의 오르지 않은 비슷한 종목을 섞는다. 결과를 가린 채 "당시 공개 단서가 있었나"를 먼저 판정한다. 단서가 없었으면 실패로 세지 않는다. 있었으면 `calls`의 결과 주소 → 연 주소 → `changes`·`seen` → `leads` → `briefs` 순으로 어디까지 왔는지 적는다.
+
+## 5. 실시장 비교
+
+G1.3과 같은 시각에 10거래일 나란히 돌린다. 중간에 질문을 고치면 새 판본으로 다시 센다.
+
+| 볼 것 | 재는 법 |
+|---|---|
+| 기업으로 답하나 | 기업명과 비교를 갖춘 글의 수 |
+| 새로운가 | 상대에게 없는 기업, 갈래별 단독 발견 |
+| 선제적인가 | 등록 전 21·63일 등락률, 이후 전문가 첫 언급까지의 시차 |
+| 설득되나 | 출처를 가린 채 `interested`·`known`·`unconvinced` |
+| 사실인가 | 원문에 없는 계약·수주를 사실로 쓴 문장 수. **전환의 유일한 필수 조건은 0건이다** |
+| 비용 | 호출별 토큰과 시간 |
+
+브리핑은 많아야 30건이므로 수익률 우위는 10일로 판정하지 않는다. 21·63거래일 결과는 후보 전체를 등록 때 고정한 대조 종목과 비교한다. 두 버전은 입력, 질문, 검색량, 추론 강도가 함께 달라 차이의 원인을 하나로 말할 수 없다.
+
+결과에 따라 고칠 곳은 다음과 같다. 백지 탐색이 G1.3과 같은 기업만 내면 탐색 질문과 출처를, 변화는 찾는데 기업이 없으면 기업 연결을, 후보는 좋은데 글이 약하면 비교 단계를 본다. 이야기 갈래만의 기여가 없으면 빈도를 줄인다.
+
+## 6. 운영에 옮길 때
+
+별도 승인 사항이다. 정기 실행 등록, 공개 화면 연결, 전문가 비교 연결은 하지 않았다. G1.3의 운영 일정은 코드에 고정된 2027년 1월 7일에 끝나므로, 10거래일 비교를 하려면 먼저 연장할지 정해야 한다. 두 버전은 같은 Codex 구독 한도를 나눠 쓴다.
