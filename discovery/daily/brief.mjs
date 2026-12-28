@@ -71,66 +71,143 @@ async function study(db, round, cut, pick, entry, io) {
   return { symbol: entry.symbol, facts: numbers, report, against };
 }
 
+// Choose without the web and study each pick. Companies already picked elsewhere are left out.
+async function compare(db, round, cut, lane, entries, max, io) {
+  const none = { picks: [], others: [] };
+  if (!entries.length) return { chosen: none, jobs: [] };
+  const chosen = await ask(
+    db,
+    round,
+    lane,
+    prompt("select", { cut, max: String(max), pool: entries }),
+    selected,
+    {
+      ...io,
+      web: false,
+    },
+  );
+  const jobs = chosen.picks
+    .map((p) => [p, entries.find((e) => e.symbol === clean(p.symbol))])
+    .filter(([, e], i, all) => e && all.findIndex(([, x]) => x === e) === i)
+    .slice(0, max);
+  return { chosen, jobs };
+}
+async function studies(db, round, cut, jobs, io) {
+  const done = await Promise.allSettled(jobs.map(([p, e]) => study(db, round, cut, p, e, io)));
+  const dossiers = [],
+    gaps = [];
+  done.forEach((d, i) => {
+    const [, entry] = jobs[i];
+    if (d.status === "fulfilled") {
+      dossiers.push({ ...d.value, claims: entry.claims });
+      if (!d.value.against) gaps.push(`${entry.symbol} 반론 조사 실패`);
+    } else gaps.push(`${entry.symbol} 기업 조사 실패`);
+  });
+  return { dossiers, gaps };
+}
+
+// `context` holds the day's changes, the standing stories and the market lane's causes, sources included.
 export async function brief(db, round, cut, rows, context, options = {}) {
   const io = { facts, label, ...options };
   const saved = db.get("SELECT body FROM briefs WHERE round=?", round);
   if (saved) return JSON.parse(saved.body);
-  const entries = pool(round, rows);
-  const gaps = [];
-  let chosen = { picks: [], others: [] },
-    dossiers = [];
-  if (entries.length) {
-    chosen = await ask(db, round, "select", prompt("select", { cut, pool: entries }), selected, {
-      ...io,
-      web: false,
-    });
-    const jobs = chosen.picks
-      .map((p) => [p, entries.find((e) => e.symbol === clean(p.symbol))])
-      .filter(([, e]) => e)
-      .slice(0, 6);
-    const done = await Promise.allSettled(jobs.map(([p, e]) => study(db, round, cut, p, e, io)));
-    done.forEach((d, i) => {
-      if (d.status === "fulfilled") {
-        dossiers.push(d.value);
-        if (!d.value.against) gaps.push(`${d.value.symbol} 반론 조사 실패`);
-      } else gaps.push(`${jobs[i][1].symbol} 기업 조사 실패`);
-    });
-  }
-  // Number the evidence once, so that each sentence can point at what supports it.
-  const flat = dossiers.flatMap((d) =>
-    [...d.report.evidence, ...(d.against?.evidence ?? []).map((e) => ({ ...e, against: true }))].map((e) => ({
-      ...e,
-      symbol: d.symbol,
-    })),
+  const own = pool(
+    round,
+    rows.filter((r) => r.lane === "explore" || r.lane === "story"),
   );
+  const first = await compare(db, round, cut, "select", own, 6, io);
+  // The market lane has its own places, so it can never push out a company of the other two.
+  const taken = new Set(first.jobs.map(([, e]) => e.symbol));
+  const market = pool(
+    round,
+    rows.filter((r) => r.lane === "market"),
+  );
+  const left = market.filter((e) => !taken.has(e.symbol));
+  const gaps = [];
+  const working = studies(db, round, cut, first.jobs, io);
+  const second = await compare(db, round, cut, "select:market", left, 3, io).catch(() => {
+    gaps.push("시장 역추적 선택 실패");
+    return { chosen: { picks: [], others: [] }, jobs: [] };
+  });
+  const [a, c] = await Promise.all([working, studies(db, round, cut, second.jobs, io)]);
+  gaps.push(...a.gaps, ...c.gaps);
+  const extra = new Set(c.dossiers.map((d) => d.symbol));
+
+  // Number every source once: the company studies, the claims that led to them, and the day's context.
+  const strip = (e) => ({ text: e.text, basis: e.basis, url: e.url, quote: e.quote, day: e.day });
+  const parts = [
+    ...[...a.dossiers, ...c.dossiers].map((d) => {
+      const list = [
+        ...d.report.evidence.map(strip),
+        ...(d.against?.evidence ?? []).map((e) => ({ ...strip(e), against: true })),
+      ];
+      const known = new Set(list.map((e) => e.url + e.quote));
+      const led = d.claims.flatMap((x) => x.evidence).filter((e) => e.url && !known.has(e.url + e.quote));
+      return {
+        key: d.symbol,
+        list: [...list, ...new Map(led.map((e) => [e.url + e.quote, strip(e)])).values()],
+      };
+    }),
+    ...Object.entries(context).flatMap(([kind, items]) =>
+      items.map((x, i) => ({ key: `${kind}:${i}`, list: (x.evidence ?? []).map(strip) })),
+    ),
+  ];
+  const flat = parts.flatMap(({ key, list }) => list.map((e) => ({ ...e, key })));
   const evidence = (await io.label(flat)).map((e, i) => ({ id: `e${i + 1}`, ...e }));
-  dossiers = dossiers.map(({ report, against, ...d }) => ({
+  const of = (key) =>
+    evidence
+      .filter((e) => e.key === key)
+      .map(({ id, text, label, day, url, against }) => ({ id, text, label, day, url, against }));
+  const dossiers = [...a.dossiers, ...c.dossiers].map(({ report, against, claims, ...d }) => ({
     ...d,
     report: { ...report, evidence: undefined },
     against: against && { ...against, evidence: undefined },
-    evidence: evidence
-      .filter((e) => e.symbol === d.symbol)
-      .map(({ id, text, label, day, url, against }) => ({ id, text, label, day, url, against })),
+    evidence: of(d.symbol),
   }));
-  const failed = !dossiers.length && gaps.length;
-  const text = failed
-    ? null
-    : await ask(db, round, "write", prompt("write", { cut, context, dossiers }), written, {
-        ...io,
-        web: false,
-      });
-  const known = new Set(dossiers.map((d) => d.symbol));
+  const whole = Object.fromEntries(
+    Object.entries(context).map(([kind, items]) => [
+      kind,
+      items.map((x, i) => ({ ...x, evidence: of(`${kind}:${i}`) })),
+    ]),
+  );
+  const compose = (lane, view, list) =>
+    ask(db, round, lane, prompt("write", { cut, context: view, dossiers: list }), written, {
+      ...io,
+      web: false,
+    }).then((text) => {
+      const known = new Set(list.map((d) => d.symbol));
+      return { ...text, briefs: text.briefs.filter((b) => known.has(clean(b.symbol))).slice(0, 3) };
+    });
+  const failed = !dossiers.length && gaps.length > 0;
+  const { moves, ...without } = whole;
+  const [text, base] = failed
+    ? [null, null]
+    : await Promise.all([
+        compose("write", whole, dossiers),
+        // The same round as if the market lane had not run. Only for the comparison.
+        options.trial && moves
+          ? compose(
+              "write:base",
+              without,
+              dossiers.filter((d) => !extra.has(d.symbol)),
+            )
+          : null,
+      ]);
   const body = {
     round,
     cut,
     gaps,
-    failed: Boolean(failed),
+    failed,
     ...(text ?? { view: "", shift: "", briefs: [], held: [], empty: "기업 조사가 모두 실패했다." }),
-    briefs: (text?.briefs ?? []).filter((b) => known.has(clean(b.symbol))).slice(0, 3),
-    dossiers,
+    base,
+    context: whole,
+    dossiers: dossiers.map((d) => ({ ...d, extra: extra.has(d.symbol) })),
     evidence,
-    chosen,
-    considered: entries.length,
+    chosen: {
+      picks: [...first.chosen.picks, ...second.chosen.picks],
+      others: [...first.chosen.others, ...second.chosen.others],
+    },
+    considered: new Set([...own, ...market].map((e) => e.symbol)).size,
   };
   db.run("INSERT INTO briefs VALUES(?,?,?)", round, new Date().toISOString(), JSON.stringify(body));
   return body;

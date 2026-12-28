@@ -64,6 +64,21 @@ export const told = z.strictObject({
   ideas: z.array(idea),
   gaps: z.array(s),
 });
+export const traced = z.strictObject({
+  causes: z.array(
+    z.strictObject({
+      clues: z.array(s),
+      kind: z.enum(["demand", "technology", "policy", "supply", "flow", "company", "unexplained"]),
+      what: s,
+      spreads: z.enum(["yes", "no", "unclear"]),
+      next: s,
+      evidence: z.array(source),
+    }),
+  ),
+  ideas: z.array(idea),
+  skipped: z.array(z.strictObject({ clue: s, why: s })),
+  gaps: z.array(s),
+});
 export const selected = z.strictObject({
   picks: z.array(z.strictObject({ symbol: s, why: s, rivals: z.array(s), question: s })),
   others: z.array(z.strictObject({ symbol: s, why: s })),

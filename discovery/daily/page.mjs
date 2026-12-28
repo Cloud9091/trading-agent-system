@@ -1,12 +1,26 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { home } from "./db.mjs";
-import { map } from "./lanes.mjs";
+import { standing } from "./lanes.mjs";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const span = { rotation: "1~3개월", growth: "3~12개월" };
 const stage = { emerging: "태동", spreading: "확산", crowded: "과열", fading: "소진" };
-const laneName = { explore: "백지 탐색", story: "이야기 갈래" };
+const laneName = {
+  explore: "백지 탐색",
+  story: "이야기 갈래",
+  market: "시장 역추적",
+  again: "백지 탐색 한 번 더",
+};
+const why = {
+  demand: "수요 변화",
+  technology: "기술 변화",
+  policy: "정책",
+  supply: "공급 제약",
+  flow: "자금 이동",
+  company: "한 회사의 일",
+  unexplained: "원인 불명",
+};
 const pct = (x) => (x == null ? "미확인" : `${x > 0 ? "+" : ""}${x}%`);
 const kst = (t) =>
   new Date(t).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" });
@@ -47,11 +61,87 @@ const numbers = (f) =>
     ? `<p class="n">${esc(f.day)} 종가 $${f.close} · 5일 ${pct(f.d5)} · 21일 ${pct(f.d21)} · 63일 ${pct(f.d63)} (SPY 대비 ${f.d63VsSpy ?? "?"}%p) · 1년 고점 대비 ${pct(f.fromHigh)} · 시가총액 ${f.capUsdB == null ? "미확인" : `${(f.capUsdB * 10).toFixed(1)}억 달러`} · 다음 해 예상 EPS ${f.epsNextYear?.toFixed(2) ?? "미확인"} (90일 전 ${f.epsNextYear90dAgo?.toFixed(2) ?? "미확인"})</p>`
     : `<p class="n">가격 미확인</p>`;
 
+const clue = (seen, ids) =>
+  ids
+    .map((id) => {
+      const g = seen?.clues.groups.find((x) => x.id === id);
+      if (g)
+        return `${g.moved
+          .slice(0, 4)
+          .map((m) => m.symbol)
+          .join("·")} 등 ${g.size}곳 동반 상승`;
+      const s = seen?.clues.alone.find((x) => x.id === id);
+      if (s) return `${s.symbol} 5일 ${pct(s.d5)}`;
+      const e = seen?.clues.apart.find((x) => x.id === id);
+      return e ? `${e.symbol} 이익 전망 +${e.epsUpPct}%, 주가 63일 ${pct(e.d63)}` : id;
+    })
+    .join(", ");
+
+// What each lane added: found, found by it alone, studied, briefed, and how far the price had already gone.
+export function gain(db, only) {
+  const kinds = { g: "무리", s: "개별", e: "괴리" };
+  return db
+    .all(
+      "SELECT round, body FROM briefs WHERE ? IS NULL OR round=? ORDER BY round",
+      only ?? null,
+      only ?? null,
+    )
+    .flatMap(({ round, body }) => {
+      const b = JSON.parse(body);
+      const rows = db
+        .all("SELECT lane, symbol, body, facts FROM leads WHERE round=? ORDER BY id", round)
+        .map((r) => ({ ...r, body: JSON.parse(r.body), facts: JSON.parse(r.facts) }))
+        .filter((r) => r.body.role === "candidate");
+      const earlier = new Set(
+        db.all("SELECT DISTINCT symbol FROM leads WHERE round<?", round).map((r) => r.symbol),
+      );
+      const line = (name, mine, others) => {
+        const list = [...new Set(mine.map((r) => r.symbol))];
+        const past = list
+          .map((s) => mine.find((r) => r.symbol === s).facts?.d63)
+          .filter(Number.isFinite)
+          .sort((x, y) => x - y);
+        const has = (s) => list.includes(s);
+        return {
+          round: round.slice(0, 16),
+          lane: name,
+          found: list.length,
+          alone: list.filter((s) => !others.some((r) => r.symbol === s)).length,
+          fresh: list.filter((s) => !earlier.has(s)).length,
+          d63median: past[past.length >> 1] ?? null,
+          studied: b.dossiers
+            .filter((d) => has(d.symbol))
+            .map((d) => d.symbol)
+            .join(" "),
+          briefed: b.briefs
+            .filter((x) => has(x.symbol))
+            .map((x) => x.symbol)
+            .join(" "),
+          without: (b.base?.briefs ?? [])
+            .filter((x) => has(x.symbol))
+            .map((x) => x.symbol)
+            .join(" "),
+        };
+      };
+      const from = (lane) => rows.filter((r) => r.lane === lane);
+      const rest = (lane) => rows.filter((r) => r.lane !== lane && r.lane !== "again");
+      return [
+        ...Object.keys(laneName)
+          .filter((l) => from(l).length)
+          .map((l) => line(laneName[l], from(l), rest(l))),
+        ...Object.entries(kinds).flatMap(([k, name]) => {
+          const mine = from("market").filter((r) => new RegExp(`(^|[^a-z])${k}\\d`).test(r.body.link));
+          return mine.length ? [line(`└ ${name} 단서`, mine, rest("market"))] : [];
+        }),
+      ];
+    });
+}
+
 export function render(db, round, laneGaps = []) {
   const b = JSON.parse(db.get("SELECT body FROM briefs WHERE round=?", round).body);
   const t = cite(b.evidence);
   const rows = db
-    .all("SELECT * FROM leads WHERE round=? ORDER BY id", round)
+    .all("SELECT * FROM leads WHERE round=? AND lane<>'again' ORDER BY id", round)
     .map((r) => ({ ...r, body: JSON.parse(r.body), facts: JSON.parse(r.facts) }));
   const from = (s) =>
     [
@@ -60,12 +150,9 @@ export function render(db, round, laneGaps = []) {
       ),
     ].join(", ");
   const dossier = (s) => b.dossiers.find((d) => d.symbol === s);
-  const stories = [
-    ...db
-      .all("SELECT * FROM stories WHERE round=?", round)
-      .map((s) => ({ ...JSON.parse(s.body), now: true })),
-    ...map(db, round).filter((s) => !db.get("SELECT 1 FROM stories WHERE key=? AND round=?", s.key, round)),
-  ];
+  const stories = standing(db, round);
+  const seen = JSON.parse(db.get("SELECT body FROM observations WHERE round=?", round)?.body ?? "null");
+  const refs = (x) => (x.evidence ?? []).map((e) => (e.id ? t(`[${e.id}]`) : "")).join("");
   const found = JSON.parse(
     db.get("SELECT answer FROM calls WHERE round=? AND lane='explore' AND status='ok'", round)?.answer ??
       "null",
@@ -86,8 +173,17 @@ export function render(db, round, laneGaps = []) {
 <h2>더 알아볼 기업 ${b.briefs.length}건</h2>${b.briefs.map(card).join("") || `<p>${esc(b.empty)}</p>`}
 <p class="n">표시: <b>원문 일치</b>는 인용 문구가 주소의 본문에 있음, <b>미대조</b>는 출처 주소가 있으나 자동으로 열거나 대조하지 못함, <b>추론</b>과 표시 없는 문장은 해석입니다.</p>
 <h2>조사했지만 고르지 않은 기업</h2><ul>${b.held.map((h) => `<li><b>${esc(h.symbol)}</b> ${t(h.why)}</li>`).join("") || "<li>없음</li>"}</ul>
-<h2>이야기 지도</h2>${stories.map((s) => `<details><summary>${esc(s.title)} · ${stage[s.stage]}${s.now ? ` · ${{ new: "새 이야기", revised: "오늘 수정", dormant: "휴면" }[s.status]}` : ""}</summary><p>${esc(s.belief)}</p><p><b>달라진 점</b> ${esc(s.change)}</p><ul>${s.bottlenecks.map((x) => `<li><b>다음 병목 · ${esc(x.what)}</b> ${esc(x.why)} <span class="n">${esc(x.when)} · ${esc(x.crowded)}</span></li>`).join("")}</ul><p><b>생각을 바꿀 조건</b> ${esc(s.disconfirm)}</p></details>`).join("")}
-<h2>백지 탐색이 찾은 변화</h2><ul>${(found?.changes ?? []).map((c) => `<li>${esc(c.what)} <span class="n">다음: ${esc(c.next)}</span></li>`).join("") || "<li>탐색 실패</li>"}</ul>
+<h2>이야기 지도</h2>${stories.map((s) => `<details><summary>${esc(s.title)} · ${stage[s.stage]}${{ new: " · 새 이야기", revised: " · 오늘 수정", dormant: " · 휴면" }[s.today] ?? ""}</summary><p>${esc(s.belief)}</p><p><b>달라진 점</b> ${esc(s.change)}</p><ul>${s.bottlenecks.map((x) => `<li><b>다음 병목 · ${esc(x.what)}</b> ${esc(x.why)} <span class="n">${esc(x.when)} · ${esc(x.crowded)}</span></li>`).join("")}</ul><p><b>생각을 바꿀 조건</b> ${esc(s.disconfirm)}</p></details>`).join("")}
+${
+  b.context?.moves
+    ? `<h2>시장에서 먼저 움직인 것</h2><p class="n">${esc(seen?.day)} 마감 기준. 매수 신호가 아니라 조사의 출발점입니다.</p><ul>${b.context.moves.map((m) => `<li><b>${why[m.kind]}</b> ${esc(m.what)}${refs(m)} <span class="n">${m.next ? `다음: ${esc(m.next)} · ` : ""}단서 ${esc(clue(seen, m.clues))}</span></li>`).join("") || "<li>조사할 만한 움직임이 없었습니다.</li>"}</ul>`
+    : ""
+}${
+  seen?.awake.length
+    ? `<h2>예전 후보 중 움직이기 시작한 곳</h2><ul>${seen.awake.map((x) => `<li><b>${esc(x.symbol)}</b> ${esc(x.since)}에 $${x.start}로 등록 · 최근 5일 ${pct(x.d5)} · 거래대금 ${x.trade ?? "?"}배 <span class="n">당시 이유: ${esc(x.shift)}</span></li>`).join("")}</ul>`
+    : ""
+}
+<h2>백지 탐색이 찾은 변화</h2><ul>${(b.context?.changes ?? found?.changes ?? []).map((c) => `<li>${esc(c.what)}${b.context ? refs(c) : ""} <span class="n">다음: ${esc(c.next)}</span></li>`).join("") || "<li>탐색 실패</li>"}</ul>
 <h2>전체 후보 ${new Set(rows.filter((r) => r.body.role === "candidate").map((r) => r.symbol)).size}곳</h2><details><summary>목록과 고르지 않은 이유</summary><ul>${[...new Set(rows.filter((r) => r.body.role === "candidate").map((r) => r.symbol))].map((s) => `<li><b>${esc(s)}</b> <span class="n">${from(s)} · 63일 ${pct(rows.find((r) => r.symbol === s).facts?.d63)}</span> ${esc(b.chosen.others.find((o) => o.symbol === s)?.why ?? (dossier(s) ? "심층 조사함" : ""))}</li>`).join("")}</ul></details>
 <h2>실행 기록</h2><p class="n">호출 ${u.length}회 · ${total.toLocaleString()}토큰(캐시 입력 ${u.reduce((n, x) => n + x.cached, 0).toLocaleString()} 포함) · 검색어 ${u.reduce((n, x) => n + x.queries, 0)}개 · 빠진 것: ${esc([...laneGaps, ...b.gaps].join(", ") || "없음")}</p></html>`;
 }

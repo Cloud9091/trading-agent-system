@@ -4,9 +4,10 @@ import test from "node:test";
 import { ask } from "./ask.mjs";
 import { brief, label, pool } from "./brief.mjs";
 import { open } from "./db.mjs";
-import { allowed, exploreText, leads, map, register, tell } from "./lanes.mjs";
+import { allowed, exploreText, leads, map, observe, register, standing, tell, trace } from "./lanes.mjs";
 import { closed, controls, returns } from "./market.mjs";
-import { render } from "./page.mjs";
+import { apart, moves } from "./moves.mjs";
+import { gain, render } from "./page.mjs";
 
 const idea = (symbol, more = {}) => ({
   link: "c1",
@@ -254,4 +255,175 @@ test("prices use closed sessions and controls resemble the company", () => {
   assert.equal(returns(run, run).d21VsSpy, 0);
   const row = (s, cap, f50) => ({ s, cap, f50, range: 2, p: 10, v: 1e6 });
   assert.equal(controls("A", [row("A", 1e9, 5), row("B", 1.1e9, 5), row("C", 9e11, 90)])[0].symbol, "B");
+});
+
+// 150 sessions. Eight companies share a private rhythm and rise together in the last ten; one jumps alone.
+function tape(extra = 0) {
+  const days = Array.from({ length: 150 + extra }, (_, i) =>
+    new Date(Date.UTC(2026, 0, 1) + i * 86400000).toISOString().slice(0, 10),
+  );
+  const wave = (seed) => (i) => Math.sin(i * seed + seed * 7) * 0.012;
+  const build = (step, volume = () => 1e6) => {
+    let close = 50;
+    return days.map((day, i) => {
+      close *= 1 + step(i);
+      return { day, close, volume: volume(i) };
+    });
+  };
+  const late = (i) => i >= 140 && i < 150;
+  const out = {};
+  for (let k = 0; k < 8; k++)
+    out[`G${"ABCDEFGH"[k]}`] = build(
+      (i) => wave(1.7)(i) + wave(2 + k / 9)(i) / 3 + (late(i) && k ? 0.012 : 0),
+    );
+  for (let k = 0; k < 6; k++) out[`Q${"ABCDEF"[k]}`] = build(wave(0.61 + k * 0.37));
+  out.SOLO = build(
+    (i) => wave(2.9)(i) + (i === 147 ? 0.3 : 0),
+    (i) => (i >= 145 && i < 150 ? 5e6 : 1e6),
+  );
+  return { spy: build(wave(0.9)), out };
+}
+const io = {
+  rows: Object.keys(tape().out).map((s) => ({ s, p: 50, v: 1e6 })),
+  closes: async () => tape().out,
+  series: async (list) => ({ ...tape().out, ...(list.includes("SPY") && { SPY: tape().spy }) }),
+  trends: async () => ({}),
+  names: async () => ({}),
+};
+test("a group that starts rising and a company that jumps alone are both seen", () => {
+  const { spy, out } = tape();
+  const seen = moves(out, spy);
+  assert.equal(seen.groups.length, 1);
+  assert.ok(seen.groups[0].every((s) => s.startsWith("G")) && seen.groups[0].length >= 6);
+  assert.equal(seen.loud[0], "SOLO");
+  // A series that ends on another day than the market is not measured.
+  assert.ok(!moves({ ...out, SOLO: out.SOLO.slice(0, -1) }, spy).by.has("SOLO"));
+  assert.deepEqual(
+    apart(
+      { A: { now: 1.3, before: 1 }, B: { now: 1.3, before: 1 }, C: { now: 1, before: 1 } },
+      { A: -20, B: 5, C: -40 },
+    ),
+    [{ symbol: "A", epsUpPct: 30, d63: -20 }],
+  );
+});
+test("the market lane is not told what was found before, and the reader is", async () => {
+  const db = open(":memory:");
+  await register(
+    db,
+    "2026-01-02",
+    cut,
+    { explore: { ideas: [idea("SOLO", { shift: "EARLIER-REASON" })] } },
+    { facts: async () => ({ SOLO: { day: "2026-01-02", close: 40 } }) },
+  );
+  let text;
+  const body = await observe(db, "2026-06-01", cut, io);
+  await trace(db, "2026-06-01", cut, {
+    run: async (p) => {
+      text = p;
+      return say({ causes: [], ideas: [], skipped: [], gaps: [] })();
+    },
+  });
+  assert.match(text, /"id":"s1"[^}]*SOLO/);
+  assert.doesNotMatch(text, /EARLIER-REASON|\{\{/);
+  assert.deepEqual(
+    body.clues.alone.map((x) => x.symbol),
+    ["SOLO"],
+  );
+  assert.equal(body.awake[0].shift, "EARLIER-REASON");
+  assert.equal((await observe(db, "2026-06-02", cut, io)).clues.groups[0].since, body.day);
+});
+test("the third lane adds places without changing what the first two receive", async () => {
+  const round = "2026-12-29";
+  const src = (n) => ({
+    text: `출처${n}`,
+    basis: "fact",
+    url: `https://a.com/${n}`,
+    quote: `q${n}`,
+    day: "",
+  });
+  const go = async (market) => {
+    const db = open(":memory:");
+    const old = { stories: [chapter("kept", "new", "OLD-BELIEF")], unchanged: [], ideas: [], gaps: [] };
+    await tell(db, "2026-12-28", cut, { ...quiet, run: say(old) });
+    const now = { stories: [], unchanged: [{ key: "kept", why: "no news" }], ideas: [], gaps: [] };
+    await tell(db, round, cut, { ...quiet, run: say(now) });
+    const lanes = {
+      explore: { ideas: [idea("AAA", { evidence: [src(1)] })] },
+      again: { ideas: [idea("ZZZ")] },
+    };
+    if (market) lanes.market = { ideas: [idea("AAA", { link: "g1" }), idea("MMM", { link: "g1,s2" })] };
+    const rows = await register(db, round, cut, lanes, { facts: async () => ({}) });
+    const context = {
+      changes: [{ what: "w", before: "b", next: "n", evidence: [src(2)] }],
+      stories: standing(db, round, now.unchanged),
+      ...(market && {
+        moves: [{ clues: ["g1"], kind: "demand", what: "m", spreads: "yes", next: "", evidence: [src(3)] }],
+      }),
+    };
+    const sent = {};
+    const run = async (p) => {
+      const symbol = p.match(/회사 ([A-Z]+)\n/)?.[1];
+      if (p.includes("비교하는 편집자다")) {
+        const found = [...p.matchAll(/"symbol":"([A-Z]+)"/g)].map((m) => m[1]);
+        sent[found.includes("MMM") ? "select:market" : "select"] = p;
+        return say({
+          picks: found.map((s) => ({ symbol: s, why: "w", rivals: [], question: "q" })),
+          others: [],
+        })();
+      }
+      if (p.includes("틀렸음을"))
+        return say({ counter: "c", alternative: "a", severity: "minor", settle: "s", evidence: [] })();
+      if (p.includes("애널리스트다")) {
+        sent[`study:${symbol}`] = p;
+        return say({
+          ...Object.fromEntries(
+            "thesis payer whyNow whyNotYet priced survival invalid better".split(" ").map((k) => [k, ""]),
+          ),
+          rivals: [],
+          catalysts: [],
+          verdict: "early",
+          evidence: [src(symbol)],
+          gaps: [],
+        })();
+      }
+      sent[p.includes('"moves"') ? "write" : "write:base"] = p;
+      return say({ view: "v", shift: "s", briefs: [], held: [], empty: "" })();
+    };
+    const body = await brief(db, round, cut, rows, context, {
+      run,
+      trial: true,
+      facts: async () => ({}),
+      label: async (x) => x.map((e) => ({ ...e, label: "미대조" })),
+    });
+    return { sent, body, db };
+  };
+  const without = await go(false),
+    all = await go(true);
+  assert.equal(all.sent.select, without.sent.select);
+  assert.equal(all.sent["study:AAA"], without.sent["study:AAA"]);
+  assert.doesNotMatch(all.sent["select:market"], /AAA|ZZZ/);
+  assert.deepEqual(
+    all.body.dossiers.map((d) => [d.symbol, d.extra]),
+    [
+      ["AAA", false],
+      ["MMM", true],
+    ],
+  );
+  assert.doesNotMatch(all.sent["write:base"], /MMM|출처3/);
+  // A story without news and the sources of every lane reach the writer with a number.
+  for (const text of [all.sent.write, all.sent["write:base"]])
+    assert.match(text, /OLD-BELIEF[\s\S]*"today":"unchanged","why":"no news"/);
+  for (const n of [1, 2, 3]) assert.match(all.sent.write, new RegExp(`"id":"e\\d+","text":"출처${n}"`));
+  assert.ok(!render(all.db, round).includes("ZZZ"));
+  const lines = gain(all.db, round);
+  assert.deepEqual(
+    lines.map((l) => [l.lane, l.found, l.alone]),
+    [
+      ["백지 탐색", 1, 0],
+      ["시장 역추적", 2, 1],
+      ["백지 탐색 한 번 더", 1, 1],
+      ["└ 무리 단서", 2, 1],
+      ["└ 개별 단서", 1, 1],
+    ],
+  );
 });

@@ -49,6 +49,61 @@ async function history(symbol, cut) {
   });
   return closed(quotes, cut);
 }
+// Daily closes of the whole market, twenty companies per request. One request each would exhaust
+// the public limit and take the price lookups of the other lanes down with it.
+export async function closes(symbols, cut) {
+  const out = {};
+  const chunks = [];
+  for (let i = 0; i < symbols.length; i += 20) chunks.push(symbols.slice(i, i + 20));
+  await pool(chunks, 3, async (chunk) => {
+    const url = `https://query1.finance.yahoo.com/v8/finance/spark?symbols=${chunk.join(",")}&range=1y&interval=1d`;
+    const got = await fetch(url, {
+      headers: { "user-agent": "Mozilla/5.0" },
+      signal: AbortSignal.timeout(30000),
+    })
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({}));
+    for (const [s, x] of Object.entries(got)) {
+      const bars = (x.timestamp ?? []).map((t, i) => ({ date: new Date(t * 1000), close: x.close?.[i] }));
+      const past = closed(bars, cut);
+      if (past.length) out[s] = past;
+    }
+  });
+  return out;
+}
+// Closes with volume, for the few companies where trading matters.
+export async function series(symbols, cut) {
+  const out = {};
+  await pool([...new Set(symbols)], 4, async (s) => {
+    const bars = await history(s, cut).catch(() => []);
+    if (bars.length) out[s] = bars;
+  });
+  return out;
+}
+// Usual daily trading in dollars before the last ten sessions, and the recent five and ten against it.
+export function traded(bars) {
+  if (bars.length < 70) return null;
+  const paid = bars.map((b) => b.close * b.volume);
+  const usual = median(paid.slice(-70, -10));
+  const recent = (n) => paid.slice(-n).reduce((a, b) => a + b, 0) / n / usual;
+  return usual > 0 ? { usual, five: recent(5), ten: recent(10) } : null;
+}
+export async function names(symbols) {
+  const got = await yahoo.quote(symbols, {}, { validateResult: false }).catch(() => []);
+  return Object.fromEntries(got.map((q) => [q.symbol, q.longName ?? q.shortName ?? null]));
+}
+// Next year's expected profit per share now and 90 days ago.
+export async function trends(symbols) {
+  const out = {};
+  await pool(symbols, 4, async (s) => {
+    const r = await yahoo
+      .quoteSummary(s, { modules: ["earningsTrend"] }, { validateResult: false })
+      .catch(() => null);
+    const e = r?.earningsTrend?.trend?.find((t) => t.period === "+1y")?.epsTrend;
+    if (e?.current != null && e["90daysAgo"] != null) out[s] = { now: e.current, before: e["90daysAgo"] };
+  });
+  return out;
+}
 const day = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : null);
 
 // Numbers for the named companies. A failure leaves null and never stops the briefing.
