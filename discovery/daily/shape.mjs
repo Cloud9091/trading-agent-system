@@ -105,6 +105,7 @@ export const written = z.strictObject({
       whyNow: s,
       whyNotYet: s,
       counter: s,
+      risks: z.array(s),
       reply: s,
       invalid: s,
       nextDay: s,

@@ -82,7 +82,7 @@ export function stream() {
       for (const r of e.item.results ?? []) {
         if (typeof r.url !== "string" || r.url.length > 1000) continue;
         if (/view/.test(r.ref_id ?? "")) trail.read.add(r.url);
-        else if (trail.shown.size < 1000) trail.shown.set(r.url, String(r.title ?? "").slice(0, 160));
+        else if (trail.shown.size < 5000) trail.shown.set(r.url, String(r.title ?? "").slice(0, 160));
       }
     }
     if (!["agent_message", "reasoning", "todo_list", "plan", "web_search"].includes(t))

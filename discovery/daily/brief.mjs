@@ -31,9 +31,11 @@ export async function label(items, read = shareReads(download)) {
         const url = new URL(e.url);
         url.hash = "";
         const { pages } = await read(url, [url.hostname, url.hostname.replace(/^www\./, "")]);
-        return { ...e, label: match(pages, e.quote) ? "원문 일치" : "보도", note: "문구 대조 실패" };
+        return match(pages, e.quote)
+          ? { ...e, label: "원문 일치" }
+          : { ...e, label: "미대조", note: "문구를 찾지 못함" };
       } catch (error) {
-        return { ...e, label: "보도", note: String(error.message).slice(0, 80) };
+        return { ...e, label: "미대조", note: String(error.message).slice(0, 80) };
       }
     }),
   );

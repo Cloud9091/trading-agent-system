@@ -168,7 +168,7 @@ test("evidence gets a label and is never dropped", async () => {
   );
   assert.deepEqual(
     out.map((x) => x.label),
-    ["원문 일치", "보도", "보도", "추론", "추론"],
+    ["원문 일치", "미대조", "미대조", "추론", "추론"],
   );
   assert.ok(
     !allowed("https://old.reddit.com/r/a") && allowed("https://www.sec.gov/a") && !allowed("http://a.com"),
@@ -217,8 +217,8 @@ test("a full round ends in a readable briefing even when one study fails", async
       view: "v",
       shift: "s",
       briefs: [
-        { ...b, nextDay: "", symbol: "AAA", horizon: "rotation" },
-        { ...b, nextDay: "", symbol: "MADEUP", horizon: "growth" },
+        { ...b, nextDay: "", risks: [], symbol: "AAA", horizon: "rotation" },
+        { ...b, nextDay: "", risks: [], symbol: "MADEUP", horizon: "growth" },
       ],
       held: [],
       empty: "",
@@ -230,7 +230,7 @@ test("a full round ends in a readable briefing even when one study fails", async
     cut,
     rows,
     {},
-    { run, facts: async () => ({}), label: async (x) => x.map((e) => ({ ...e, label: "보도" })) },
+    { run, facts: async () => ({}), label: async (x) => x.map((e) => ({ ...e, label: "미대조" })) },
   );
   assert.deepEqual(
     body.briefs.map((b) => b.symbol),

@@ -37,7 +37,7 @@ const cite = (evidence) => (text) =>
       .map((id) => {
         const e = evidence.find((x) => x.id === id);
         if (!e) return "";
-        const mark = `<small class="${e.label === "원문 일치" ? "ok" : e.label === "보도" ? "rep" : "inf"}" title="${esc(e.text)}">${e.label}</small>`;
+        const mark = `<small class="${e.label === "원문 일치" ? "ok" : e.label === "미대조" ? "rep" : "inf"}" title="${esc(e.text)}">${e.label}</small>`;
         return e.url ? `<a href="${esc(e.url)}" rel="noreferrer">${mark}</a>` : mark;
       })
       .join(""),
@@ -76,7 +76,7 @@ export function render(db, round, laneGaps = []) {
     const d = dossier(x.symbol);
     return `<article><h3>${esc(x.symbol)} <small>${span[x.horizon]} · 발견 ${from(x.symbol)}</small></h3><p class="t">${t(x.title)}</p>${numbers(d.facts[x.symbol])}
 <dl><dt>무엇이 달라졌나</dt><dd>${t(x.change)}</dd><dt>왜 이 회사인가</dt><dd>${t(x.whyCompany)}</dd><dt>왜 지금인가</dt><dd>${t(x.whyNow)}</dd><dt>왜 아직 덜 반영됐나</dt><dd>${t(x.whyNotYet)}</dd>
-<dt>가장 강한 반론</dt><dd class="c">${t(x.counter)}</dd><dt>그래도 볼 이유</dt><dd>${t(x.reply)}</dd><dt>생각을 바꿀 조건</dt><dd>${t(x.invalid)}</dd><dt>다음 확인</dt><dd>${esc(x.nextDay)} ${t(x.nextCheck)}</dd></dl>
+<dt>가장 강한 반론</dt><dd class="c">${t(x.counter)}</dd>${x.risks?.length ? `<dt>함께 알아야 할 불리한 사실</dt><dd><ul>${x.risks.map((r) => `<li>${t(r)}</li>`).join("")}</ul></dd>` : ""}<dt>그래도 볼 이유</dt><dd>${t(x.reply)}</dd><dt>생각을 바꿀 조건</dt><dd>${t(x.invalid)}</dd><dt>다음 확인</dt><dd>${esc(x.nextDay)} ${t(x.nextCheck)}</dd></dl>
 <details><summary>비교한 경쟁사와 근거</summary><ul>${d.report.rivals.map((r) => `<li><b>${esc(r.company)} ${esc(r.symbol)}</b> · ${{ us: "이 회사가 앞섬", them: "경쟁사가 앞섬", unclear: "불분명" }[r.ahead]} · ${esc(r.why)}</li>`).join("")}</ul><ul>${d.evidence.map((e) => `<li>${t(`[${e.id}]`)} ${e.against ? "(반론) " : ""}${esc(e.text)} <span class="n">${esc(e.day)}</span></li>`).join("")}</ul></details></article>`;
   };
   return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>G1.6 투자 브리핑</title><style>
@@ -84,7 +84,7 @@ export function render(db, round, laneGaps = []) {
 <h1>오늘의 투자 브리핑</h1><p class="n">G1.6 개발판 · 기준 ${kst(b.cut)} KST · 투자 결정은 직접 합니다. 위험 신호와 일정은 G1.3 화면에서 봅니다.</p>
 <p>${t(b.view)}</p><p><b>관심이 옮겨갈 수 있는 곳.</b> ${t(b.shift)}</p>
 <h2>더 알아볼 기업 ${b.briefs.length}건</h2>${b.briefs.map(card).join("") || `<p>${esc(b.empty)}</p>`}
-<p class="n">표시: <b>원문 일치</b>는 인용 문구가 주소의 본문에 있음, <b>보도</b>는 주소는 있으나 자동 대조 못 함, <b>추론</b>과 표시 없는 문장은 해석입니다.</p>
+<p class="n">표시: <b>원문 일치</b>는 인용 문구가 주소의 본문에 있음, <b>미대조</b>는 출처 주소가 있으나 자동으로 열거나 대조하지 못함, <b>추론</b>과 표시 없는 문장은 해석입니다.</p>
 <h2>조사했지만 고르지 않은 기업</h2><ul>${b.held.map((h) => `<li><b>${esc(h.symbol)}</b> ${t(h.why)}</li>`).join("") || "<li>없음</li>"}</ul>
 <h2>이야기 지도</h2>${stories.map((s) => `<details><summary>${esc(s.title)} · ${stage[s.stage]}${s.now ? ` · ${{ new: "새 이야기", revised: "오늘 수정", dormant: "휴면" }[s.status]}` : ""}</summary><p>${esc(s.belief)}</p><p><b>달라진 점</b> ${esc(s.change)}</p><ul>${s.bottlenecks.map((x) => `<li><b>다음 병목 · ${esc(x.what)}</b> ${esc(x.why)} <span class="n">${esc(x.when)} · ${esc(x.crowded)}</span></li>`).join("")}</ul><p><b>생각을 바꿀 조건</b> ${esc(s.disconfirm)}</p></details>`).join("")}
 <h2>백지 탐색이 찾은 변화</h2><ul>${(found?.changes ?? []).map((c) => `<li>${esc(c.what)} <span class="n">다음: ${esc(c.next)}</span></li>`).join("") || "<li>탐색 실패</li>"}</ul>
