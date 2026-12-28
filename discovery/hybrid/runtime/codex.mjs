@@ -51,6 +51,8 @@ export function args(web, model, effort = "low") {
 export function stream() {
   const receipt = { searches: 0, usage: null, tools: [], messages: 0 };
   const pages = [];
+  // What was asked, listed and read. It separates "never listed" from "seen and passed over".
+  const trail = { queries: new Set(), shown: new Map(), read: new Set() };
   let last = "",
     failure = "",
     failed = false;
@@ -76,6 +78,12 @@ export function stream() {
       const action = e.item.action;
       if (["open_page", "find_in_page"].includes(action?.type))
         pages.push({ url: action.url, kind: "opened" });
+      for (const q of action?.queries ?? [e.item.query]) if (q) trail.queries.add(String(q).slice(0, 400));
+      for (const r of e.item.results ?? []) {
+        if (typeof r.url !== "string" || r.url.length > 1000) continue;
+        if (/view/.test(r.ref_id ?? "")) trail.read.add(r.url);
+        else if (trail.shown.size < 1000) trail.shown.set(r.url, String(r.title ?? "").slice(0, 160));
+      }
     }
     if (!["agent_message", "reasoning", "todo_list", "plan", "web_search"].includes(t))
       throw Error(`forbidden tool ${t}`);
@@ -93,9 +101,18 @@ export function stream() {
     if (web && !receipt.searches) throw Error("no live search recorded");
     if (!web && receipt.searches) throw Error("unexpected search");
     const found = citations(pages);
+    const seen = {
+      queries: [...trail.queries],
+      shown: [...trail.shown].map(([url, title]) => ({ url, title })),
+      read: [...trail.read],
+    };
     return {
       answer: schema.parse(JSON.parse(last)),
-      receipt: found.length ? { ...receipt, citations: found } : receipt,
+      receipt: {
+        ...receipt,
+        ...(found.length ? { citations: found } : {}),
+        ...(Object.values(seen).some((x) => x.length) ? { trail: seen } : {}),
+      },
     };
   }
   return { push, finish };

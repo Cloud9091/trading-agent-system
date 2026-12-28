@@ -1,0 +1,99 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { home } from "./db.mjs";
+import { map } from "./lanes.mjs";
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const span = { rotation: "1~3개월", growth: "3~12개월" };
+const stage = { emerging: "태동", spreading: "확산", crowded: "과열", fading: "소진" };
+const laneName = { explore: "백지 탐색", story: "이야기 갈래" };
+const pct = (x) => (x == null ? "미확인" : `${x > 0 ? "+" : ""}${x}%`);
+const kst = (t) =>
+  new Date(t).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" });
+
+export function usage(db, round) {
+  return db.all("SELECT * FROM calls WHERE round=? ORDER BY id", round).map((c) => {
+    const r = JSON.parse(c.receipt ?? "null");
+    return {
+      lane: c.lane,
+      status: c.status,
+      minutes: c.finished
+        ? Number(((Date.parse(c.finished) - Date.parse(c.started)) / 60000).toFixed(1))
+        : null,
+      input: r?.usage?.input_tokens ?? 0,
+      cached: r?.usage?.cached_input_tokens ?? 0,
+      output: r?.usage?.output_tokens ?? 0,
+      searches: r?.searches ?? 0,
+      queries: r?.trail?.queries.length ?? 0,
+      shown: r?.trail?.shown.length ?? 0,
+      read: r?.trail?.read.length ?? 0,
+    };
+  });
+}
+const cite = (evidence) => (text) =>
+  esc(text).replace(/\[(e\d+(?:\s*,\s*e\d+)*)\]/g, (_, ids) =>
+    ids
+      .split(/\s*,\s*/)
+      .map((id) => {
+        const e = evidence.find((x) => x.id === id);
+        if (!e) return "";
+        const mark = `<small class="${e.label === "원문 일치" ? "ok" : e.label === "보도" ? "rep" : "inf"}" title="${esc(e.text)}">${e.label}</small>`;
+        return e.url ? `<a href="${esc(e.url)}" rel="noreferrer">${mark}</a>` : mark;
+      })
+      .join(""),
+  );
+const numbers = (f) =>
+  f
+    ? `<p class="n">${esc(f.day)} 종가 $${f.close} · 5일 ${pct(f.d5)} · 21일 ${pct(f.d21)} · 63일 ${pct(f.d63)} (SPY 대비 ${f.d63VsSpy ?? "?"}%p) · 1년 고점 대비 ${pct(f.fromHigh)} · 시가총액 ${f.capUsdB ?? "?"}십억 달러 · 다음 해 예상 EPS ${f.epsNextYear ?? "미확인"} (90일 전 ${f.epsNextYear90dAgo ?? "미확인"})</p>`
+    : `<p class="n">가격 미확인</p>`;
+
+export function render(db, round, laneGaps = []) {
+  const b = JSON.parse(db.get("SELECT body FROM briefs WHERE round=?", round).body);
+  const t = cite(b.evidence);
+  const rows = db
+    .all("SELECT * FROM leads WHERE round=? ORDER BY id", round)
+    .map((r) => ({ ...r, body: JSON.parse(r.body), facts: JSON.parse(r.facts) }));
+  const from = (s) =>
+    [
+      ...new Set(
+        rows.filter((r) => r.symbol === s && r.body.role === "candidate").map((r) => laneName[r.lane]),
+      ),
+    ].join(", ");
+  const dossier = (s) => b.dossiers.find((d) => d.symbol === s);
+  const stories = [
+    ...db
+      .all("SELECT * FROM stories WHERE round=?", round)
+      .map((s) => ({ ...JSON.parse(s.body), now: true })),
+    ...map(db, round).filter((s) => !db.get("SELECT 1 FROM stories WHERE key=? AND round=?", s.key, round)),
+  ];
+  const found = JSON.parse(
+    db.get("SELECT answer FROM calls WHERE round=? AND lane='explore' AND status='ok'", round)?.answer ??
+      "null",
+  );
+  const u = usage(db, round);
+  const total = u.reduce((n, x) => n + x.input + x.output, 0);
+  const card = (x) => {
+    const d = dossier(x.symbol);
+    return `<article><h3>${esc(x.symbol)} <small>${span[x.horizon]} · 발견 ${from(x.symbol)}</small></h3><p class="t">${t(x.title)}</p>${numbers(d.facts[x.symbol])}
+<dl><dt>무엇이 달라졌나</dt><dd>${t(x.change)}</dd><dt>왜 이 회사인가</dt><dd>${t(x.whyCompany)}</dd><dt>왜 지금인가</dt><dd>${t(x.whyNow)}</dd><dt>왜 아직 덜 반영됐나</dt><dd>${t(x.whyNotYet)}</dd>
+<dt>가장 강한 반론</dt><dd class="c">${t(x.counter)}</dd><dt>그래도 볼 이유</dt><dd>${t(x.reply)}</dd><dt>생각을 바꿀 조건</dt><dd>${t(x.invalid)}</dd><dt>다음 확인</dt><dd>${esc(x.nextDay)} ${t(x.nextCheck)}</dd></dl>
+<details><summary>비교한 경쟁사와 근거</summary><ul>${d.report.rivals.map((r) => `<li><b>${esc(r.company)} ${esc(r.symbol)}</b> · ${{ us: "이 회사가 앞섬", them: "경쟁사가 앞섬", unclear: "불분명" }[r.ahead]} · ${esc(r.why)}</li>`).join("")}</ul><ul>${d.evidence.map((e) => `<li>${t(`[${e.id}]`)} ${e.against ? "(반론) " : ""}${esc(e.text)} <span class="n">${esc(e.day)}</span></li>`).join("")}</ul></details></article>`;
+  };
+  return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>G1.6 투자 브리핑</title><style>
+:root{color-scheme:light dark;--m:light-dark(#5b6470,#a2acb8);--l:light-dark(#dfe3e8,#333a43);--a:light-dark(#0b5cad,#7db8f5)}body{font:16px/1.65 system-ui,sans-serif;max-width:820px;margin:auto;padding:24px 18px 64px;word-break:keep-all;overflow-wrap:anywhere}h1{font-size:1.5rem}h2{margin-top:2.4rem;font-size:1.15rem;border-top:1px solid var(--l);padding-top:1.2rem}h3{font-size:1.25rem;margin:0}h3 small,.n{color:var(--m);font-size:.85rem;font-weight:400}article{border:1px solid var(--l);border-radius:10px;padding:18px;margin:16px 0}.t{font-weight:650;font-size:1.08rem;margin:.3rem 0}dt{font-weight:650;margin-top:.8rem}dd{margin:0}.c{border-left:3px solid light-dark(#b5532a,#e8956c);padding-left:10px}a{color:var(--a)}dd small,li small{font-size:.72rem;border:1px solid var(--l);border-radius:4px;padding:0 4px;margin-left:3px}.ok{color:light-dark(#1c7340,#7fd3a0)}.rep{color:var(--a)}.inf{color:var(--m)}li{margin:.35rem 0}summary{cursor:pointer;margin-top:1rem;color:var(--a)}</style>
+<h1>오늘의 투자 브리핑</h1><p class="n">G1.6 개발판 · 기준 ${kst(b.cut)} KST · 투자 결정은 직접 합니다. 위험 신호와 일정은 G1.3 화면에서 봅니다.</p>
+<p>${t(b.view)}</p><p><b>관심이 옮겨갈 수 있는 곳.</b> ${t(b.shift)}</p>
+<h2>더 알아볼 기업 ${b.briefs.length}건</h2>${b.briefs.map(card).join("") || `<p>${esc(b.empty)}</p>`}
+<p class="n">표시: <b>원문 일치</b>는 인용 문구가 주소의 본문에 있음, <b>보도</b>는 주소는 있으나 자동 대조 못 함, <b>추론</b>과 표시 없는 문장은 해석입니다.</p>
+<h2>조사했지만 고르지 않은 기업</h2><ul>${b.held.map((h) => `<li><b>${esc(h.symbol)}</b> ${t(h.why)}</li>`).join("") || "<li>없음</li>"}</ul>
+<h2>이야기 지도</h2>${stories.map((s) => `<details><summary>${esc(s.title)} · ${stage[s.stage]}${s.now ? ` · ${{ new: "새 이야기", revised: "오늘 수정", dormant: "휴면" }[s.status]}` : ""}</summary><p>${esc(s.belief)}</p><p><b>달라진 점</b> ${esc(s.change)}</p><ul>${s.bottlenecks.map((x) => `<li><b>다음 병목 · ${esc(x.what)}</b> ${esc(x.why)} <span class="n">${esc(x.when)} · ${esc(x.crowded)}</span></li>`).join("")}</ul><p><b>생각을 바꿀 조건</b> ${esc(s.disconfirm)}</p></details>`).join("")}
+<h2>백지 탐색이 찾은 변화</h2><ul>${(found?.changes ?? []).map((c) => `<li>${esc(c.what)} <span class="n">다음: ${esc(c.next)}</span></li>`).join("") || "<li>탐색 실패</li>"}</ul>
+<h2>전체 후보 ${new Set(rows.filter((r) => r.body.role === "candidate").map((r) => r.symbol)).size}곳</h2><details><summary>목록과 고르지 않은 이유</summary><ul>${[...new Set(rows.filter((r) => r.body.role === "candidate").map((r) => r.symbol))].map((s) => `<li><b>${esc(s)}</b> <span class="n">${from(s)} · 63일 ${pct(rows.find((r) => r.symbol === s).facts?.d63)}</span> ${esc(b.chosen.others.find((o) => o.symbol === s)?.why ?? (dossier(s) ? "심층 조사함" : ""))}</li>`).join("")}</ul></details>
+<h2>실행 기록</h2><p class="n">호출 ${u.length}회 · ${total.toLocaleString()}토큰(캐시 입력 ${u.reduce((n, x) => n + x.cached, 0).toLocaleString()} 포함) · 검색어 ${u.reduce((n, x) => n + x.queries, 0)}개 · 빠진 것: ${esc([...laneGaps, ...b.gaps].join(", ") || "없음")}</p></html>`;
+}
+export function write(db, round, gaps) {
+  const url = new URL(`brief-${round.replace(/[:.]/g, "-")}.html`, home);
+  mkdirSync(home, { recursive: true, mode: 0o700 });
+  writeFileSync(url, render(db, round, gaps), { mode: 0o600 });
+  return fileURLToPath(url);
+}
