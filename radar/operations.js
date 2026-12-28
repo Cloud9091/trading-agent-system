@@ -23,6 +23,37 @@ const coverage = (c) =>
   c ? ((100 * c.received) / c.total).toFixed(1) + "% (" + c.received + "/" + c.total + ")" : "—";
 const last = D.runs.find((r) => r.action === "scheduled");
 const warnings = [];
+const audit = D.runs.find((r) => r.toss)?.toss;
+if (audit) {
+  const sessions = Object.entries(audit.calendar ?? {}).map(([country, s]) => [
+    country,
+    s.date,
+    s.error ?? (s.closed ? "휴장" : time(s.open) + " ~ " + time(s.close)),
+    s.previous,
+    s.next,
+  ]);
+  el("toss").innerHTML =
+    table(["시장", "현지 날짜", "정규장 (기기 시각)", "직전 거래일", "다음 거래일"], sessions) +
+    "<p>" +
+    esc(audit.error ?? "") +
+    " " +
+    esc(audit.date) +
+    " 종가 · " +
+    esc(audit.checked ?? 0) +
+    "/" +
+    esc(audit.total) +
+    "개 비교 · " +
+    esc(audit.thresholdPct) +
+    "% 초과 또는 누락 " +
+    esc(audit.issues?.length ?? 0) +
+    "건</p>" +
+    (audit.issues?.length
+      ? table(
+          ["종목", "확인 사항", "차이 (%)"],
+          audit.issues.map((x) => [x.symbol, x.reason, x.diff]),
+        )
+      : "");
+} else el("toss").textContent = "첫 교차 검증 대기";
 if (!D.loaded) warnings.push("예약 등록 확인 필요");
 if (last?.collection?.failed.length) warnings.push("수집 누락 " + last.collection.failed.join(", "));
 if (last?.warning) warnings.push(last.warning);

@@ -1,3 +1,4 @@
+import { priorSessionQuote } from "../../../scripts/toss/calendar.mjs";
 import { privateTable } from "../experts/db.mjs";
 import { observeRisk } from "../experts/paper.mjs";
 import { hash } from "../store.mjs";
@@ -37,7 +38,7 @@ export function companyDates(prev, rows, cut) {
   }
   return items.map((x) => ({ ...x, due: x.day <= et(cut).slice(0, 10) }));
 }
-export async function track(db, api, cut, onRisk = () => {}) {
+export async function track(db, api, cut, onRisk = () => {}, calendarTask) {
   const previous = latest(db),
     view = daily(db);
   const changes = storeSignals(db, fromDaily(view), cut);
@@ -68,7 +69,11 @@ export async function track(db, api, cut, onRisk = () => {}) {
   const gaps = [...feed.gaps];
   const lastGood = feed.pending.length ? previous?.lastGood : cut;
 
-  if (!market?.indices.length || market.stale || market.date !== et(cut).slice(0, 10))
+  const sessions = await calendarTask;
+  if (
+    !priorSessionQuote(sessions?.US, market, cut) &&
+    (!market?.indices.length || market.stale || market.date !== et(cut).slice(0, 10))
+  )
     gaps.push("당일 지수 급변 판정 보류 · 시세 시점 또는 지연 확인 필요");
   if (!view) gaps.push("일일 브리핑 미수집");
   if (rows.some((x) => x.error)) gaps.push("일부 기업 일정 조회 실패");
@@ -84,6 +89,7 @@ export async function track(db, api, cut, onRisk = () => {}) {
   const report = {
     cut,
     lastGood,
+    sessions,
     gaps,
     start: feed.start,
     pending: feed.pending,

@@ -10,6 +10,7 @@ import { ny, refresh, universe } from "./prices.mjs";
 import { research } from "./research.mjs";
 import { archivePrices, gradeShadow, observe } from "./shadow/live.mjs";
 import { history, market, open, record, state } from "./store.mjs";
+import { audit } from "./toss.mjs";
 
 const [action = "view", id = "rotation"] = process.argv.slice(2);
 if (!["update", "view", "ai", "scheduled", "brief", "forecast"].includes(action))
@@ -30,10 +31,19 @@ try {
       console.error(run.warning, e.message);
     }
   }
-  if (action === "update" || action === "scheduled")
-    await refresh(db, (info) => {
-      run.collection = info;
-    });
+  if (action === "update" || action === "scheduled") {
+    try {
+      await refresh(db, (info) => {
+        run.collection = info;
+      });
+    } finally {
+      if (id === "rotation") {
+        run.toss = await audit(db, run.collection?.failed).catch(() => ({ error: "교차 검증 실패" }));
+        if (run.toss.error || run.toss.issues.length || run.toss.calendar.KR?.error)
+          run.warning = "토스 교차 검증 확인 필요";
+      }
+    }
+  }
   const m = market(db);
   run.date = m.date;
   run.stage = "시장 분석";

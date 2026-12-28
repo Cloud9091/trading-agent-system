@@ -15,6 +15,7 @@
     "dist"
   ],
   "scripts": {
+    "toss": "node scripts/toss/cli.mjs",
     "ci:install": "npm ci --ignore-scripts && node node_modules/bun/install.js",
     "build": "tsc -p tsconfig.build.json",
     "compile": "npm run build && bun scripts/compile.ts",
