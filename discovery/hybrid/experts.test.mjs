@@ -6,8 +6,9 @@ import { privateBrief } from "./experts/brief.mjs";
 import { init, latestRound, posts, put, remember, saveRound } from "./experts/db.mjs";
 import { deepen, nextQuestion } from "./experts/deep.mjs";
 import { judge, outcomes } from "./experts/follow.mjs";
+import { dueSources } from "./experts/operation.mjs";
 import { exposure, markPaper, recover, riskState } from "./experts/paper.mjs";
-import { rss } from "./experts/sources.mjs";
+import { collectSources, imported, rss } from "./experts/sources.mjs";
 import { headlines } from "./market/live.mjs";
 import { journal } from "./memory/journal.mjs";
 import { prioritize } from "./ops/plan.mjs";
@@ -346,4 +347,31 @@ test("expert posts remain private when a public timer runs during collection gap
   );
   assert.doesNotMatch(dashboard(db, t, { run: null, expertConfig: config }), /SECRET-TEXT/);
   db.close();
+});
+
+test("X exclusions cover aliases, scheduled and manual collection, and imports", async () => {
+  const db = open();
+  const x = { excludedHandles: ["old", "new"], handles: { alias: "@NEW" } };
+  const sources = ["x:Old", "x:new", "x:alias"];
+  try {
+    const mixed = { x, sources: [...sources, "x:keep", "threads:old"] };
+    assert.deepEqual(dueSources(db, mixed, t), ["x:keep", "threads:old"]);
+    assert.deepEqual([...imported(mixed, t).keys()], ["x:keep", "threads:old"]);
+    let opened = false;
+    const result = await collectSources(
+      db,
+      { x, sources },
+      {
+        onlyX: true,
+        openProfile: () => {
+          opened = true;
+          throw Error("excluded");
+        },
+      },
+    );
+    assert.equal(opened, false);
+    assert.deepEqual(result, []);
+  } finally {
+    db.close();
+  }
 });

@@ -2,18 +2,30 @@ import { existsSync, readFileSync } from "node:fs";
 import { hash, root } from "../store.mjs";
 
 export const configPath = new URL("experts/config.json", root);
+export function activeSources(config) {
+  const normalize = (name) => name.trim().replace(/^@/, "").toLowerCase();
+  const excluded = new Set((config.x?.excludedHandles ?? []).map(normalize));
+  return config.sources.filter((source) => {
+    if (!source.startsWith("x:")) return true;
+    const name = source.slice(2);
+    const handle = config.x?.handles?.[name] ?? name;
+    return !excluded.has(normalize(name)) && !excluded.has(normalize(handle));
+  });
+}
 export function settings() {
   if (!existsSync(configPath)) return { sources: [] };
   const config = JSON.parse(readFileSync(configPath, "utf8"));
   config.sources = config.sources.filter((s) => /^(naver_blog|threads|x|community|kakao):[\w.-]+$/.test(s));
-  return config;
+  return { ...config, sources: activeSources(config) };
 }
 export function privateNames(config) {
   return [
     ...new Set(
-      [...config.sources.map((key) => key.split(":")[1]), ...Object.values(config.x?.handles ?? {})].filter(
-        (name) => typeof name === "string" && /^[\w.-]+$/.test(name),
-      ),
+      [
+        ...config.sources.map((key) => key.split(":")[1]),
+        ...Object.values(config.x?.handles ?? {}),
+        ...(config.x?.excludedHandles ?? []),
+      ].filter((name) => typeof name === "string" && /^[\w.-]+$/.test(name)),
     ),
   ];
 }
