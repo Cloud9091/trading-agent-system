@@ -17,7 +17,7 @@ export const source = z.object({
   availableDay: z.iso.date().optional(),
 });
 export type Source = z.infer<typeof source>;
-export const universe = readFileSync(new URL("../radar/universe.txt", import.meta.url), "utf8")
+export const universe = readFileSync(new URL("./g1-themes.txt", import.meta.url), "utf8")
   .trim()
   .split(/\r?\n/)
   .filter((x) => x.startsWith("theme|"))

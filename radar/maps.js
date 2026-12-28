@@ -86,7 +86,7 @@ const tickerColors = {
   SKYY: "#ea671e",
   IGV: "#9d3677",
   SOCL: "#6c8121",
-  SIXG: "#193e8a",
+  NXTG: "#193e8a",
   QTUM: "#514de2",
   ITA: "#ae7611",
   UFO: "#4083ca",
