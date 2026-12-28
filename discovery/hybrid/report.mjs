@@ -26,8 +26,14 @@ function evidence(c) {
   const p = c.proof,
     found = p.status === "match";
   const where = found
-    ? `${p.via ?? p.kind} · ${p.kind === "pdf" ? `${p.at.page}쪽 · ` : ""}본문 위치 ${p.at.offset}`
-    : (p.reason ?? (p.status === "domain" ? "출처 범위 밖" : "문구 불일치"));
+    ? `${p.via ?? p.kind} · ${p.kind === "pdf" ? `${p.at.page}쪽 · ` : ""}본문 위치 ${p.at.offset}${p.reason ? ` · ${p.reason}` : ""}`
+    : [
+        p.reason ?? (p.status === "domain" ? "출처 범위 밖" : "문구 불일치"),
+        p.section,
+        c.cited && "검색 도구가 연 자료",
+      ]
+        .filter(Boolean)
+        .join(" · ");
   return `<li><b class="${found ? "yes" : "no"}">${found ? "문구 일치" : "미확인"}</b>　${link(c.url)} · ${esc(where)}
  <small>${c.round}차 조사 · ${esc(c.locator)}</small>${found ? `<q>${esc(c.quote)}</q> <b>${contractTerms(c.quote)}</b>` : ""}</li>`;
 }
@@ -102,18 +108,103 @@ export function render(run, key) {
  <footer>원문에서 짧은 인용의 위치만 대조했습니다.　기록 ${esc(key.slice(0, 14))}</footer></html>`;
 }
 
+const reviewLabel = {
+  held: "판단 유보",
+  missing: "미응답",
+  empty: "빈 응답",
+  conflict: "서로 다른 중복 응답 · 불명확",
+  notRun: "미실시",
+};
+const joined = (...parts) =>
+  parts
+    .filter((x) => x?.trim())
+    .map(esc)
+    .join(" · ");
+const textStatus = (e) =>
+  e.text === "not-found"
+    ? "문구 불일치"
+    : e.text === "domain"
+      ? "대조 범위 밖"
+      : `원문 미대조${e.reason ? " · " + e.reason : ""}`;
+function facts({ verification: v, product }) {
+  const seen = new Map();
+  for (const e of v.evidence) {
+    const id = JSON.stringify([e.url, e.quote]);
+    const old = seen.get(id);
+    if (!old || e.attributed || (e.text === "match" && old.text !== "match")) seen.set(id, e);
+  }
+  const rows = [...seen.values()];
+  const found = rows.filter((e) => e.text === "match");
+  const level = {
+    transaction: "거래 확인",
+    attributed:
+      "문구 일치 · 모델이 연결" +
+      (product &&
+      v.evidence.some((x) => x.attributed) &&
+      v.evidence.every((x) => !x.attributed || x.scope === "company")
+        ? " · 기업 단위만 연결, 제품 미확인"
+        : ""),
+    eventOnly: "사건 문구만 확인",
+    unverified: "확인한 사실 없음",
+  }[v.status];
+  const unread = rows.filter((e) => e.text !== "match");
+  return (
+    esc(level) +
+    found.map((e) => `<br>${link(e.url)} <q>${esc(e.quote)}</q>`).join("") +
+    (unread.length ? `<br>${joined(...new Set(unread.map(textStatus)))}` : "")
+  );
+}
+function rebuttal(x, stage) {
+  if (x.review) return { counter: esc(x.review.counter), next: joined(x.review.next) };
+  const state = x.reviewState;
+  if (!state) return { counter: esc(stage), next: "" };
+  if (state.status === "noNext") return { counter: joined(state.counter, state.reason), next: "" };
+  // The label of an unanswered item never looks like a completed review.
+  const reason =
+    state.status === "held" ? state.reason.replace(/^\s*판단 유보\s*[:·]?\s*/, "") : state.reason;
+  return {
+    counter: ["held", "notRun"].includes(state.status)
+      ? joined(reviewLabel[state.status], reason)
+      : esc(reviewLabel[state.status]),
+    next: joined(state.next),
+  };
+}
 export function ideaSummary(packet) {
   if (!packet) return "";
-  const item = (
-    x,
-  ) => `<li><b>${esc(x.symbol || "미정")} · ${esc(x.product || "기업 전체")}</b>　${esc(x.capture || x.reason)}
- <p>${esc(x.before)} → ${esc(x.surprise)}　${esc(x.remaining)}</p>
- <small>확인　${esc(x.trigger)} ${esc(x.due)} · 반증　${esc(x.invalid)}</small>
- <small>근거　${esc({ transaction: "거래 확인", attributed: "기업 연결 대조", eventOnly: "사건 문구만 확인", unverified: "미확인 가설" }[x.verification.status])}
- · 반론　${esc(x.review?.counter || "기업별 미검토")}</small></li>`;
+  const item = (x) => {
+    const r = rebuttal(x, "기업별 반론 미실시");
+    const before = x.before?.trim() ? `${esc(x.before)} → ` : "";
+    return `<li><b>${esc(x.symbol || "미정")} · ${esc(x.product || "기업 전체")}</b>
+ <p>관찰 가설　${esc(x.capture || x.reason)}</p>
+ <p>${before}${esc(x.surprise)}　${esc(x.remaining)}</p>
+ <small>근거 확인　${facts(x)}</small>
+ <small>미확인 전제　${esc(x.unconfirmed?.trim() || "기재 없음")}</small>
+ <small>반론　${r.counter}</small>
+ <small>다음 확인　${r.next || joined(x.trigger, x.due)} · 반증　${esc(x.invalid)}</small></li>`;
+  };
+  const stats = packet.reviewStats;
+  const counts = stats && {
+    "확인 사항 미기재": stats.noNext,
+    유보: stats.held,
+    "응답 불완전": stats.missing + stats.empty + stats.conflict,
+    미실시: stats.notRun,
+  };
+  const summary = stats
+    ? `<small>${[`반론 ${stats.reviewed} / ${stats.total}`]
+        .concat(
+          Object.entries(counts)
+            .filter(([, n]) => n)
+            .map(([name, n]) => `${name} ${n}`),
+        )
+        .join(" · ")}</small>`
+    : "";
   const related = packet.ideas.filter((x) => x.role !== "candidate");
-  return `<article><header>기업별 판단</header><h3>단기 후보 ${packet.candidates.length}곳</h3>
+  const aside = (x) => {
+    const r = x.review || x.reviewState ? rebuttal(x, "") : null;
+    return `<li>${esc(x.symbol)} · ${esc({ comparisonOnly: "비교 전용", lead: "추가 조사", rejected: "제외" }[x.role])}　${esc(x.reason)}${r ? `<small>반론　${r.counter}${r.next ? ` · 다음 확인　${r.next}` : ""}</small>` : ""}</li>`;
+  };
+  return `<article><header>기업별 판단</header><h3>단기 후보 ${packet.candidates.length}곳</h3>${summary}
  ${packet.candidates.length ? `<ul>${packet.candidates.map(item).join("")}</ul>` : "<p>추가 근거를 기다립니다.</p>"}
  ${packet.growth.length ? `<details><summary>장기 가설 ${packet.growth.length}건</summary><ul>${packet.growth.map(item).join("")}</ul></details>` : ""}
- ${related.length ? `<details><summary>대안과 미선정 이유 ${related.length}건</summary><ul>${related.map((x) => `<li>${esc(x.symbol)} · ${esc({ comparisonOnly: "비교 전용", lead: "추가 조사", rejected: "제외" }[x.role])}　${esc(x.reason)}</li>`).join("")}</ul></details>` : ""}</article>`;
+ ${related.length ? `<details><summary>대안과 미선정 이유 ${related.length}건</summary><ul>${related.map(aside).join("")}</ul></details>` : ""}</article>`;
 }

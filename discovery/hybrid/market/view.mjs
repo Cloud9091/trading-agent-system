@@ -1,9 +1,9 @@
-import { fromScan, representative } from "./ideas.mjs";
 import { z } from "zod";
 import { incident } from "../contracts.ts";
-import { domains, verify } from "../documents.mjs";
+import { domains, shareReads, verify } from "../documents.mjs";
 import { hash } from "../store.mjs";
 import { calendarAt } from "./calendar.mjs";
+import { fromScan, representative } from "./ideas.mjs";
 
 export { calendarAt };
 
@@ -76,6 +76,22 @@ export function actions(view) {
           ? [...new Set(view.selection.candidates.filter((c) => c.sourceUrl === x.url).map((c) => c.symbol))]
           : x.symbols,
       proof: x.proof.status,
+      // Private handoff to the follow-up investigation. The public request holds the incident only.
+      ...(view.selection && kind === "research"
+        ? {
+            evidence: {
+              eventKey: x.eventKey,
+              revision: x.revision ?? "new",
+              source: x.url,
+              url: x.url,
+              quote: x.quote ?? "",
+              ...(x.locator ? { locator: x.locator } : {}),
+              observation: x.fact ?? "",
+              knownAt: view.recorded ?? view.cut ?? null,
+              proof: x.proof,
+            },
+          }
+        : {}),
       incident:
         kind === "research" && input.success
           ? follow
@@ -108,12 +124,8 @@ export async function collect(result, previous, online) {
     feed(cut, online),
     releases(cut, online),
   ]);
-  const checked = new Map();
-  for (const x of rows) {
-    const proof = checked.get(x.url);
-    x.proof = proof?.status === "unavailable" ? proof : await verify(x, online, trusted, cut.slice(0, 10));
-    checked.set(x.url, x.proof);
-  }
+  const read = shareReads();
+  for (const x of rows) x.proof = await verify(x, online, trusted, cut.slice(0, 10), read);
   for (const item of news)
     item.moves = item.symbols.map((s) => move(market, s, benchmark, item)).filter(Boolean);
   const recorded = new Date().toISOString();

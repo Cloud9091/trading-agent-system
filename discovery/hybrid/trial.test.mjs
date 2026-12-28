@@ -37,7 +37,7 @@ test("overlap, a sleeping Mac and stale workers cannot replay old slots", () => 
   assert.equal(claim(db, "research", "2027-01-08T15:00:00.000Z", slots), undefined);
   db.close();
 });
-test("pilot budget suppresses new searches and duplicate polls without blocking the feed", () => {
+test("a large market scan leaves the feed and separate research allowance intact", () => {
   const db = journal(":memory:");
   db.charge("one", "market", "t", start.slice(0, 10));
   db.settle("one", { receipt: { usage: { input: 165000, output: 200 } } });
@@ -67,7 +67,7 @@ test("pilot budget suppresses new searches and duplicate polls without blocking 
     () => start,
   );
   assert.equal(result.state, "수집 장애");
-  assert.match(renderOps(db, at), /일일 예산 도달/);
+  assert.match(renderOps(db, at), /시장 탐색.*165,200.*조사.*144,000.*반론.*16,000.*호출 전 기준/);
   assert.equal(runSlot(db, "pulse", start, fail), undefined);
   db.close();
 });

@@ -121,7 +121,7 @@ test("one shock independently triggers risk, new research and only the two expos
   const db = seeded();
   db.charge("full", "search", "t");
   db.settle("full", { receipt: { usage: { input: 180000, output: 20 } } });
-  assert.throws(() => db.charge("market", "market", "t"), /budget/);
+  assert.throws(() => db.charge("followup", "search", "t"), /budget/);
   assert.equal(storeSignals(db, [item, item, { ...item, url: `${url}?utm_source=x` }], cut).length, 1);
   const signals = activeSignals(db);
   assert.equal(signals[0].risk, 2);

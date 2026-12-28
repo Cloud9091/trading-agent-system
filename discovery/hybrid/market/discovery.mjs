@@ -17,14 +17,30 @@ export function marketReader(online, read = cachedMarketReader()) {
       return { data, at: new Date().toISOString() };
     });
 }
+// A later correction or withdrawal of the same event ends the reuse of its first quotation.
+function superseded(db, view, { eventKey, url }) {
+  const later = db.all(
+    "SELECT body FROM market_views WHERE recorded>(SELECT recorded FROM market_views WHERE id=?)",
+    view,
+  );
+  return later.some((v) =>
+    JSON.parse(v.body).news.some(
+      (n) =>
+        ["correction", "withdrawal"].includes(n.revision) &&
+        ((eventKey && n.eventKey === eventKey) || n.url === url || n.replacesUrl === url),
+    ),
+  );
+}
 export function requestContext(db, event) {
   const items = db.all(
-    "SELECT payload FROM market_actions WHERE kind='research' AND json_extract(payload,'$.incident.url')=? ORDER BY rowid DESC",
+    "SELECT view_id,payload FROM market_actions WHERE kind='research' AND json_extract(payload,'$.incident.url')=? ORDER BY rowid DESC",
     event.url,
   );
   for (const item of items) {
     const x = JSON.parse(item.payload);
-    if (x.incident && hash(x.incident) === hash(event)) return x;
+    if (!x.incident || hash(x.incident) !== hash(event)) continue;
+    if (x.evidence && superseded(db, item.view_id, x.evidence)) delete x.evidence;
+    return x;
   }
   return { eventKey: event.url, symbols: [], followups: [] };
 }

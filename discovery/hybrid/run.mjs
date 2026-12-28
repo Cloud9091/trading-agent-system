@@ -11,6 +11,7 @@ import { render } from "./report.mjs";
 import { optionalEstimate } from "./ops/plan.mjs";
 import { prepareExpansion, requestContext } from "./market/discovery.mjs";
 import { loadPlan } from "./memory/discovery.mjs";
+import { contract } from "./contracts.ts";
 import { research, researchIO } from "./research.mjs";
 import { sameExperiment } from "./runtime/config.mjs";
 import { input } from "./search.mjs";
@@ -49,7 +50,8 @@ async function main() {
     }
     for (const x of requested) {
       const expand = online && execution.catalog;
-      const payload = expand ? requestContext(db, x) : null;
+      const payload = online && execution.roles ? requestContext(db, x) : null;
+      const initial = payload?.evidence ?? null;
       const priorPlan = expand ? loadPlan(db, x, new Date().toISOString()) : null;
       const revision = expand ? hash([payload.followups, payload.branches, priorPlan?.digest]) : null;
       const task = hash(["discover", x.url, x.day, cut, ...(expand ? [revision] : [])]);
@@ -59,6 +61,7 @@ async function main() {
           (!expand || (c.expansion?.digest === priorPlan?.digest && c.discoveryInput === revision)) &&
           hash(c.event) === hash(x) &&
           !!c.selection === execution.roles &&
+          (!execution.roles || (c.contract === contract && hash(c.initial ?? null) === hash(initial))) &&
           c.critic &&
           sameExperiment(c.critic.receipt) &&
           c.rounds.every((r) => sameExperiment(r.receipt)),
@@ -80,6 +83,7 @@ async function main() {
                     }
                   : researchIO,
                 priorPlan,
+                initial,
               ),
             )
           : await research(x, cut, false));
