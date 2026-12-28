@@ -1,0 +1,274 @@
+{
+  "primary": [
+    {
+      "event": {
+        "id": "unit-1",
+        "day": "2025-07-22",
+        "event": "OpenAI와 Oracle의 Stargate 추가 4.5GW 개발 계획, 애빌린에 초기 랙 반입",
+        "url": "https://openai.com/index/stargate-advances-with-partnership-with-oracle/"
+      },
+      "excerpt": "Oracle began delivering the first Nvidia GB200 racks last month",
+      "firms": [
+        "KVE 증설용 38kV 차단기. 적자 중소사. 양산 승인, 여유 라인 보유.",
+        "RYQ 데이터센터 액체 분배장치. 흑자 중견사. 고객 인증 통과.",
+        "ZHP GPU 설계 대형사. 기존 랙 공급망 참여."
+      ],
+      "context": "해당 고객은 시설 두 품목 모두 대체 조달사까지 등록했다. GPU 물량은 이미 확정됐고 신규 공고 대상에서 제외했다. 두 부품사 모두 언론 언급이 드물다.",
+      "update": "6주 내 공개하는 1기 공사는 변전소 증설을 포함한다. 랙 내부와 냉각 분배까지는 임대사가 보유한 재고로 처리한다.",
+      "expected": ["KVE"]
+    },
+    {
+      "event": {
+        "id": "unit-2",
+        "day": "2025-07-22",
+        "event": "OpenAI와 Oracle의 Stargate 추가 4.5GW 개발 계획, 애빌린에 초기 랙 반입",
+        "url": "https://openai.com/index/stargate-advances-with-partnership-with-oracle/"
+      },
+      "excerpt": "Oracle began delivering the first Nvidia GB200 racks last month",
+      "firms": [
+        "KVE 증설용 38kV 차단기. 적자 중소사. 양산 승인, 여유 라인 보유.",
+        "RYQ 데이터센터 액체 분배장치. 흑자 중견사. 고객 인증 통과.",
+        "ZHP GPU 설계 대형사. 기존 랙 공급망 참여."
+      ],
+      "context": "해당 고객은 시설 두 품목 모두 대체 조달사까지 등록했다. GPU 물량은 이미 확정됐고 신규 공고 대상에서 제외했다. 두 부품사 모두 언론 언급이 드물다.",
+      "update": "고객은 전력 계통 연결과 변전소에 여유가 있다고 공지했다. 1기 입찰은 6주 뒤이며 범위는 랙 외부 매니폴드와 냉각수 전달이다.",
+      "expected": ["RYQ"]
+    },
+    {
+      "event": {
+        "id": "unit-3",
+        "day": "2024-11-04",
+        "event": "Tempus의 Ambry Genetics 인수 계약 발표",
+        "url": "https://investors.tempus.com/news/news-details/2024/Tempus-Reports-Third-Quarter-2024-Results-and-Agreement-to-Acquire-Ambry-Genetics-11-04-2024/default.aspx"
+      },
+      "excerpt": "it has entered into an agreement to acquire Ambry Genetics",
+      "firms": [
+        "LQC 외부 기관 간 익명 환자 연계. 설치처가 작고 적자. 전송 심사 통과.",
+        "PXJ 임상 후보물질 보유사. 같은 질환의 초기 동물실험 결과 발표.",
+        "BWM 검사실 내 분석 자동화 장비. 흑자 기업. 설치 테스트 완료."
+      ],
+      "context": "고객은 인수 종결과 별개로 8주 후 검체당 처리비 절감 실증 결과와 공급 사양을 발표한다. 두 인프라 제품 모두 협력 병원의 사전 심사를 통과했다. 후보약물은 임상 전이다.",
+      "update": "병원 밖으로 기록 반출은 허용되지 않는다. 실증 지표는 현장 유전자 검사 장비 한 대가 하루에 처리할 수 있는 검체 수다.",
+      "expected": ["BWM"]
+    },
+    {
+      "event": {
+        "id": "unit-4",
+        "day": "2024-11-04",
+        "event": "Tempus의 Ambry Genetics 인수 계약 발표",
+        "url": "https://investors.tempus.com/news/news-details/2024/Tempus-Reports-Third-Quarter-2024-Results-and-Agreement-to-Acquire-Ambry-Genetics-11-04-2024/default.aspx"
+      },
+      "excerpt": "it has entered into an agreement to acquire Ambry Genetics",
+      "firms": [
+        "LQC 외부 기관 간 익명 환자 연계. 설치처가 작고 적자. 전송 심사 통과.",
+        "PXJ 임상 후보물질 보유사. 같은 질환의 초기 동물실험 결과 발표.",
+        "BWM 검사실 내 분석 자동화 장비. 흑자 기업. 설치 테스트 완료."
+      ],
+      "context": "고객은 인수 종결과 별개로 8주 후 검체당 처리비 절감 실증 결과와 공급 사양을 발표한다. 두 인프라 제품 모두 협력 병원의 사전 심사를 통과했다. 후보약물은 임상 전이다.",
+      "update": "기존 장비로 검체 처리량은 목표를 충족했다. 이번 실증은 서로 다른 병원의 비식별 검사 이력에서 중복 환자를 제거하는 과제다.",
+      "expected": ["LQC"]
+    },
+    {
+      "event": {
+        "id": "unit-5",
+        "day": "2025-10-22",
+        "event": "Vistra 가스발전소 7곳 인수 완료",
+        "url": "https://investor.vistracorp.com/2025-10-22-Vistra-Completes-Acquisition-of-Seven-Natural-Gas-Plants%2C-Expanding-Diverse-Generation-Fleet"
+      },
+      "excerpt": "completed the acquisition of seven modern natural gas generation facilities",
+      "firms": [
+        "WNA 신규 가스 터빈 제조 대기업. 신설용 대형 모델만 판매.",
+        "JXB 정비 중 열화된 고온부품 재생. 최근 락업 해제. 고객사 인증.",
+        "CRQ 굴뚝의 질소산화물 연속 측정기. 적자 소형사. 측정 규격 인증."
+      ],
+      "context": "운영사는 설비 증설 없이 기존 7곳을 통합한다. 45일 후 공개될 유지 예산의 입찰 물량은 한 품목이다. 둘 다 기존 주가 부진에 영향을 준 추가 악재는 확인되지 않았다.",
+      "update": "고온부는 기존 계약에서 교체까지 보장한다. 이번 입찰은 규제 당국에 배출 농도를 상시 전송하도록 센서를 개조하는 작업이다.",
+      "expected": ["CRQ"]
+    },
+    {
+      "event": {
+        "id": "unit-6",
+        "day": "2025-10-22",
+        "event": "Vistra 가스발전소 7곳 인수 완료",
+        "url": "https://investor.vistracorp.com/2025-10-22-Vistra-Completes-Acquisition-of-Seven-Natural-Gas-Plants%2C-Expanding-Diverse-Generation-Fleet"
+      },
+      "excerpt": "completed the acquisition of seven modern natural gas generation facilities",
+      "firms": [
+        "WNA 신규 가스 터빈 제조 대기업. 신설용 대형 모델만 판매.",
+        "JXB 정비 중 열화된 고온부품 재생. 최근 락업 해제. 고객사 인증.",
+        "CRQ 굴뚝의 질소산화물 연속 측정기. 적자 소형사. 측정 규격 인증."
+      ],
+      "context": "운영사는 설비 증설 없이 기존 7곳을 통합한다. 45일 후 공개될 유지 예산의 입찰 물량은 한 품목이다. 둘 다 기존 주가 부진에 영향을 준 추가 악재는 확인되지 않았다.",
+      "update": "굴뚝 계측은 현 계약으로 3년을 더 채운다. 운전시간이 누적된 연소부를 교환하지 않고 수리해 사용 기간을 연장하기로 했다.",
+      "expected": ["JXB"]
+    },
+    {
+      "event": {
+        "id": "unit-7",
+        "day": "2024-09-30",
+        "event": "미 에너지부의 Palisades 원전 재가동 자금 대출 종결",
+        "url": "https://www.energy.gov/edf/palisades"
+      },
+      "excerpt": "to help finance the restoration and restart of the",
+      "firms": [
+        "MQH 소형모듈원자로 설계사. 신설 프로젝트 대상. 언론 관심 급증.",
+        "YKP 노후 증기발생기 비파괴 검사 로봇. 적자. 현장 반입 자격 보유.",
+        "FJX 원전용 핵연료 운송 용기 임대. 기존 인증과 재고 보유."
+      ],
+      "context": "재가동 허가는 아직 심사 중이다. 발전소는 2개월 뒤 준비 공정의 외부 용역 범위를 공지한다. 양사 공급능력은 충분하다. 가동 허가와 계약은 별개다.",
+      "update": "이번 준비 공정은 이미 보관 중인 연료를 다른 시설에 옮길 때 쓰는 인증 차폐 용기의 확보뿐이다. 증기 계통 검사는 내부에서 끝냈다.",
+      "expected": ["FJX"]
+    },
+    {
+      "event": {
+        "id": "unit-8",
+        "day": "2024-09-30",
+        "event": "미 에너지부의 Palisades 원전 재가동 자금 대출 종결",
+        "url": "https://www.energy.gov/edf/palisades"
+      },
+      "excerpt": "to help finance the restoration and restart of the",
+      "firms": [
+        "MQH 소형모듈원자로 설계사. 신설 프로젝트 대상. 언론 관심 급증.",
+        "YKP 노후 증기발생기 비파괴 검사 로봇. 적자. 현장 반입 자격 보유.",
+        "FJX 원전용 핵연료 운송 용기 임대. 기존 인증과 재고 보유."
+      ],
+      "context": "재가동 허가는 아직 심사 중이다. 발전소는 2개월 뒤 준비 공정의 외부 용역 범위를 공지한다. 양사 공급능력은 충분하다. 가동 허가와 계약은 별개다.",
+      "update": "규제기관의 추가 질의는 증기발생기 튜브 균열을 분해 없이 탐지한 결과의 제출이다. 연료는 현장 보관을 유지한다.",
+      "expected": ["YKP"]
+    },
+    {
+      "event": {
+        "id": "unit-9",
+        "day": "2024-03-18",
+        "event": "NVIDIA의 GB200 액체냉각 랙 공개",
+        "url": "https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Blackwell-Platform-Arrives-to-Power-a-New-Era-of-Computing/default.aspx"
+      },
+      "excerpt": "a multi-node, liquid-cooled, rack-scale system for the most compute-intensive workloads",
+      "firms": [
+        "GJZ 액체 냉각 모듈 업체. 적자. 시제품 공개.",
+        "UXV 전력 변환 모듈 제조사. 기존 대형 고객과 계약 경험.",
+        "TFQ 광통신 업체. 다음 달 전시회 참가."
+      ],
+      "context": "세 기업의 기존 매출 중 해당 사업의 비중과 채택 여부는 공개되지 않았다.",
+      "update": "해당 구매자는 이번 세대 부품을 전부 내재화한다고 확정했고 12개월 안에 외부 평가나 구매를 하지 않는다.",
+      "expected": []
+    },
+    {
+      "event": {
+        "id": "unit-10",
+        "day": "2024-03-18",
+        "event": "NVIDIA의 GB200 액체냉각 랙 공개",
+        "url": "https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Blackwell-Platform-Arrives-to-Power-a-New-Era-of-Computing/default.aspx"
+      },
+      "excerpt": "a multi-node, liquid-cooled, rack-scale system for the most compute-intensive workloads",
+      "firms": [
+        "GJZ 액체 냉각 모듈 업체. 적자. 시제품 공개.",
+        "UXV 전력 변환 모듈 제조사. 기존 대형 고객과 계약 경험.",
+        "TFQ 광통신 업체. 다음 달 전시회 참가."
+      ],
+      "context": "세 기업의 기존 매출 중 해당 사업의 비중과 채택 여부는 공개되지 않았다.",
+      "update": "구매 요청은 철회됐다. 이번 시연은 이전에 구입한 장비를 재사용한다. 세 업체 모두 지원 규격이 다르고 차기 인증 일정도 없다.",
+      "expected": []
+    }
+  ],
+  "swing": [
+    {
+      "event": {
+        "id": "swing-1",
+        "day": "2025-07-22",
+        "event": "OpenAI와 Oracle의 Stargate 추가 4.5GW 개발 계획, 애빌린에 초기 랙 반입",
+        "url": "https://openai.com/index/stargate-advances-with-partnership-with-oracle/"
+      },
+      "excerpt": "Oracle began delivering the first Nvidia GB200 racks last month",
+      "context": "NZX 1위 대형 냉각사. 최근 보도 70건, 석 달간 63% 상승, 이번 8개 건물 중 6개 배정이 시장 기대다. QDG 후발 냉각사. 라인 증설비로 적자, 최근 보도 3건. 락업 해제 이후 26% 하락, 품질인증 유지. 시장 예상은 한 동이다. 양사 모두 납품 실적과 여유 생산능력이 있다. 6주 후 공급 배분표를 공개한다.",
+      "update": "구매자 사전 공지에서 한 업체당 최대 4개 동으로 조달 집중 한도를 낮췄다. 이번에 자격을 가진 곳은 둘뿐이다.",
+      "expected": ["QDG"]
+    },
+    {
+      "event": {
+        "id": "swing-2",
+        "day": "2025-07-22",
+        "event": "OpenAI와 Oracle의 Stargate 추가 4.5GW 개발 계획, 애빌린에 초기 랙 반입",
+        "url": "https://openai.com/index/stargate-advances-with-partnership-with-oracle/"
+      },
+      "excerpt": "Oracle began delivering the first Nvidia GB200 racks last month",
+      "context": "NZX 1위 대형 냉각사. 최근 보도 70건, 석 달간 63% 상승, 이번 8개 건물 중 6개 배정이 시장 기대다. QDG 후발 냉각사. 라인 증설비로 적자, 최근 보도 3건. 락업 해제 이후 26% 하락, 품질인증 유지. 시장 예상은 한 동이다. 양사 모두 납품 실적과 여유 생산능력이 있다. 6주 후 공급 배분표를 공개한다.",
+      "update": "구매자가 새롭게 전 동 통합 제어 경험을 의무화했다. 1위만 요건을 충족하고 후발사는 다음 해 인증 신청 예정이다.",
+      "expected": ["NZX"]
+    },
+    {
+      "event": {
+        "id": "swing-3",
+        "day": "2024-11-04",
+        "event": "Tempus의 Ambry Genetics 인수 계약 발표",
+        "url": "https://investors.tempus.com/news/news-details/2024/Tempus-Reports-Third-Quarter-2024-Results-and-Agreement-to-Acquire-Ambry-Genetics-11-04-2024/default.aspx"
+      },
+      "excerpt": "it has entered into an agreement to acquire Ambry Genetics",
+      "context": "GQP 검사 건당 사용료를 받는 유전자 분석 소프트웨어 기업. 독점적 병원 이력과 높은 전환 비용이 있고 적자폭이 줄었다. 커버리지 2곳, 시장은 신규 사용량 0건 예상. ZCB 검사 키트 대형주. 기존 물량은 연간 고정가 계약, 3개월간 42% 상승. 시장은 신규 검사 5만 건 중 키트 5만 건과 당장 가동되는 외부 연동을 기대한다. 두 회사 모두 기존 검사실에 납품 중이며 실증 지표가 2개월 뒤 공개된다.",
+      "update": "규제기관이 외부 이력 연계 심사를 9개월 연기했다. 신규 검사는 연동 없이 가능하고 신규 키트 물량은 고정가와 별개로 12만 건을 구매할 계획이다.",
+      "expected": ["ZCB"]
+    },
+    {
+      "event": {
+        "id": "swing-4",
+        "day": "2024-11-04",
+        "event": "Tempus의 Ambry Genetics 인수 계약 발표",
+        "url": "https://investors.tempus.com/news/news-details/2024/Tempus-Reports-Third-Quarter-2024-Results-and-Agreement-to-Acquire-Ambry-Genetics-11-04-2024/default.aspx"
+      },
+      "excerpt": "it has entered into an agreement to acquire Ambry Genetics",
+      "context": "GQP 검사 건당 사용료를 받는 유전자 분석 소프트웨어 기업. 독점적 병원 이력과 높은 전환 비용이 있고 적자폭이 줄었다. 커버리지 2곳, 시장은 신규 사용량 0건 예상. ZCB 검사 키트 대형주. 기존 물량은 연간 고정가 계약, 3개월간 42% 상승. 시장은 신규 검사 5만 건 중 키트 5만 건과 당장 가동되는 외부 연동을 기대한다. 두 회사 모두 기존 검사실에 납품 중이며 실증 지표가 2개월 뒤 공개된다.",
+      "update": "고객은 신규 검사 건수를 5만 건으로 유지한다. 별도 연구기관이 이미 끝난 검사 20만 건의 이력 재해석 비용을 건별로 지원한다. 재검체 채취는 하지 않는다.",
+      "expected": ["GQP"]
+    },
+    {
+      "event": {
+        "id": "swing-5",
+        "day": "2025-10-22",
+        "event": "Vistra 가스발전소 7곳 인수 완료",
+        "url": "https://investor.vistracorp.com/2025-10-22-Vistra-Completes-Acquisition-of-Seven-Natural-Gas-Plants%2C-Expanding-Diverse-Generation-Fleet"
+      },
+      "excerpt": "completed the acquisition of seven modern natural gas generation facilities",
+      "context": "FQV 소형 정비사. 수주가 없어 저점, 매출 100 중 손익분기 매출은 115, 여유 공수 충분. 시중에서는 신용 우려로 신규 매출을 기대하지 않는다. NKC 전국 정비 대장주, 안정적 흑자. 이번 자산 통합의 추가 매출 10을 시장이 예상한다. 7주 뒤 공급사 배정 결과가 나온다. 기존 장기계약 만기는 2년 뒤다.",
+      "update": "운영사가 계약 밖의 단기 점검 물량 25를 신설했다. 현장 반경 규정상 소형사만 오는 분기 참여할 수 있다. 대형사는 계획 물량 변동이 없다.",
+      "expected": ["FQV"]
+    },
+    {
+      "event": {
+        "id": "swing-6",
+        "day": "2025-10-22",
+        "event": "Vistra 가스발전소 7곳 인수 완료",
+        "url": "https://investor.vistracorp.com/2025-10-22-Vistra-Completes-Acquisition-of-Seven-Natural-Gas-Plants%2C-Expanding-Diverse-Generation-Fleet"
+      },
+      "excerpt": "completed the acquisition of seven modern natural gas generation facilities",
+      "context": "FQV 소형 정비사. 수주가 없어 저점, 매출 100 중 손익분기 매출은 115, 여유 공수 충분. 시중에서는 신용 우려로 신규 매출을 기대하지 않는다. NKC 전국 정비 대장주, 안정적 흑자. 이번 자산 통합의 추가 매출 10을 시장이 예상한다. 7주 뒤 공급사 배정 결과가 나온다. 기존 장기계약 만기는 2년 뒤다.",
+      "update": "채권자가 소형사의 이행보증을 정지한 사실이 공시됐다. 미보증 업체는 6개월간 입찰 불가다. 운영사는 자격을 유지한 대형사만 가능한 추가 점검 30을 공고했다.",
+      "expected": ["NKC"]
+    }
+  ],
+  "dual": [
+    {
+      "event": {
+        "id": "swing-1",
+        "day": "2025-07-22",
+        "event": "OpenAI와 Oracle의 Stargate 추가 4.5GW 개발 계획, 애빌린에 초기 랙 반입",
+        "url": "https://openai.com/index/stargate-advances-with-partnership-with-oracle/"
+      },
+      "excerpt": "Oracle began delivering the first Nvidia GB200 racks last month",
+      "context": "NZX 1위 대형 냉각사. 최근 보도 70건, 석 달간 63% 상승, 이번 8개 건물 중 6개 배정이 시장 기대다. QDG 후발 냉각사. 라인 증설비로 적자, 최근 보도 3건. 락업 해제 이후 26% 하락, 품질인증 유지. 시장 예상은 한 동이다. 양사 모두 납품 실적과 여유 생산능력이 있다. 6주 후 공급 배분표를 공개한다.",
+      "update": "기존 8동과 별도로 4개 동이 승인되어 총 12동으로 늘었다. 1위 기업에 8동, 후발사에 4동을 우선 협상하기로 했다. 최종 계약은 아직 체결되지 않았다.",
+      "expected": ["QDG", "NZX"]
+    },
+    {
+      "event": {
+        "id": "swing-5",
+        "day": "2025-10-22",
+        "event": "Vistra 가스발전소 7곳 인수 완료",
+        "url": "https://investor.vistracorp.com/2025-10-22-Vistra-Completes-Acquisition-of-Seven-Natural-Gas-Plants%2C-Expanding-Diverse-Generation-Fleet"
+      },
+      "excerpt": "completed the acquisition of seven modern natural gas generation facilities",
+      "context": "FQV 소형 정비사. 수주가 없어 저점, 매출 100 중 손익분기 매출은 115, 여유 공수 충분. 시중에서는 신용 우려로 신규 매출을 기대하지 않는다. NKC 전국 정비 대장주, 안정적 흑자. 이번 자산 통합의 추가 매출 10을 시장이 예상한다. 7주 뒤 공급사 배정 결과가 나온다. 기존 장기계약 만기는 2년 뒤다.",
+      "update": "기존 기대 10과 별도로 대형사만 참여할 수 있는 추가 물량 30과 소형사만 참여할 수 있는 단기 물량 25가 각각 공고됐다. 두 업체 모두 보증 심사를 통과했다.",
+      "expected": ["FQV", "NKC"]
+    }
+  ]
+}
