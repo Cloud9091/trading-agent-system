@@ -100,7 +100,11 @@ test("the story lane revises its own map and keeps every version", async () => {
   await register(db, "2026-12-28", cut, { story: first }, { facts: async () => ({ AAA: { close: 10 } }) });
   let seen;
   const second = { stories: [chapter("one", "revised", "new belief")], unchanged: [], ideas: [], gaps: [] };
-  await tell(db, "2026-12-29", cut, { ...quiet, run: async (p) => ((seen = p), await say(second)()) });
+  const listen = async (p) => {
+    seen = p;
+    return say(second)();
+  };
+  await tell(db, "2026-12-29", cut, { ...quiet, run: listen });
   assert.match(seen, /"key":"two"/);
   assert.match(seen, /"changePct":20/);
   const now = map(db, "2026-12-30");
