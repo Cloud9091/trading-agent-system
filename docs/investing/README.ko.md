@@ -30,7 +30,7 @@
 | 사용자가 말한 요구와 연구 결과가 어디에 들어갔나    | [요구사항 30개와 연구 판단](requirements.ko.md)           |
 | 어느 순서로 구현하고 어떻게 증명할 것인가           | [개발 D0~D6, 성과 규약과 인수 시험](history/g15-implementation.ko.md) |
 
-[원복·복제·실제 운영 표본과 검증 결과](../../evaluation/g13-design-20261226/README.md)는 이 PC의 비공개 기록이다. [현행 실행 안내](../../discovery/hybrid/README.md)와 새 설계를 구분한다.
+원복·복제·실제 운영 표본과 검증 결과(원본 저장소의 `evaluation/g13-design-20261226/README.md`)는 이 PC의 비공개 기록이다. [현행 실행 안내](../../discovery/hybrid/README.md)와 새 설계를 구분한다.
 
 ## 검토 결과와 다음 개발의 출발점
 
