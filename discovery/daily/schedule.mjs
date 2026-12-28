@@ -11,7 +11,7 @@ export const sessions =
   );
 const label = "local.tradingagents.g16.trial";
 const plist = `${process.env.HOME}/Library/LaunchAgents/${label}.plist`;
-const journal = new URL("trial.jsonl", home);
+const ledger = new URL("trial.jsonl", home);
 const repo = fileURLToPath(new URL("../../", import.meta.url));
 const morning = (session) => new Date(Date.parse(`${session}T07:30:00+09:00`) + 86400000);
 
@@ -57,8 +57,8 @@ function allowance() {
 }
 const git = (...args) => execFileSync("/usr/bin/git", args, { cwd: repo, encoding: "utf8" }).trim();
 const past = () =>
-  existsSync(journal)
-    ? readFileSync(journal, "utf8")
+  existsSync(ledger)
+    ? readFileSync(ledger, "utf8")
         .trim()
         .split("\n")
         .map((x) => JSON.parse(x))
@@ -92,7 +92,7 @@ async function run() {
       line.after = await allowance();
     }
     line.finished = new Date().toISOString();
-    appendFileSync(journal, `${JSON.stringify(line)}\n`, { mode: 0o600 });
+    appendFileSync(ledger, `${JSON.stringify(line)}\n`, { mode: 0o600 });
     console.log(JSON.stringify(line));
   } else console.log(now.toISOString(), "실행할 거래일 없음");
   if (now >= morning(sessions.at(-1)) && process.env.G16_JOB === label) remove();
