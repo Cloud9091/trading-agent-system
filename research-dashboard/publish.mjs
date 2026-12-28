@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { sensitive } from "../radar/pages.mjs";
 import { safeUrl } from "./view.mjs";
+
 const repo = fileURLToPath(new URL("../", import.meta.url));
 const url = "https://github.com/Cloud9091/trading-agent-system.git";
 export function check(html, denied = []) {

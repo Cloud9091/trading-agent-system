@@ -1,6 +1,7 @@
-import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { chromium } from "playwright-core";
+
 const here = new URL("../evaluation/research-dashboard/", import.meta.url);
 const url =
   process.argv[2] === "public"

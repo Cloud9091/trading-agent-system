@@ -1,8 +1,11 @@
 import { readFileSync } from "node:fs";
-import { counts, ids, korea, lanes, symbols, unique } from "./readers/g16.mjs";
 import { experiments } from "./experiments.mjs";
+import { counts, ids, korea, lanes, symbols, unique } from "./readers/g16.mjs";
+
 const asset = (f) => readFileSync(new URL(f, import.meta.url), "utf8");
+
 import { sensitive } from "../radar/pages.mjs";
+
 const esc = (v) =>
   String(v ?? "")
     .replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g, "$1")

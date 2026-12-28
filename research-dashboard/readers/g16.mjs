@@ -1,5 +1,5 @@
-import { DatabaseSync } from "node:sqlite";
 import { existsSync, readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
 import { sessions } from "../../development-g16/discovery/daily/schedule.mjs";
 import { reference } from "./g13.mjs";
 export const home = new URL("../../development-g16/evaluation/g16/", import.meta.url);

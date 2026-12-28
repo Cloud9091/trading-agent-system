@@ -1,7 +1,9 @@
 // Research follow-up only. No new model calls. ETF and controls use the very same sessions.
+
+import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import Yahoo from "yahoo-finance2";
 import { symbols, unique } from "./readers/g16.mjs";
-import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+
 const file = new URL("../evaluation/research-dashboard/closes.json", import.meta.url);
 const ny = (t) => new Date(t).toLocaleString("sv-SE", { timeZone: "America/New_York" });
 const outcome = (bars, symbol, a, b) => {

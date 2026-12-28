@@ -1,9 +1,10 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
-import { counts, readG16, schedule } from "./readers/g16.mjs";
-import { check } from "./publish.mjs";
-import { render, safeUrl } from "./view.mjs";
+import { test } from "node:test";
 import { evaluate } from "./outcomes.mjs";
+import { check } from "./publish.mjs";
+import { counts, readG16, schedule } from "./readers/g16.mjs";
+import { render, safeUrl } from "./view.mjs";
+
 const now = Date.parse("2026-12-28T13:10:00Z");
 const id = "g16-discovery";
 const fixture = readG16({ now });
