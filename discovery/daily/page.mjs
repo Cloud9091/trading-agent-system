@@ -44,7 +44,7 @@ const cite = (evidence) => (text) =>
   );
 const numbers = (f) =>
   f
-    ? `<p class="n">${esc(f.day)} 종가 $${f.close} · 5일 ${pct(f.d5)} · 21일 ${pct(f.d21)} · 63일 ${pct(f.d63)} (SPY 대비 ${f.d63VsSpy ?? "?"}%p) · 1년 고점 대비 ${pct(f.fromHigh)} · 시가총액 ${f.capUsdB ?? "?"}십억 달러 · 다음 해 예상 EPS ${f.epsNextYear ?? "미확인"} (90일 전 ${f.epsNextYear90dAgo ?? "미확인"})</p>`
+    ? `<p class="n">${esc(f.day)} 종가 $${f.close} · 5일 ${pct(f.d5)} · 21일 ${pct(f.d21)} · 63일 ${pct(f.d63)} (SPY 대비 ${f.d63VsSpy ?? "?"}%p) · 1년 고점 대비 ${pct(f.fromHigh)} · 시가총액 ${f.capUsdB == null ? "미확인" : `${(f.capUsdB * 10).toFixed(1)}억 달러`} · 다음 해 예상 EPS ${f.epsNextYear?.toFixed(2) ?? "미확인"} (90일 전 ${f.epsNextYear90dAgo?.toFixed(2) ?? "미확인"})</p>`
     : `<p class="n">가격 미확인</p>`;
 
 export function render(db, round, laneGaps = []) {
@@ -74,7 +74,7 @@ export function render(db, round, laneGaps = []) {
   const total = u.reduce((n, x) => n + x.input + x.output, 0);
   const card = (x) => {
     const d = dossier(x.symbol);
-    return `<article><h3>${esc(x.symbol)} <small>${span[x.horizon]} · 발견 ${from(x.symbol)}</small></h3><p class="t">${t(x.title)}</p>${numbers(d.facts[x.symbol])}
+    return `<article><h3>${esc(d.facts[x.symbol]?.name ?? "")} ${esc(x.symbol)} <small>${span[x.horizon]} · 발견 ${from(x.symbol)}</small></h3><p class="t">${t(x.title)}</p>${numbers(d.facts[x.symbol])}
 <dl><dt>무엇이 달라졌나</dt><dd>${t(x.change)}</dd><dt>왜 이 회사인가</dt><dd>${t(x.whyCompany)}</dd><dt>왜 지금인가</dt><dd>${t(x.whyNow)}</dd><dt>왜 아직 덜 반영됐나</dt><dd>${t(x.whyNotYet)}</dd>
 <dt>가장 강한 반론</dt><dd class="c">${t(x.counter)}</dd>${x.risks?.length ? `<dt>함께 알아야 할 불리한 사실</dt><dd><ul>${x.risks.map((r) => `<li>${t(r)}</li>`).join("")}</ul></dd>` : ""}<dt>그래도 볼 이유</dt><dd>${t(x.reply)}</dd><dt>생각을 바꿀 조건</dt><dd>${t(x.invalid)}</dd><dt>다음 확인</dt><dd>${esc(x.nextDay)} ${t(x.nextCheck)}</dd></dl>
 <details><summary>비교한 경쟁사와 근거</summary><ul>${d.report.rivals.map((r) => `<li><b>${esc(r.company)} ${esc(r.symbol)}</b> · ${{ us: "이 회사가 앞섬", them: "경쟁사가 앞섬", unclear: "불분명" }[r.ahead]} · ${esc(r.why)}</li>`).join("")}</ul><ul>${d.evidence.map((e) => `<li>${t(`[${e.id}]`)} ${e.against ? "(반론) " : ""}${esc(e.text)} <span class="n">${esc(e.day)}</span></li>`).join("")}</ul></details></article>`;
