@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { read, events, scan, dir } from "./common.mjs";
-import { writeFileSync, existsSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
+import { dir, events, read, scan } from "./common.mjs";
+
 const shared = ["scan"],
   names = { A: [], B: [] },
   results = { A: [], B: [] };

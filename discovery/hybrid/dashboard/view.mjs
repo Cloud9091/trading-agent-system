@@ -1,4 +1,3 @@
-import {ideaSummary} from "../report.mjs"
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { priorSessionQuote } from "../../../scripts/toss/calendar.mjs";
@@ -9,7 +8,7 @@ import { story, subject } from "../market/pulse-brief.mjs";
 import { panel, watchCases } from "../memory/brief.mjs";
 import { operationDetails, operations, timeline } from "../ops/brief.mjs";
 import { end } from "../ops/plan.mjs";
-import { card, esc as e, link } from "../report.mjs";
+import { card, esc as e, ideaSummary, link } from "../report.mjs";
 import { hash, publish, read, root } from "../store.mjs";
 import { publicSections } from "./public.mjs";
 

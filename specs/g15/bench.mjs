@@ -1,11 +1,12 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
-import { prompt, findings, attributed } from "../../discovery/hybrid/contracts.ts";
+import { attributed, findings, prompt } from "../../discovery/hybrid/contracts.ts";
 import { compareInstruction, withRoles } from "../../discovery/hybrid/market/policy.mjs";
 import { invoke } from "../../discovery/hybrid/runtime/codex.mjs";
+
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 execFileSync("shasum", ["-a", "256", "-c", "frozen.sha256"]);
 const cases = JSON.parse(readFileSync("cases.json")).flatMap(([event, companies, context, variants]) =>

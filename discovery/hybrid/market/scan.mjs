@@ -1,14 +1,14 @@
 import { readFileSync } from "node:fs";
 import { z } from "zod";
+import { ecosystem, idea } from "../contracts.ts";
 import { blocked } from "../experts/analysis.mjs";
 import { settings } from "../experts/db.mjs";
 import { context } from "../memory/journal.mjs";
+import { execution } from "../runtime/execution.mjs";
 import { invoke } from "../runtime/provider.mjs";
 import { hash, memo } from "../store.mjs";
-
-import { execution } from "../runtime/execution.mjs";
-import { idea, ecosystem } from "../contracts.ts";
 import { withRoles } from "./policy.mjs";
+
 const s = z.string();
 const ref = { url: s, quote: s, symbols: z.array(s), time: s };
 export const schema = z.strictObject({

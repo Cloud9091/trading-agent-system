@@ -1,6 +1,7 @@
-import test from "node:test";
 import assert from "node:assert/strict";
+import test from "node:test";
 import { cachedMarketReader } from "./vault.mjs";
+
 const fixture = (result, status = 200) =>
   cachedMarketReader(
     (action) => {

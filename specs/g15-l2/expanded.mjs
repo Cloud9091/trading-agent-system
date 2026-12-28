@@ -1,5 +1,6 @@
-import { read, events, once, ask, h, cut, news } from "./common.mjs";
 import { readdirSync } from "node:fs";
+import { ask, cut, events, h, news, once, read } from "./common.mjs";
+
 const { expansion } = await h("market/expand", "B");
 const { researchRequest } = await h("search", "B");
 const { fromScan } = await h("market/ideas", "B");

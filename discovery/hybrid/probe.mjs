@@ -1,5 +1,7 @@
-import {execution,isolate} from "./runtime/execution.mjs";
+import { execution, isolate } from "./runtime/execution.mjs";
+
 isolate();
+
 import { z } from "zod";
 import { verify } from "./documents.mjs";
 import { invoke } from "./runtime/provider.mjs";

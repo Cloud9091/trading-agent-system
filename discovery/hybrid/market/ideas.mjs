@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { ticker } from "./prices.mjs";
 import { assessEvidence, resolveKey } from "./verification.mjs";
+
 const digest = (x) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const normalize = (s) => (s ?? "").normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
 export const identity = (x) =>

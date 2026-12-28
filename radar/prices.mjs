@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { yahooProvider } from "../dist/data/yahoo/provider.js";
+
 // Retired listings must not re-enter live collection through another theme.
 const retired = new Set(["IRDM", "SIXG"]);
 export const universe = readFileSync(new URL("universe.txt", import.meta.url), "utf8")

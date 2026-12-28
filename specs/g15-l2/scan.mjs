@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+
 const dir = new URL("../../evaluation/g15-l2/", import.meta.url);
 process.chdir(fileURLToPath(dir));
 process.umask(0o077);

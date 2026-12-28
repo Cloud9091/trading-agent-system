@@ -1,8 +1,9 @@
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { setTimeout as wait } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { cachedMarketReader } from "../../scripts/toss/vault.mjs";
-import { createHash } from "node:crypto";
-import { setTimeout as wait } from "node:timers/promises";
+
 const dir = new URL("../../evaluation/g15-l2/", import.meta.url);
 process.chdir(fileURLToPath(dir));
 process.umask(0o077);

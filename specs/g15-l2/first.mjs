@@ -1,4 +1,5 @@
-import { events, cut, ask, aSearch, once } from "./common.mjs";
+import { aSearch, ask, cut, events, once } from "./common.mjs";
+
 for (const [i, x] of events.entries()) {
   const { request, shape } = aSearch.researchRequest(x.incident, cut);
   const first = await once("first-" + i, () => ask(request, shape));

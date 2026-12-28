@@ -1,4 +1,5 @@
-import { events, cut, ask, aSearch, once, read } from "./common.mjs";
+import { aSearch, ask, cut, events, once, read } from "./common.mjs";
+
 for (const [i, x] of events.entries()) {
   const prior = read("first-" + i).answer;
   if (!prior.question.trim()) continue;

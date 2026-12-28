@@ -1,7 +1,7 @@
-import { execution } from "./execution.mjs";
 import { loadSettings } from "../../../dist/config/index.js";
 import { invoke as codex } from "./codex.mjs";
 import { selection } from "./config.mjs";
+import { execution } from "./execution.mjs";
 import { hosted } from "./hosted.mjs";
 
 let route;

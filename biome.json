@@ -15,7 +15,21 @@
       "!src/agents/builtin.generated.ts",
       "!src/cli/changelog.generated.ts",
       "!src/cli/report/fonts.generated.json",
-      "!src/models/catalog.generated.json"
+      "!src/models/catalog.generated.json",
+      "!specs/g15/cases.json",
+      "!specs/g15/key.json",
+      "!specs/g15/protocol.md",
+      "!specs/g15/requests.json",
+      "!specs/g15-toss/cases.json",
+      "!specs/g15-toss/key.json",
+      "!specs/g15-toss/coverage.mjs",
+      "!specs/g15-toss/run.mjs",
+      "!specs/g15-toss/stress.mjs",
+      "!specs/g15-control/inputs-ab.json",
+      "!specs/g15-control/inputs-c.json",
+      "!specs/g15-control/schema.mjs",
+      "!specs/g15-control/answers/key.json",
+      "!docs/investing/g15-l1/results.ko.md"
     ]
   },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 110 },

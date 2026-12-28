@@ -1,10 +1,10 @@
-import { hash, memo } from "../store.mjs";
-import { execution } from "../runtime/execution.mjs";
-import { cachedMarketReader } from "../../../scripts/toss/vault.mjs";
 import { setTimeout as pause } from "node:timers/promises";
-import { resolveBranches, collectSnapshot } from "./catalog.mjs";
+import { cachedMarketReader } from "../../../scripts/toss/vault.mjs";
+import { loadPlan, savePlan } from "../memory/discovery.mjs";
+import { execution } from "../runtime/execution.mjs";
+import { hash, memo } from "../store.mjs";
+import { collectSnapshot, resolveBranches } from "./catalog.mjs";
 import { expansion } from "./expand.mjs";
-import { savePlan, loadPlan } from "../memory/discovery.mjs";
 
 // Development only. No tokens are acquired by this code; callers can inject a frozen reader.
 export function marketReader(online, read = cachedMarketReader()) {
