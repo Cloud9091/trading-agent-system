@@ -9,6 +9,7 @@
 | 어떤 파일을 어떤 순서로, 어떻게 확인하나 | [구현계획](implementation.ko.md) |
 | 실제로 돌려 보니 어땠나 | [첫 실시장 결과](g16-first/results.ko.md), [시장 역추적 비교 시험](g16-market/results.ko.md) |
 | 시장 신호는 실제로 쓸모가 있나 | [2년 시세 시험](g16-market/study.ko.md) |
+| 전문가보다 먼저 찾았는지 어떻게 가리나 | [전문가 비교 기준](g16-compare/criteria.ko.md) |
 | 사용자의 원래 요구 | [요구사항](requirements.ko.md) |
 | 과거 실험에서 배운 것 | [교훈](lessons.ko.md) |
 
