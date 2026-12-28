@@ -7,7 +7,8 @@
 | 무엇을 왜 이렇게 만드나, 이전 설계와 무엇이 다른가 | [전체 설계](architecture.ko.md) |
 | 입력, 저장, 실패 처리는 어떻게 되나 | [상세설계](design.ko.md) |
 | 어떤 파일을 어떤 순서로, 어떻게 확인하나 | [구현계획](implementation.ko.md) |
-| 실제로 돌려 보니 어땠나 | [첫 실시장 결과](g16-first/results.ko.md) |
+| 실제로 돌려 보니 어땠나 | [첫 실시장 결과](g16-first/results.ko.md), [시장 역추적 비교 시험](g16-market/results.ko.md) |
+| 시장 신호는 실제로 쓸모가 있나 | [2년 시세 시험](g16-market/study.ko.md) |
 | 사용자의 원래 요구 | [요구사항](requirements.ko.md) |
 | 과거 실험에서 배운 것 | [교훈](lessons.ko.md) |
 
