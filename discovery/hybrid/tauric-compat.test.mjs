@@ -116,3 +116,122 @@ test("news switches page key once on an explicit rename and preserves filters", 
     { cursor: "expired" },
   ]);
 });
+
+const filingTarget = { symbol: "PEG", accession: "0000012345-26-000001", section: "business" };
+const renameCursor = "`cursor` is not a parameter of this operation; use `after`.";
+const rejectPage = (message, status = 422) =>
+  Response.json({ error: { code: "invalid_request", retry: "change_request", message } }, { status });
+function pageClient(respond) {
+  const requests = [];
+  const api = new TauricClient({
+    apiKey: "test",
+    fetch: async (request) => {
+      const url = new URL(request.url);
+      const params = Object.fromEntries(url.searchParams);
+      requests.push(params);
+      const news = url.pathname === "/v1/news";
+      const denial = respond?.(params, news);
+      if (denial) return denial;
+      if (news)
+        return Response.json({
+          object: "list",
+          next_cursor: null,
+          data: [article],
+          freshness: { through: available, field_states: {} },
+        });
+      return Response.json({
+        object: "filing_section",
+        instrument: {
+          key: "security:PEG",
+          name: null,
+          currency: null,
+          price_scale: null,
+          price_precision: null,
+          classification: null,
+          venue: null,
+          exchange_name: null,
+          continuous: null,
+          listing: null,
+          field_states: {},
+        },
+        point_in_time: {
+          known_at: params.known_at ?? available,
+          basis: {},
+          since: null,
+          recorded_since: null,
+          complete: null,
+          evidence: null,
+          historical_vintages: null,
+          segments: null,
+          uncertain: null,
+        },
+        accession: filingTarget.accession,
+        section: filingTarget.section,
+        cik: "0000012345",
+        form: "10-K",
+        filed: null,
+        accepted_at: published,
+        report_date: null,
+        url: "https://www.sec.gov/Archives/edgar/data/12345/000001234526000001/main.htm",
+        state: "available",
+        content: "text",
+        chars: 8,
+        field_states: {},
+        next_cursor: params.after || params.cursor ? null : "p+2/=",
+      });
+    },
+  });
+  return { api, requests };
+}
+
+test("filing pages start with no key, then send cursor once with the original known_at", async () => {
+  const { api, requests } = pageClient();
+  const first = await api.filingSection(filingTarget, { known_at: available });
+  await api.filingSection(filingTarget, { known_at: available, after: first.next_cursor });
+  assert.deepEqual(requests, [{ known_at: available }, { known_at: available, cursor: "p+2/=" }]);
+});
+
+test("filing and news remember independent successful page key changes", async () => {
+  const { api, requests } = pageClient((q, news) => {
+    if (news && q.after) return rejectPage("`after` is not a parameter of this operation; use `cursor`.");
+    if (!news && q.cursor) return rejectPage(renameCursor);
+  });
+  await api.news({ after: "n2" });
+  await api.filingSection(filingTarget, { known_at: available, after: "p2" });
+  await api.filingSection(filingTarget, { known_at: available, after: "p3" });
+  await api.news({ after: "n3" });
+  assert.deepEqual(requests, [
+    { after: "n2" },
+    { cursor: "n2" },
+    { known_at: available, cursor: "p2" },
+    { known_at: available, after: "p2" },
+    { known_at: available, after: "p3" },
+    { cursor: "n3" },
+  ]);
+});
+
+test("a failed filing key switch neither loops nor changes the next request", async () => {
+  const { api, requests } = pageClient((q) => {
+    if (q.cursor === "p2") return rejectPage(renameCursor);
+    if (q.after) return rejectPage("`after` is not a parameter of this operation; use `cursor`.");
+  });
+  await assert.rejects(api.filingSection(filingTarget, { after: "p2" }), /use `cursor`/);
+  await api.filingSection(filingTarget, { after: "p3" });
+  assert.deepEqual(requests, [{ cursor: "p2" }, { after: "p2" }, { cursor: "p3" }]);
+});
+
+test("expired tokens, unrelated 422, 403 and 429 do not switch the filing page key", async () => {
+  for (const [status, message] of [
+    [422, "expired cursor"],
+    [422, "invalid known_at"],
+    [403, renameCursor],
+    [429, renameCursor],
+  ]) {
+    const { api, requests } = pageClient(() => rejectPage(message, status));
+    await assert.rejects(
+      api.filingSection(filingTarget, { after: "p2" }),
+      (e) => e.details.status === status && e.message.includes(message),
+    );
+    assert.deepEqual(requests, [{ cursor: "p2" }]);
+  }
+});
