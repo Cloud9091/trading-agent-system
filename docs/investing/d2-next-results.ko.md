@@ -1,10 +1,10 @@
 # D2.2 실험 결과 · 2026-12-26
 
-**역사 시뮬레이션의 우선 기준**　[원천과 결손](replay-coverage.ko.md) · [당시 정보만으로 조사하는 설계](replay-architecture.ko.md) · [구현 순서](replay-implementation.ko.md). 기존 제한 입력 시험으로 자유 조사나 선제 발굴 능력의 우열을 판단할 수 없다.
+> **검증 기준 변경 · 2026-12-27**　[과거 실험 교훈과 현행 기준](lessons.ko.md). 2년 재생과 관련 구현 순서는 종료했다. 소수 사례로 능력을 분리해 시험하고, 유효한 변경을 새 운영 기록으로 확인한다. 아래 과거 시험 계획은 이력으로만 읽는다.
 
 **기존 운영을 유지한다.** 넓게 찾는 데는 이득이 있다. 그 이득이 상단 기업 선정까지 이어진다는 증거는 얻지 못했다. 관심 증가를 강제 우선순위로 사용하는 방식도 지지되지 않았다.
 
-[설계](d2-discovery-plan.ko.md) · [실행 안내](../../discovery/hybrid/D2.ko.md) · [시험 코드](../../discovery/hybrid/ecosystem.test.mjs) · [재생](../../evaluation/d2/compare/replay.sh)
+[설계](d2-discovery-plan.ko.md) · [실행 안내](../../discovery/hybrid/D2.ko.md) · [시험 코드](../../discovery/hybrid/ecosystem.test.mjs) · [재생](lessons.ko.md)
 
 ## 실제로 연결한 범위
 
