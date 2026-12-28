@@ -9,6 +9,9 @@ export const sessions =
   "2026-12-29 2026-12-30 2026-12-31 2027-01-04 2027-01-05 2027-01-06 2027-01-07 2027-01-08 2027-01-11 2027-01-12".split(
     " ",
   );
+// One earlier morning proves the job end to end. It is not one of the ten.
+export const rehearsal = "2026-12-28";
+const mornings = [rehearsal, ...sessions];
 const label = "local.tradingagents.g16.trial";
 const plist = `${process.env.HOME}/Library/LaunchAgents/${label}.plist`;
 const ledger = new URL("trial.jsonl", home);
@@ -18,11 +21,11 @@ const morning = (session) => new Date(Date.parse(`${session}T07:30:00+09:00`) + 
 // The session to run now: from 07:30 in Seoul the next morning, while G1.3 is not researching. A Mac that
 // wakes later than 21:00 misses that day, because the next session is about to open.
 export function due(now, done = []) {
-  const s = sessions.findLast((x) => morning(x) <= now);
+  const s = mornings.findLast((x) => morning(x) <= now);
   return s && now - morning(s) < 13.5 * 3600000 && !done.includes(s) ? s : null;
 }
 export const calendar = () =>
-  sessions.map((s) => {
+  mornings.map((s) => {
     const kst = new Date(morning(s).getTime() + 9 * 3600000);
     return { Month: kst.getUTCMonth() + 1, Day: kst.getUTCDate(), Hour: 7, Minute: 30 };
   });
@@ -74,6 +77,7 @@ async function run() {
     const used = await allowance();
     const line = {
       session,
+      ...(session === rehearsal && { rehearsal: true }),
       round: now.toISOString(),
       used,
       code: git("rev-parse", "HEAD:discovery/daily"),

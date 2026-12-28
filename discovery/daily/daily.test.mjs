@@ -8,7 +8,7 @@ import { allowed, exploreText, leads, map, observe, register, standing, tell, tr
 import { closed, company, controls, returns } from "./market.mjs";
 import { apart, moves } from "./moves.mjs";
 import { gain, render } from "./page.mjs";
-import { calendar, due, sessions } from "./schedule.mjs";
+import { calendar, due, rehearsal, sessions } from "./schedule.mjs";
 
 const idea = (symbol, more = {}) => ({
   link: "c1",
@@ -520,7 +520,11 @@ test("the third lane adds places without changing what the first two receive", a
 test("the trial runs once on the morning after each session and never after its last day", () => {
   const at = (t) => new Date(`${t}+09:00`);
   assert.equal(sessions.length, 10);
-  assert.deepEqual(calendar()[2], { Month: 1, Day: 1, Hour: 7, Minute: 30 });
+  assert.ok(!sessions.includes(rehearsal));
+  assert.deepEqual(calendar()[0], { Month: 12, Day: 29, Hour: 7, Minute: 30 });
+  assert.equal(due(at("2026-12-29T07:29:00")), null);
+  assert.equal(due(at("2026-12-29T07:30:02")), rehearsal);
+  assert.deepEqual(calendar()[3], { Month: 1, Day: 1, Hour: 7, Minute: 30 });
   assert.deepEqual(calendar().at(-1), { Month: 1, Day: 13, Hour: 7, Minute: 30 });
   assert.equal(due(at("2026-12-30T07:29:00")), null);
   assert.equal(due(at("2026-12-30T07:30:02")), "2026-12-29");
