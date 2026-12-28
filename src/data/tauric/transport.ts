@@ -28,6 +28,7 @@ import type {
   components as ApplicationComponents,
   operations as ApplicationOperations,
 } from "./applications.schema.generated.js";
+import { normalizeResponse } from "./compat.js";
 import { openEnums } from "./open-enums.js";
 import pinned from "./openapi.json" with { type: "json" };
 import type { components, operations } from "./schema.generated.js";
@@ -163,6 +164,7 @@ export class TauricTransport {
         },
       );
     }
+    if (document === "data" && method === "get") normalizeResponse(path, data);
     if (!validate(data)) throw drift(path, validate);
     return data;
   }

@@ -37,6 +37,7 @@ type SeriesAnswer = Schemas["SeriesQuoteResponse"] | Schemas["SeriesLatestRespon
 type TauricClientOptions = TransportOptions;
 
 export class TauricClient {
+  private newsPageKey: "after" | "cursor" = "after";
   private readonly transport: TauricTransport;
   private readonly http: Client<paths>;
 
@@ -247,8 +248,26 @@ export class TauricClient {
     return this.get("/v1/securities/{symbol}/insider-transactions", { path: { symbol }, query }, call);
   }
 
-  news(query: Query<"list_news"> = {}, call: Call = {}): Promise<News> {
-    return this.get("/v1/news", { query }, call);
+  async news(query: Query<"list_news"> = {}, call: Call = {}): Promise<News> {
+    const { after, ...filters } = query;
+    if (!after) return this.get("/v1/news", { query }, call);
+    const page = (key: string) => this.get<News>("/v1/news", { query: { ...filters, [key]: after } }, call);
+    const key = this.newsPageKey;
+    const alternate = key === "after" ? "cursor" : "after";
+    try {
+      return await page(key);
+    } catch (error) {
+      // Retry only an explicit parameter rename, never an expired token or quota error.
+      if (
+        !(error instanceof DataError) ||
+        error.details.status !== 422 ||
+        !error.message.includes(`\`${key}\` is not a parameter of this operation; use \`${alternate}\``)
+      )
+        throw error;
+      const result = await page(alternate);
+      this.newsPageKey = alternate;
+      return result;
+    }
   }
 
   newsArticle(id: string, call: Call = {}): Promise<Schemas["ArticleDetail"]> {
