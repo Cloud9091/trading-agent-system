@@ -1,6 +1,8 @@
-import { saveMarket, markDelivery } from "./memory/ideas.mjs";
+import { markDelivery, saveMarket } from "./memory/ideas.mjs";
 import { isolate } from "./runtime/execution.mjs";
+
 isolate();
+
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { refreshDashboard } from "./dashboard/view.mjs";

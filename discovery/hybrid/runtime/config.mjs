@@ -1,9 +1,9 @@
-import { execution, fixtureBase } from "./execution.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { isAbsolute } from "node:path";
 import { KEY_VARS, resolvePaths } from "../../../dist/config/index.js";
 import { CATALOG } from "../../../dist/models/catalog.js";
+import { execution, fixtureBase } from "./execution.mjs";
 
 const hosts = { claude: "anthropic", gemini: "google" };
 

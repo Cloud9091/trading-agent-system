@@ -1,5 +1,6 @@
-import { read, events, once, ask, h, cut, model } from "./common.mjs";
 import { existsSync } from "node:fs";
+import { ask, cut, events, h, model, once, read } from "./common.mjs";
+
 const { reviewArgs } = await h("review", "B");
 const { hash } = await h("store", "B");
 const { journal } = await h("memory/journal", "B");

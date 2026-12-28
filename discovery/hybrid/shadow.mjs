@@ -2,14 +2,14 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { execution, isolate } from "./runtime/execution.mjs";
+import { fromScan } from "./market/ideas.mjs";
 import { attributedMarket } from "./market/scan.mjs";
 import { filterNews } from "./market/view.mjs";
-import { fromScan } from "./market/ideas.mjs";
+import { markDelivery, saveDecision } from "./memory/ideas.mjs";
 import { journal } from "./memory/journal.mjs";
-import { saveDecision, markDelivery } from "./memory/ideas.mjs";
 import { esc, ideaSummary } from "./report.mjs";
-import { publish, hash } from "./store.mjs";
+import { execution, isolate } from "./runtime/execution.mjs";
+import { hash, publish } from "./store.mjs";
 
 export function evaluatePublic(snapshot) {
   const { cut, input, receipt, answer } = snapshot;

@@ -1,7 +1,9 @@
 // Independent checks after the trial. No scores are changed.
-import { read, news, cut, events, once, h } from "./common.mjs";
-import { yahooProvider } from "../../dist/data/yahoo/provider.js";
+
 import { setTimeout as wait } from "node:timers/promises";
+import { yahooProvider } from "../../dist/data/yahoo/provider.js";
+import { cut, events, h, news, once, read } from "./common.mjs";
+
 const { download, match } = await h("documents", "B");
 const { daily } = yahooProvider().capabilities.priceHistory;
 const allowed = [

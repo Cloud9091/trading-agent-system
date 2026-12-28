@@ -1,5 +1,7 @@
-import {execution,isolate} from "./runtime/execution.mjs";
+import { execution, isolate } from "./runtime/execution.mjs";
+
 isolate();
+
 import { fileURLToPath } from "node:url";
 import { calendars } from "../../scripts/toss/calendar.mjs";
 import { refreshDashboard } from "./dashboard/view.mjs";

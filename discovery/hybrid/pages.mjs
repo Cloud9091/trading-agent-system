@@ -1,5 +1,7 @@
-import {execution,isolate} from "./runtime/execution.mjs";
+import { execution, isolate } from "./runtime/execution.mjs";
+
 isolate();
+
 import { publishPages } from "./dashboard/pages.mjs";
 import { journal } from "./memory/journal.mjs";
 import { operations } from "./ops/brief.mjs";

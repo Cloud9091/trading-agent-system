@@ -1,8 +1,8 @@
 // Replay official articles against the original P1 snapshot, with a clean DB and no network.
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
-import { execution } from "../runtime/execution.mjs";
 import { join } from "node:path";
+import { execution } from "../runtime/execution.mjs";
 import { read } from "../store.mjs";
 import events from "./aaoi.json" with { type: "json" };
 import { journal } from "./journal.mjs";

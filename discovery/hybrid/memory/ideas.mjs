@@ -1,6 +1,6 @@
-import { reviewLocal } from "./discovery.mjs";
 import { evidenceState } from "../market/verification.mjs";
 import { hash } from "../store.mjs";
+import { reviewLocal } from "./discovery.mjs";
 export function saveDecision(db, packet, { source, cut, recorded, input, receipt, strategy = "g15-l1" }) {
   if (!(Date.parse(recorded) >= Date.parse(cut))) throw Error("invalid decision clock");
   const inputKey = hash(input),

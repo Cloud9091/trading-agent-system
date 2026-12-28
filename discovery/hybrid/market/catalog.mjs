@@ -1,4 +1,5 @@
 import { hash } from "../store.mjs";
+
 const norm = (x) =>
   String(x ?? "")
     .normalize("NFKC")

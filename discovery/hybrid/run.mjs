@@ -1,17 +1,19 @@
-import { saveResearch, markDelivery } from "./memory/ideas.mjs";
+import { markDelivery, saveResearch } from "./memory/ideas.mjs";
 import { execution, isolate } from "./runtime/execution.mjs";
+
 isolate();
+
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { hash } from "../domain.ts";
+import { contract } from "./contracts.ts";
 import { refreshDashboard } from "./dashboard/view.mjs";
-import { context, journal } from "./memory/journal.mjs";
-import { seed } from "./memory/watch.mjs";
-import { render } from "./report.mjs";
-import { optionalEstimate } from "./ops/plan.mjs";
 import { prepareExpansion, requestContext } from "./market/discovery.mjs";
 import { loadPlan } from "./memory/discovery.mjs";
-import { contract } from "./contracts.ts";
+import { context, journal } from "./memory/journal.mjs";
+import { seed } from "./memory/watch.mjs";
+import { optionalEstimate } from "./ops/plan.mjs";
+import { render } from "./report.mjs";
 import { research, researchIO } from "./research.mjs";
 import { sameExperiment } from "./runtime/config.mjs";
 import { input } from "./search.mjs";

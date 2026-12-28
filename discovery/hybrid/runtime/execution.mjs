@@ -1,6 +1,6 @@
+import { existsSync, lstatSync, realpathSync } from "node:fs";
+import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { realpathSync, existsSync, lstatSync } from "node:fs";
-import { dirname, resolve, relative, isAbsolute } from "node:path";
 
 export const fixtureBase = process.env.NODE_TEST_CONTEXT ? realpathSync(process.env.TMPDIR || "/tmp") : null;
 export function resolveExecution(mode = "compatible", options = {}) {

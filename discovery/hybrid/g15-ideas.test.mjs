@@ -1,15 +1,15 @@
-import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyIdeas, fromScan, fromResearch, representative, withReview } from "./market/ideas.mjs";
+import test from "node:test";
+import { attributed, companyReview, findings, prompt, review } from "./contracts.ts";
+import { classifyIdeas, fromResearch, fromScan, representative, withReview } from "./market/ideas.mjs";
 import { actions } from "./market/view.mjs";
-import { researchRequest } from "./search.mjs";
+import { markDelivery, saveDecision } from "./memory/ideas.mjs";
+import { journal } from "./memory/journal.mjs";
+import { paths, seed } from "./memory/watch.mjs";
+import { ideaSummary } from "./report.mjs";
 import { research } from "./research.mjs";
 import { packet as criticPacket, reviewArgs } from "./review.mjs";
-import { journal } from "./memory/journal.mjs";
-import { saveDecision, markDelivery } from "./memory/ideas.mjs";
-import { seed, paths } from "./memory/watch.mjs";
-import { ideaSummary } from "./report.mjs";
-import { prompt, findings, attributed, review, companyReview } from "./contracts.ts";
+import { researchRequest } from "./search.mjs";
 
 const url = "https://public.example/company";
 const cut = "2026-12-21T19:00:00.000Z",

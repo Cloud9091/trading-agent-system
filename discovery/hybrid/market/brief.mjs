@@ -1,5 +1,4 @@
-import { ideaSummary } from "../report.mjs";
-import { esc as e, link, serviceName } from "../report.mjs";
+import { esc as e, ideaSummary, link, serviceName } from "../report.mjs";
 import { et, move } from "./prices.mjs";
 
 export const pct = (x) => (Number.isFinite(x) ? `${(x > 0 ? "+" : "") + x.toFixed(2)}%` : "—");

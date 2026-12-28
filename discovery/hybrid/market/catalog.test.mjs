@@ -1,16 +1,17 @@
-import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { resolveExecution } from "../runtime/execution.mjs";
-import { resolveBranches, collectSnapshot, expandMembers } from "./catalog.mjs";
-import { prepareExpansion } from "./discovery.mjs";
+import test from "node:test";
 import { loadPlan } from "../memory/discovery.mjs";
 import { journal } from "../memory/journal.mjs";
 import { research } from "../research.mjs";
+import { resolveExecution } from "../runtime/execution.mjs";
 import { researchRequest } from "../search.mjs";
+import { collectSnapshot, expandMembers, resolveBranches } from "./catalog.mjs";
+import { prepareExpansion } from "./discovery.mjs";
 import { actions } from "./view.mjs";
+
 const at = "2026-12-01T12:00:00.000Z";
 const event = {
   id: "item",

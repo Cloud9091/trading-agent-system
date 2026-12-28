@@ -1,7 +1,9 @@
 // Verify the runtime path with no network, using the same scan, texts, receipts and model answers.
-import { read, events, h, cut, news, scan, dir } from "./common.mjs";
-import { writeFileSync, existsSync } from "node:fs";
+
 import assert from "node:assert/strict";
+import { existsSync, writeFileSync } from "node:fs";
+import { cut, dir, events, h, news, read, scan } from "./common.mjs";
+
 const { journal } = await h("memory/journal", "B");
 const { hash } = await h("store", "B");
 const { research } = await h("research", "B");

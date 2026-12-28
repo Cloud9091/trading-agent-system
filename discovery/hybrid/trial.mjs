@@ -1,4 +1,5 @@
 import { execution, isolate } from "./runtime/execution.mjs";
+
 isolate();
 
 import { refreshDashboard } from "./dashboard/view.mjs";

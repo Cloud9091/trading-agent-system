@@ -1,11 +1,11 @@
-import { execution } from "../runtime/execution.mjs";
-import { priorSessionQuote } from "../../../scripts/toss/calendar.mjs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { priorSessionQuote } from "../../../scripts/toss/calendar.mjs";
 import { et } from "../market/prices.mjs";
 import { daily, latest } from "../market/track.mjs";
 import { environment } from "../runtime/codex.mjs";
 import { workerSettings } from "../runtime/config.mjs";
+import { execution } from "../runtime/execution.mjs";
 import { claim, decide, plan, start } from "./plan.mjs";
 
 function execute(file, args) {

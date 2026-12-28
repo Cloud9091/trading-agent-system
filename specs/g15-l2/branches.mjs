@@ -1,5 +1,6 @@
-import { read, save, events, once, ask, h } from "./common.mjs";
-import { readdirSync, existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
+import { ask, events, h, once, read, save } from "./common.mjs";
+
 const { planBranches } = await h("market/scan", "B");
 const { resolveBranches } = await h("market/catalog", "B");
 const out = [];
