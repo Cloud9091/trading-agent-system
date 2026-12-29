@@ -225,7 +225,11 @@ function report(r, all) {
     '<div class="round" data-round="' +
     r.id +
     '"><div class="intro"><div class="kicker">' +
-    (r.official ? "미국 " + r.day + " · 정식 시험" : "사전 점검 · 정식 집계에서 제외") +
+    (r.official
+      ? "미국 " + r.day + " · 정식 시험"
+      : r.rehearsal
+        ? "예약 예행 완료 · 정식 집계에서 제외"
+        : "사전 점검 · 정식 집계에서 제외") +
     (r.partial ? " · 일부 조사 미완료" : "") +
     "</div><h2>" +
     result +
@@ -327,14 +331,14 @@ function trial(x, data) {
         '<option value="' +
         r.id +
         '">' +
-        (r.official ? r.day + " 미국" : when(r.round).slice(5) + " 점검") +
+        (r.official ? r.day + " 미국" : when(r.round).slice(5) + (r.rehearsal ? " 예행" : " 점검")) +
         "</option>",
     )
     .join("");
   return (
     '<div class="row"><div><span class="badge">' +
     (days.every((d) => d.state === "예정")
-      ? "시작 대기"
+      ? "정식 시험 대기"
       : days.some((d) => ["결과 대기", "예정"].includes(d.state))
         ? "시험 중"
         : "일정 종료") +

@@ -19,7 +19,7 @@ const korea = (d) => new Date(d).toLocaleString("sv-SE", { timeZone: "Asia/Seoul
 const start = (day) => Date.parse(day + "T07:30:00+09:00") + 86400000;
 export function schedule(lines, now, dates = sessions) {
   return dates.map((day) => {
-    const item = lines.findLast((x) => x.session === day);
+    const item = lines.findLast((x) => x.session === day && !x.rehearsal);
     const elapsed = now - start(day);
     const state =
       item?.state === "완료"
@@ -98,7 +98,9 @@ function readRound(db, round, session, local) {
         ?.report.rivals.map((r) => pick(r, "symbol company why")) ?? [],
   }));
   const day = session?.day ?? round.slice(0, 10);
-  const id = session?.day ?? "check-" + round.replace(/\D/g, "").slice(0, 17);
+  const id = session?.rehearsal
+    ? "rehearsal-" + session.day
+    : (session?.day ?? "check-" + round.replace(/\D/g, "").slice(0, 17));
   const gaps = !!(
     b.gaps?.length ||
     b.failed ||
@@ -117,7 +119,8 @@ function readRound(db, round, session, local) {
     day,
     round,
     at,
-    official: !!session,
+    official: !!session && !session.rehearsal,
+    rehearsal: !!session?.rehearsal,
     active,
     ref,
     partial: gaps,
@@ -139,6 +142,15 @@ function readRound(db, round, session, local) {
     ...(local ? { cost: calls.reduce((s, x) => s + (x.total || 0), 0) } : {}),
   };
 }
+export function rehearsals(log, available) {
+  const items = new Map();
+  for (const x of log) {
+    if (x.rehearsal !== true || x.state !== "완료" || !available.includes(x.round)) continue;
+    if (!/^\d{4}-\d\d-\d\d$/.test(x.session) || !Number.isFinite(Date.parse(x.round))) continue;
+    items.set(x.session, { day: x.session, round: x.round, rehearsal: true });
+  }
+  return [...items.values()].sort((a, b) => a.round.localeCompare(b.round));
+}
 export function readG16({ now = Date.now(), local = false } = {}) {
   const path = new URL("trial.jsonl", home);
   const log = existsSync(path)
@@ -155,11 +167,15 @@ export function readG16({ now = Date.now(), local = false } = {}) {
       .prepare("select round from briefs order by round")
       .all()
       .map((x) => x.round);
-    // Only the four approved rehearsal runs. Other manual runs never go public.
+    // Only the original four manual checks and successful scheduled runs are public.
     const checks = ["08:20:49.684", "08:47:20.027", "10:50:14.738", "12:01:51.294"].map(
       (x) => "2026-12-28T" + x + "Z",
     );
     const rounds = checks.filter((r) => available.includes(r)).map((r) => readRound(db, r, null, local));
+    for (const item of rehearsals(log, available)) {
+      const r = readRound(db, item.round, item, local);
+      if (!r.failed) rounds.push(r);
+    }
     for (const item of days) {
       if (item.state !== "완료") continue;
       if (!available.includes(item.round)) {

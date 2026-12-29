@@ -34,8 +34,18 @@ try {
     await overflow();
     if (width !== 320) await p.screenshot({ path: here.pathname + "check-" + width + ".png" });
     const choose = p.locator("select");
-    await choose.selectOption({ index: 1 });
-    assert((await visible.textContent()).includes("FORM"));
+    const latest = await choose.locator("option").first().getAttribute("value");
+    assert.equal(await visible.getAttribute("data-round"), latest);
+    const rehearsal = choose.locator('option[value^="rehearsal-"]').first();
+    if (await rehearsal.count()) {
+      const key = await rehearsal.getAttribute("value");
+      await choose.selectOption(key);
+      assert.equal(await visible.getAttribute("data-round"), key);
+      assert((await visible.textContent()).includes("예약 예행 완료"));
+      console.log("verified", key, await visible.locator(".ticker").allTextContents());
+    }
+    await choose.selectOption("check-20261228120151294");
+    assert((await visible.textContent()).includes("JBHT"));
     await visible.locator("details.idea summary").first().click();
     await overflow();
     await p.locator("nav a").nth(1).click();

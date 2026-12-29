@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { evaluate } from "./outcomes.mjs";
 import { check } from "./publish.mjs";
-import { counts, readG16, schedule } from "./readers/g16.mjs";
+import { counts, readG16, rehearsals, schedule } from "./readers/g16.mjs";
 import { render, safeUrl } from "./view.mjs";
 
 const now = Date.parse("2026-12-28T13:10:00Z");
@@ -102,4 +102,36 @@ test("21 and 63 sessions use same dates, no premature returns", () => {
   delete bars.B;
   assert.equal(evaluate(leads, bars)[0][4], "자료 부족");
   assert.deepEqual(evaluate(leads, { SPY: {} }), []);
+});
+test("only completed scheduled rehearsals with a saved briefing appear once, outside official counts", () => {
+  const round = "2026-12-28T22:30:03.300Z";
+  const row = { session: "2026-12-28", rehearsal: true, state: "완료", round };
+  const available = [round];
+  const invalid = [
+    { ...row, rehearsal: false },
+    { ...row, state: "실패" },
+    { ...row, state: "건너뜀" },
+    { ...row, round: "2026-12-28T22:35:00Z" },
+  ];
+  assert.deepEqual(rehearsals(invalid, available), []);
+  assert.deepEqual(rehearsals([row, row, ...invalid], available), [
+    { day: row.session, round, rehearsal: true },
+  ]);
+  assert.equal(schedule([row], Date.parse(round), [row.session])[0].state, "결과 대기");
+  const data = structuredClone(fixture);
+  data.rounds = data.rounds.filter((r) => !r.official && !r.rehearsal);
+  const demo = {
+    ...data.rounds.at(-1),
+    round,
+    day: row.session,
+    id: "rehearsal-" + row.session,
+    rehearsal: true,
+    official: false,
+  };
+  data.rounds.push(demo);
+  const html = generate(data);
+  assert.match(html, /<select[^>]*><option value="rehearsal-2026-12-28">12.29 07:30 예행/);
+  assert.match(html, /예약 예행 완료 · 정식 집계에서 제외/);
+  assert.match(html, /0 \/ 10일 완료/);
+  check(html);
 });
