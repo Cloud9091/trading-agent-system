@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { context } from "./memory/journal.mjs";
 import { selection } from "./runtime/config.mjs";
 import { prepare } from "./runtime/provider.mjs";
@@ -24,6 +24,19 @@ export function publish(path, html) {
   mkdirSync(new URL(".", url), { recursive: true, mode: 0o700 });
   writeFileSync(tmp, html, { mode: 0o600, flag: "wx" });
   renameSync(tmp, url);
+}
+// Remembers since when the public page has been stuck. Returns whether the local page needs a redraw.
+const halt = "pages-halted.json";
+export function haltedPages() {
+  try {
+    return JSON.parse(readFileSync(new URL(halt, root), "utf8"));
+  } catch {}
+}
+export function markPages(stage, now) {
+  const old = haltedPages();
+  if (stage) publish(halt, JSON.stringify({ since: old?.since ?? now, stage }));
+  else if (old) rmSync(new URL(halt, root), { force: true });
+  return Boolean(stage || old);
 }
 export async function memo(key, online, produce) {
   const account = context.getStore();

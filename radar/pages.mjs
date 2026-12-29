@@ -122,7 +122,8 @@ function pushPage(file, html, day) {
 // Headlines use these words too ("Secret study", "FDA authorization"), so they count only with a value attached.
 const assigned = (() => {
   const quote = "(?:[\"']|&quot;|&#39;)";
-  const key = "(?:password|passwd|credentials?|secret|authorization|로그인)[\\w-]*";
+  const key =
+    "(?:password|passwd|credentials?|secret|authorization|로그인|(?:api|private)[ _-]?key|(?:access|refresh)[ _-]?token)[\\w-]*";
   return new RegExp(
     [
       `${key}${quote}?\\s*=\\s*\\S`,
@@ -133,9 +134,32 @@ const assigned = (() => {
     "i",
   );
 })();
+// Wording of our own private screens. The bare words are everyday market news ("토큰증권", "장부가치").
+const internal = new RegExp(
+  [
+    "비공개 (?:조사 기록|가설 추적|단일 관측|관측|관찰|과거 재생|사후 조사)",
+    ">\\s*비공개 시험\\s*<",
+    "(?:입력|출력|캐시) [\\d,]+\\s*토큰",
+    "\\d\\s*토큰\\s*(?:<|·|\\()",
+    "오늘의 모델 사용량|조사 사용량 ·|사용량 (?:미확인|미집계|확인 필요)",
+    "(?:예산|사용량|운영) 장부|일일 예산",
+  ].join("|"),
+);
+// Shapes of real keys, so that "risk-weighted" or "SK-affiliated" is not one.
+const keys = new RegExp(
+  `(?<![a-z0-9])(?:${[
+    "sk-(?:[a-z0-9]{11,}|(?:\\w+-)+\\w{16,})",
+    "(?:gh[pousr]|github_pat)_\\w{8,}",
+    "Bearer (?:[\\w.-]{20,}|(?=[\\w.-]*\\d)[\\w.-]{8,})",
+    "eyJ[\\w.]{20,}",
+    "AKIA[A-Z0-9]{12,}",
+    "tauric[_-][\\w.-]{8,}",
+  ].join("|")})|BEGIN (?:[A-Z]+ )*PRIVATE KEY|(?:api_key|access_token|refresh_token)`,
+  "i",
+);
 export function sensitive(html, secrets = []) {
   const forbidden =
-    /(?:비공개|토큰|사용량|일일 예산|장부|file:\/\/|\/(?:Users|home|private|tmp|var|opt)\/|localhost|127\.0\.0\.1|[\w.+-]+@[\w.]+\.[a-z]+|(?:sk-|gh[pousr]_|github_pat_|Bearer |eyJ|AKIA|tauric[_-])[\w.-]{8,}|api[ _-]?key|access[ _-]?token|refresh[ _-]?token|private key|BEGIN [A-Z ]*KEY|\.sqlite|\.env\b|\.codex|\.tauric\/)/i;
+    /(?:file:\/\/|\/(?:Users|home|private|tmp|var|opt)\/|localhost|127\.0\.0\.1|[\w.+-]+@[\w.]+\.[a-z]+|\.sqlite|\.env\b|\.codex|\.tauric\/)/i;
   let decoded = html.replace(/&amp;/gi, "&");
   try {
     decoded = decodeURIComponent(decoded.replace(/%(?![0-9a-f]{2})/gi, "%25"));
@@ -143,8 +167,7 @@ export function sensitive(html, secrets = []) {
     throw Error("Invalid public encoding");
   }
   return (
-    forbidden.test(html) ||
-    forbidden.test(decoded) ||
+    [forbidden, internal, keys].some((rule) => rule.test(html) || rule.test(decoded)) ||
     assigned.test(decoded) ||
     secrets.some((s) => s && s.length >= 8 && (html.includes(s) || decoded.includes(s)))
   );

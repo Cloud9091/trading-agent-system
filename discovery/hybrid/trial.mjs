@@ -5,7 +5,7 @@ import { journal } from "./memory/journal.mjs";
 import { operations, renderOps } from "./ops/brief.mjs";
 import { end } from "./ops/plan.mjs";
 import { runSlot } from "./ops/worker.mjs";
-import { publish } from "./store.mjs";
+import { markPages, publish } from "./store.mjs";
 
 process.umask(0o077);
 const lane = process.argv[2];
@@ -28,19 +28,23 @@ try {
     publish("operations.html", renderOps(db, stamp, model));
     refreshDashboard(db, stamp, model);
     if (lane !== "status" && process.env.TRADING_PILOT_JOB === label) {
+      let halted = "";
       try {
         console.log("Pages", await publishPages(db, stamp, model));
       } catch (error) {
         // Never log raw Git errors or data rejected by the public renderer.
-        const stage = /private data|public encoding|Unexpected link|Missing public briefing/.test(
-          error.message,
-        )
+        halted = /private data|public encoding|Unexpected link|Missing public briefing/.test(error.message)
           ? "public-content-check"
           : /git /.test(error.message)
             ? "git"
             : "render-or-config";
-        console.error("Pages publication failed", stamp, stage);
+        console.error("Pages publication failed", stamp, halted);
         process.exitCode = 1;
+      }
+      try {
+        if (markPages(halted, stamp)) refreshDashboard(db, stamp, model);
+      } catch {
+        console.error("Pages notice unavailable", stamp);
       }
     }
   }

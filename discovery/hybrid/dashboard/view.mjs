@@ -9,7 +9,7 @@ import { panel, watchCases } from "../memory/brief.mjs";
 import { operationDetails, operations, timeline } from "../ops/brief.mjs";
 import { end } from "../ops/plan.mjs";
 import { card, esc as e, link } from "../report.mjs";
-import { hash, publish, read, root } from "../store.mjs";
+import { haltedPages, hash, publish, read, root } from "../store.mjs";
 import { publicSections } from "./public.mjs";
 
 const asset = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
@@ -18,6 +18,10 @@ const script = asset("controls.js");
 const digest = createHash("sha256").update(script).digest("base64");
 const kst = (t) =>
   t ? new Date(Date.parse(t) + 32400000).toISOString().slice(5, 16).replace("T", " ") : "미수집";
+const halts = {
+  "public-content-check": "공개 전 내용 검사에서 막혔습니다.",
+  git: "GitHub로 보내지 못했습니다.",
+};
 const icons = {
   reload: "M20 10a8 8 0 1 0-1 6m1-12v6h-6",
   logo: "M4 18v-5m5 5V8m5 10v-7m5 7V4",
@@ -154,7 +158,7 @@ function riskOverview(focus, m, other) {
 export function dashboard(
   db,
   now,
-  { run = savedResearch(), model = operations(db, now), publicPage = false, expertConfig } = {},
+  { run = savedResearch(), model = operations(db, now), publicPage = false, expertConfig, halted } = {},
 ) {
   const { m, p, b, active, rows } = model;
   const cases = watchCases(db);
@@ -203,7 +207,12 @@ export function dashboard(
   const header = `<header class="mast"><div><span class="logo">${icon("logo")}</span><h1>투자 브리핑</h1><span class="market">미국 시장</span></div><div class="updated"><span>${now > end ? "시험 종료" : publicPage ? "공개 브리핑" : "비공개 시험"}</span> ${kst(now)} KST 저장<button id="refresh" type="button" title="최신 저장본 새로고침" aria-label="최신 저장본 새로고침">${icon("reload")}</button></div></header>`;
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8">${publicPage ? `<meta name="briefing-published" content="${e(now)}">` : ""}<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-${digest}'; base-uri 'none'"><title>투자 브리핑 · 미국 시장</title><style>${css}</style></head><body>
  ${header}
- <main class="board">
+ <main class="board">${
+   halted && !publicPage
+     ? `
+ <p class="halted" role="status"><b>공개 페이지가 ${kst(halted.since)} KST부터 멈춤</b> ${e(halts[halted.stage] ?? "원인 확인 필요")}</p>`
+     : ""
+ }
  <section class="hero"><div class="heroGrid"><div><div class="eyebrow">${fresh ? "AI 종합 판단" : "AI 핵심 판단"} <time>${kst(fresh?.issued ?? m?.cut)} KST</time></div>
  <h2>${e(fresh?.answer.thesis || m?.thesis || "일일 시장 분석을 기다리고 있습니다.")}</h2>${go(fresh ? "expert" : "market", "판단 근거")}</div>${breadth(quote)}</div>
  ${tape(quote)}${quote ? `<small>시세 ${e(quote.date)} 거래일 · 전일 대비 · ${kst(quote.seen ?? p?.cut)} KST 수집${stale ? " · 시차 주의" : ""}</small>` : ""}</section>
@@ -241,5 +250,5 @@ export function dashboard(
 // Scheduled workers publish once, after the parent has recorded the outcome.
 export function refreshDashboard(db, now = new Date().toISOString(), model) {
   if (!model && process.env.TRADING_PILOT_CHILD) return;
-  publish("dashboard.html", dashboard(db, now, { model }));
+  publish("dashboard.html", dashboard(db, now, { model, halted: haltedPages() }));
 }

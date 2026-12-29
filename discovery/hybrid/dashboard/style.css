@@ -316,6 +316,14 @@ nav {
 .callout .jump {
   margin-top: auto;
 }
+.halted {
+  margin: 0 0 14px;
+  padding: 11px 15px;
+  border-radius: 10px;
+  background: #fbeee2;
+  color: #8a4318;
+  font-size: 14px;
+}
 .notice {
   padding: 13px 4px 0;
   flex-wrap: wrap;
