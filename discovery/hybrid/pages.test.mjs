@@ -40,10 +40,28 @@ test("only explicitly public views pass and secrets fail closed", () => {
     "/home/test",
     "%2FUsers%2Ftest",
     "sample-secret-value",
+    "password=hunter",
+    "client_secret = abc",
+    '{"password":"hunter"}',
+    "&quot;secret&quot;:&quot;abc&quot;",
+    "secret%3Dabc",
+    "Password: abc123",
+    "Authorization: Basic dXNlcjpwYXNz1",
+    "로그인: user01",
     "opaque-local-value",
   ]) {
     assert.throws(() => checkBriefing(page + s, ["opaque-local-value"]));
   }
+  // A headline must not hold back the whole briefing.
+  for (const s of [
+    "Secret RAND study warns Iran air war exposed US gaps",
+    "Secret: Pentagon reviews 2027 chip supply",
+    "FDA grants emergency use authorization for a new test",
+    "Microsoft ends password logins, stolen credentials fall",
+    "Top-secret files prompt review",
+    "네이버, 로그인 장애 복구",
+  ])
+    assert.equal(checkBriefing(page + s), now);
   db.close();
 });
 

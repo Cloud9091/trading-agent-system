@@ -119,9 +119,23 @@ function pushPage(file, html, day) {
   }
 }
 
+// Headlines use these words too ("Secret study", "FDA authorization"), so they count only with a value attached.
+const assigned = (() => {
+  const quote = "(?:[\"']|&quot;|&#39;)";
+  const key = "(?:password|passwd|credentials?|secret|authorization|로그인)[\\w-]*";
+  return new RegExp(
+    [
+      `${key}${quote}?\\s*=\\s*\\S`,
+      `${key}${quote}\\s*:`,
+      `${key}\\s*:\\s*${quote}?(?:Basic\\s+)?(?=[^\\s<]*\\d)[^\\s<]{6,}`,
+      "[a-z0-9][-_]secret[-_][a-z0-9]",
+    ].join("|"),
+    "i",
+  );
+})();
 export function sensitive(html, secrets = []) {
   const forbidden =
-    /(?:비공개|토큰|사용량|로그인|일일 예산|장부|file:\/\/|\/(?:Users|home|private|tmp|var|opt)\/|localhost|127\.0\.0\.1|[\w.+-]+@[\w.]+\.[a-z]+|(?:sk-|gh[pousr]_|github_pat_|Bearer |eyJ|AKIA|tauric[_-])[\w.-]{8,}|api[ _-]?key|access[ _-]?token|refresh[ _-]?token|password|private key|credentials|secret|authorization|BEGIN [A-Z ]*KEY|\.sqlite|\.env\b|\.codex|\.tauric\/)/i;
+    /(?:비공개|토큰|사용량|일일 예산|장부|file:\/\/|\/(?:Users|home|private|tmp|var|opt)\/|localhost|127\.0\.0\.1|[\w.+-]+@[\w.]+\.[a-z]+|(?:sk-|gh[pousr]_|github_pat_|Bearer |eyJ|AKIA|tauric[_-])[\w.-]{8,}|api[ _-]?key|access[ _-]?token|refresh[ _-]?token|private key|BEGIN [A-Z ]*KEY|\.sqlite|\.env\b|\.codex|\.tauric\/)/i;
   let decoded = html.replace(/&amp;/gi, "&");
   try {
     decoded = decodeURIComponent(decoded.replace(/%(?![0-9a-f]{2})/gi, "%25"));
@@ -131,6 +145,7 @@ export function sensitive(html, secrets = []) {
   return (
     forbidden.test(html) ||
     forbidden.test(decoded) ||
+    assigned.test(decoded) ||
     secrets.some((s) => s && s.length >= 8 && (html.includes(s) || decoded.includes(s)))
   );
 }
