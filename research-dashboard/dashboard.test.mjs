@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { clean, introduce } from "./intros.mjs";
 import { evaluate } from "./outcomes.mjs";
 import { check } from "./publish.mjs";
 import { counts, readG16, rehearsals, schedule } from "./readers/g16.mjs";
@@ -7,7 +8,13 @@ import { render, safeUrl } from "./view.mjs";
 
 const now = Date.parse("2026-12-28T13:10:00Z");
 const id = "g16-discovery";
-const fixture = readG16({ now });
+// The archive keeps growing, so start every test from the state before the first official day.
+const archive = readG16({ now });
+const fixture = {
+  ...archive,
+  days: schedule([], now),
+  rounds: archive.rounds.filter((r) => !r.official),
+};
 const generate = (x) => render({ [id]: x });
 test("scheduled days exclude manual checks and failures", () => {
   const dates = ["2026-12-29", "2026-12-30", "2026-12-31"];
@@ -23,6 +30,11 @@ test("trial count, dates, archive and references are rendered without private in
   assert.match(html, /g15-control/);
   assert.match(html, /check-20261228120151294/);
   assert.match(html, /JBHT/);
+  // The headline counts what the reader gets, not what one lane found.
+  const last = fixture.rounds.findLast((r) => r.selected.length);
+  assert.ok(html.includes("새로 소개하는 기업 " + last.selected.length + "곳"));
+  assert.match(html, /후보 \d+곳 → 심층 조사 \d+곳/);
+  assert.doesNotMatch(html, /곳을 발굴했고/);
   assert.doesNotMatch(html, /undefined|NaN|토큰|\.sqlite|\/Users\/|\.jsonl/);
   check(html);
 });
@@ -134,4 +146,52 @@ test("only completed scheduled rehearsals with a saved briefing appear once, out
   assert.match(html, /예약 예행 완료 · 정식 집계에서 제외/);
   assert.match(html, /0 \/ 10일 완료/);
   check(html);
+});
+
+test("introductions come from a finished round, are asked for once, and stay above the hypotheses", async () => {
+  const card = (symbol) => ({
+    symbol,
+    name: "가나다",
+    what: "검사 부품을 만드는 회사",
+    why: "새 고객이 제품을 채택했다.",
+    chance: "주문이 이어지면 매출이 늘 수 있다.",
+    risk: "기존 고객의 주문이 줄 수 있다.",
+  });
+  const data = structuredClone(fixture);
+  const round = data.rounds.at(-1);
+  const manual = { ...structuredClone(round), official: false, rehearsal: false };
+  Object.assign(round, { id: "2026-12-29", official: true });
+  const symbols = round.about.map((x) => x.symbol);
+  assert.deepEqual(symbols, [...new Set([...round.selected, ...round.watching].map((x) => x.symbol))]);
+  let calls = 0;
+  const run = async (_, __, options) => {
+    calls++;
+    assert.equal(options.web, false);
+    return { answer: { companies: symbols.map(card) } };
+  };
+  const saved = {};
+  await introduce([manual], saved, { run });
+  assert.equal(calls, 0);
+  await introduce([round], saved, { run });
+  await introduce([round], saved, { run });
+  assert.equal(calls, 1);
+  round.intros = saved[round.id].companies;
+  const html = generate(data);
+  assert.ok(html.indexOf("어떤 회사인가") > 0);
+  assert.ok(html.indexOf("검사 부품을 만드는 회사") < html.lastIndexOf("투자 가설 <em>"));
+  check(html);
+
+  const broken = {};
+  for (let i = 0; i < 5; i++)
+    await introduce([round], broken, {
+      run: async () => {
+        calls++;
+        throw Error("Codex quota");
+      },
+    }).catch(() => {});
+  assert.equal(calls, 4);
+  assert.equal(broken[round.id].companies, undefined);
+  assert.throws(() => clean({ companies: [] }, ["ABC"]));
+  assert.throws(() => clean({ companies: [{ ...card("ABC"), why: "https://a.com" }] }, ["ABC"]));
+  assert.throws(() => clean({ companies: [{ ...card("ABC"), what: "가".repeat(61) }] }, ["ABC"]));
 });

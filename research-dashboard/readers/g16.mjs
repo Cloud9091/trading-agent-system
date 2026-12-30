@@ -134,6 +134,19 @@ function readRound(db, round, session, local) {
     studied: symbols(b.dossiers),
     extra: symbols(b.dossiers.filter((d) => d.extra)),
     base: b.base && { symbols: symbols(b.base.briefs), view: b.base.view, shift: b.base.shift },
+    // Only the introduction step reads this. The page never shows it.
+    about: [...selected, ...(b.watching ?? [])]
+      .filter((x) => ticker(x.symbol))
+      .map((x) => {
+        const d = b.dossiers.find((y) => y.symbol === x.symbol);
+        return {
+          symbol: x.symbol,
+          company: d?.facts?.[x.symbol]?.name,
+          ...pick(x, "title change whyNow note"),
+          ...pick(d?.report, "thesis payer"),
+          against: d?.against?.counter ?? x.counter,
+        };
+      }),
     watching: (b.watching ?? []).map((x) => pick(x, "symbol note")),
     held: b.held.map((x) => pick(x, "symbol why")),
     dropped: (b.chosen?.others ?? []).map((x) => pick(x, "symbol why")),

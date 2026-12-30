@@ -401,3 +401,21 @@ footer {
 .steps a:hover {
   text-decoration: underline;
 }
+.who {
+  margin-top: 26px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0 34px;
+}
+.cards article {
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+}
+.cards h4 {
+  margin: 2px 0 4px;
+}
+.cards p {
+  margin: 0 0 8px;
+}

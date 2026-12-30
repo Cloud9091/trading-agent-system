@@ -122,6 +122,38 @@ function thesis(r, x, t) {
     "idea",
   );
 }
+function introductions(r) {
+  const cards = [
+    ...r.selected.map((x) => [x.symbol, "소개"]),
+    ...r.watching.map((x) => [x.symbol, "관찰"]),
+  ].filter(([s]) => r.intros?.[s]);
+  if (!cards.length) return "";
+  return (
+    '<div class="who"><h3>어떤 회사인가 <em>쉬운 소개</em></h3><div class="cards">' +
+    cards
+      .map(([s, status]) => {
+        const x = r.intros[s];
+        return (
+          '<article><div class="meta">' +
+          esc(s) +
+          "　" +
+          status +
+          "</div><h4>" +
+          esc(x.name) +
+          "</h4><p><strong>" +
+          esc(x.what) +
+          "</strong></p><p>" +
+          esc(x.why) +
+          "</p>" +
+          line("기회", esc(x.chance)) +
+          line("위험", esc(x.risk)) +
+          "</article>"
+        );
+      })
+      .join("") +
+    '</div><p class="muted">아래 조사 내용을 AI가 짧게 줄인 글입니다. 자세한 근거는 투자 가설에서 확인하세요.</p></div>'
+  );
+}
 function comparison(r, t) {
   const ref = r.ref;
   return (
@@ -203,17 +235,15 @@ function report(r, all) {
   const stats = counts(r, history),
     c = stats.find((x) => x.key === "market"),
     again = stats.find((x) => x.key === "again");
-  const same = r.base && [...r.base.symbols].sort().join() === symbols(r.selected).sort().join();
+  const found = r.leads.filter((x) => x.lane !== "again");
   const result =
-    r.base && c
-      ? "C가 " +
-        c.mine.length +
-        "곳을 발굴했고, " +
-        (same ? "최종 선정은 같았습니다." : "최종 선정이 달라졌습니다.")
-      : "심층 조사 " + r.studied.length + "곳 중 " + r.selected.length + "곳을 소개합니다.";
-  const head = r.base
-    ? "C 제외　" + show(r.base.symbols) + "　 /　C 포함　" + show(symbols(r.selected))
-    : "선정 기업　" + show(symbols(r.selected));
+    [
+      r.selected.length && "새로 소개하는 기업 " + r.selected.length + "곳",
+      r.watching.length && "계속 지켜보는 기업 " + r.watching.length + "곳",
+    ]
+      .filter(Boolean)
+      .join(" · ") || "이번에는 소개할 기업이 없습니다.";
+  const head = ["후보 " + symbols(found).length + "곳", "심층 조사 " + r.studied.length + "곳"].join(" → ");
   const verified = r.evidence.filter((x) => x.label === "원문 일치").length;
   const reviewNotes = {
     "2026-12-28T12:01:51.294Z":
@@ -240,6 +270,7 @@ function report(r, all) {
     " 종가 기준　·　" +
     when(r.round) +
     " KST 분석 시작</div></div>" +
+    introductions(r) +
     '<div class="split"><div><h3>투자 가설 <em>' +
     r.selected.length +
     "</em></h3>" +

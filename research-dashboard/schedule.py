@@ -1,4 +1,4 @@
-"""Install one independent, user-level Pages publisher. No analysis or credentials in the job."""
+"""Install one independent, user-level Pages publisher. One short summary call per finished round, no credentials in the job."""
 from pathlib import Path
 import os
 import plistlib
