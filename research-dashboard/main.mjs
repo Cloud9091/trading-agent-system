@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { privateNames, settings } from "../discovery/hybrid/experts/db.mjs";
 import { experiments } from "./experiments.mjs";
-import { introduce } from "./intros.mjs";
+import { introduce, retrace } from "./intros.mjs";
 import { followup } from "./outcomes.mjs";
 import { check, publish } from "./publish.mjs";
 import { render } from "./view.mjs";
@@ -28,24 +28,33 @@ async function build() {
   const all = (d) => Object.values(d).flatMap((study) => study.rounds);
   const saved = JSON.parse(read("intros.json") || "{}");
   if (mode === "sync")
-    try {
-      await introduce(all(data), saved, { keep: (x) => save("intros.json", JSON.stringify(x)) });
-    } catch (e) {
-      console.error(new Date().toISOString(), "introduction skipped", String(e.message).slice(0, 50));
-    }
+    for (const ask of [introduce, retrace])
+      try {
+        await ask(all(data), saved, { keep: (x) => save("intros.json", JSON.stringify(x)) });
+      } catch (e) {
+        console.error(new Date().toISOString(), ask.name + " skipped", String(e.message).slice(0, 50));
+      }
   const open = structuredClone(data);
   for (const r of all(open)) delete r.cost;
-  // An introduction that fails the public check is left out, so it can never stop the page.
-  for (const r of all(open)) {
-    if (!saved[r.id]?.companies) continue;
-    r.intros = saved[r.id].companies;
-    try {
-      check(render(open), denied);
-    } catch {
-      delete r.intros;
+  // An introduction or selection summary that fails the public check is left out, so it can never stop the page.
+  for (const r of all(open))
+    for (const [key, from] of [
+      ["intros", "companies"],
+      ["paths", "paths"],
+    ]) {
+      if (!saved[r.id]?.[from]) continue;
+      r[key] = saved[r.id][from];
+      try {
+        check(render(open), denied);
+      } catch {
+        delete r[key];
+      }
     }
+  for (const r of all(data)) {
+    const same = all(open).find((x) => x.id === r.id);
+    r.intros = same?.intros;
+    r.paths = same?.paths;
   }
-  for (const r of all(data)) r.intros = all(open).find((x) => x.id === r.id)?.intros;
   const local = render(data);
   const html = render(open);
   check(html, denied);

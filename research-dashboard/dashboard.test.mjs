@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { clean, introduce } from "./intros.mjs";
+import { clean, introduce, retrace } from "./intros.mjs";
 import { evaluate } from "./outcomes.mjs";
 import { check } from "./publish.mjs";
 import { counts, readG16, rehearsals, schedule } from "./readers/g16.mjs";
@@ -194,4 +194,34 @@ test("introductions come from a finished round, are asked for once, and stay abo
   assert.throws(() => clean({ companies: [] }, ["ABC"]));
   assert.throws(() => clean({ companies: [{ ...card("ABC"), why: "https://a.com" }] }, ["ABC"]));
   assert.throws(() => clean({ companies: [{ ...card("ABC"), what: "가".repeat(61) }] }, ["ABC"]));
+});
+
+test("every studied company gets one line on how it got there, without touching its introduction", async () => {
+  const data = structuredClone(fixture);
+  const round = data.rounds.at(-1);
+  Object.assign(round, { id: "2026-12-29", official: true });
+  const studied = [...round.selected, ...round.watching, ...round.held].map((x) => x.symbol);
+  assert.ok(round.held.length);
+  assert.deepEqual(
+    round.steps.map((x) => x.symbol),
+    studied,
+  );
+  assert.ok(round.steps.every((x) => x.picked && x.outcome));
+  const path = "새 고객이 늘어 조사했지만, 이익 근거가 약해 보류했다.";
+  const saved = { [round.id]: { tries: 1, companies: { KEEP: {} } } };
+  let calls = 0;
+  const run = async () => {
+    calls++;
+    return { answer: { companies: studied.map((symbol) => ({ symbol, name: "가나다", path })) } };
+  };
+  await retrace([round], saved, { run });
+  await retrace([round], saved, { run });
+  assert.equal(calls, 1);
+  assert.deepEqual(saved[round.id].companies, { KEEP: {} });
+  round.paths = saved[round.id].paths;
+  const html = generate(data);
+  assert.match(html, /조사했지만 보류한 기업/);
+  assert.match(html, /에서 찾음\. 새 고객이 늘어/);
+  assert.doesNotMatch(html, /undefined/);
+  check(html);
 });

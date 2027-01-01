@@ -147,6 +147,16 @@ function readRound(db, round, session, local) {
           against: d?.against?.counter ?? x.counter,
         };
       }),
+    // Only the selection summary reads this.
+    steps: [
+      ...selected.map((x) => ({ symbol: x.symbol, result: "소개", outcome: x.title + " " + x.change })),
+      ...(b.watching ?? []).map((x) => ({ symbol: x.symbol, result: "관찰", outcome: x.note })),
+      ...b.held.map((x) => ({ symbol: x.symbol, result: "보류", outcome: x.why })),
+    ].flatMap((x) => {
+      const picked = b.chosen?.picks?.find((y) => y.symbol === x.symbol)?.why;
+      const company = b.dossiers.find((y) => y.symbol === x.symbol)?.facts?.[x.symbol]?.name;
+      return ticker(x.symbol) && picked ? [{ ...x, company, picked }] : [];
+    }),
     watching: (b.watching ?? []).map((x) => pick(x, "symbol note")),
     held: b.held.map((x) => pick(x, "symbol why")),
     dropped: (b.chosen?.others ?? []).map((x) => pick(x, "symbol why")),

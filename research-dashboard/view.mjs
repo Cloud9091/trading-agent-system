@@ -122,12 +122,22 @@ function thesis(r, x, t) {
     "idea",
   );
 }
+const origins = { explore: "새로 생긴 변화", story: "이어지는 흐름", market: "주가·전망의 움직임" };
+function route(r, s) {
+  const from = Object.keys(origins).filter((k) => r.leads.some((l) => l.symbol === s && l.lane === k));
+  return (from.length ? from.map((k) => origins[k]).join(", ") + "에서 찾음. " : "") + r.paths[s].path;
+}
 function introductions(r) {
   const cards = [
     ...r.selected.map((x) => [x.symbol, "소개"]),
     ...r.watching.map((x) => [x.symbol, "관찰"]),
   ].filter(([s]) => r.intros?.[s]);
-  if (!cards.length) return "";
+  const held = r.held.filter((x) => r.paths?.[x.symbol]);
+  const later = held.length
+    ? "<h4>조사했지만 보류한 기업</h4>" +
+      held.map((x) => line(r.paths[x.symbol].name + " · " + x.symbol, esc(route(r, x.symbol)))).join("")
+    : "";
+  if (!cards.length) return later && '<div class="who">' + later + "</div>";
   return (
     '<div class="who"><h3>어떤 회사인가 <em>쉬운 소개</em></h3><div class="cards">' +
     cards
@@ -147,11 +157,14 @@ function introductions(r) {
           "</p>" +
           line("기회", esc(x.chance)) +
           line("위험", esc(x.risk)) +
+          (r.paths?.[s] ? line("선정 과정", esc(route(r, s))) : "") +
           "</article>"
         );
       })
       .join("") +
-    '</div><p class="muted">아래 조사 내용을 AI가 짧게 줄인 글입니다. 자세한 근거는 투자 가설에서 확인하세요.</p></div>'
+    "</div>" +
+    later +
+    '<p class="muted">아래 조사 내용을 AI가 짧게 줄인 글입니다. 자세한 근거는 투자 가설에서 확인하세요.</p></div>'
   );
 }
 function comparison(r, t) {
